@@ -12,6 +12,11 @@
       "sha256": "288c5904daa6891a87d342de8c2f6400126047204f1a0c1e600ec3abe71bf1dd"
     },
     {
+      "file": ".github/workflows/ffmpeg-build.yml",
+      "bytes": 2016,
+      "sha256": "3b6a5fd83ff924b8246b8f62c1d772be9006e1cc6243c2a67aa10446e70325bc"
+    },
+    {
       "file": ".gitignore",
       "bytes": 180,
       "sha256": "17f713055cb46b7a1ec63cd1319c0e50649ae70b578dc47ebff67354ddac6ae3"
@@ -405,6 +410,16 @@
       "file": "scripts/dist.cjs",
       "bytes": 1853,
       "sha256": "d87942d7142c4be77cadd11e41a898976abbf63b43226e64035b163ad25686fa"
+    },
+    {
+      "file": "scripts/ffmpeg-build/build.sh",
+      "bytes": 10473,
+      "sha256": "575810db16f09d9d76ff3119337fa5927ffcdbc79f27cfe3aa473f7db9ad23d5"
+    },
+    {
+      "file": "scripts/ffmpeg-build/versions.env",
+      "bytes": 1479,
+      "sha256": "c219881b06a994c7c21c5b521dece72219cd72530d80045d388d3b4cbec8c979"
     },
     {
       "file": "scripts/get-ffmpeg.ps1",

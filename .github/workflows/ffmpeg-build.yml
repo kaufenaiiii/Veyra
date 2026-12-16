@@ -1,0 +1,56 @@
+# Baut Veyras schlankes FFmpeg für Windows (ffmpeg.exe, ffprobe.exe) aus festgelegten Quellen
+# und legt Programme und alle verwendeten Quellen als zwei getrennte Ergebnisse (Artifacts) ab.
+# Bauanleitung: scripts/ffmpeg-build/build.sh, Quellstände: scripts/ffmpeg-build/versions.env
+name: FFmpeg für Veyra bauen
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/ffmpeg-build/**'
+      - '.github/workflows/ffmpeg-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Quellcode holen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Werkzeuge installieren
+        run: |
+          # deb-src einschalten, damit die Quellen der Compiler-Laufzeitteile mitgesichert werden können
+          sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc-mingw-w64-x86-64-win32 binutils-mingw-w64-x86-64 mingw-w64-x86-64-dev \
+            nasm meson ninja-build pkgconf make xz-utils git curl gnupg dpkg-dev ca-certificates
+
+      - name: FFmpeg bauen und Quellen sammeln
+        env:
+          WORK: ${{ runner.temp }}/ffbuild-work
+          OUT: ${{ github.workspace }}/ffbuild-out
+        run: bash scripts/ffmpeg-build/build.sh
+
+      - name: Programme ablegen
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: veyra-ffmpeg-9.1-win64
+          path: ffbuild-out/bin
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Quellen ablegen
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: veyra-ffmpeg-9.1-sources
+          path: ffbuild-out/sources
+          if-no-files-found: error
+          retention-days: 90
