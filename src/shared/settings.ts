@@ -1,3 +1,4 @@
+import { LANGUAGES, tx, type Language, type LanguageSetting } from './i18n'
 /**
  * Programm-Einstellungen (gelten für alle Projekte, gespeichert in `%APPDATA%\Veyra\settings.json`)
  * und die Bereiche des Zwischenspeichers, die man in den Einstellungen sehen und leeren kann.
@@ -14,16 +15,18 @@ export interface AppSettings {
   glass: boolean
   /** Veröffentlichte Version: beim Start bei GitHub nach einer neuen Version fragen */
   updateCheck: boolean
+  /** Sprache der Oberfläche: automatisch (wie Windows) oder fest */
+  language: LanguageSetting
 }
 
 export const AUTOSAVE_CHOICES: readonly { seconds: number; label: string }[] = [
-  { seconds: 30, label: 'alle 30 Sekunden' },
-  { seconds: 60, label: 'jede Minute' },
-  { seconds: 120, label: 'alle 2 Minuten' },
-  { seconds: 300, label: 'alle 5 Minuten' }
+  { seconds: 30, label: tx('alle 30 Sekunden') },
+  { seconds: 60, label: tx('jede Minute') },
+  { seconds: 120, label: tx('alle 2 Minuten') },
+  { seconds: 300, label: tx('alle 5 Minuten') }
 ]
 
-export const DEFAULT_SETTINGS: AppSettings = { autosaveSeconds: 30, useProxies: true, autoProxies: true, glass: true, updateCheck: true }
+export const DEFAULT_SETTINGS: AppSettings = { autosaveSeconds: 30, useProxies: true, autoProxies: true, glass: true, updateCheck: true, language: 'auto' }
 
 /** Gespeicherte (oder geänderte) Einstellungen prüfen: Unbekanntes fällt weg, Fehlendes = Standard. */
 export function sanitizeSettings(raw: unknown, base: AppSettings = DEFAULT_SETTINGS): AppSettings {
@@ -35,7 +38,8 @@ export function sanitizeSettings(raw: unknown, base: AppSettings = DEFAULT_SETTI
     useProxies: bool(v['useProxies'], base.useProxies),
     autoProxies: bool(v['autoProxies'], base.autoProxies),
     glass: bool(v['glass'], base.glass),
-    updateCheck: bool(v['updateCheck'], base.updateCheck)
+    updateCheck: bool(v['updateCheck'], base.updateCheck),
+    language: v['language'] === 'auto' || LANGUAGES.includes(v['language'] as Language) ? (v['language'] as LanguageSetting) : base.language
   }
 }
 
@@ -54,12 +58,12 @@ export interface CacheArea {
 }
 
 export const CACHE_AREAS: readonly CacheArea[] = [
-  { id: 'proxies', name: 'Proxys', hint: 'Kleinere Kopien großer Videos für eine flüssige Vorschau', dirs: ['proxies'], jobs: ['proxy'] },
-  { id: 'pictures', name: 'Vorschaubilder', hint: 'Bilder in der Medienbibliothek und auf den Clips', dirs: ['posters', 'filmstrips'], jobs: ['poster', 'filmstrip'] },
-  { id: 'waveforms', name: 'Tonwellen', hint: 'Wellenformen auf den Clips', dirs: ['waveforms'], jobs: ['waveform'] },
-  { id: 'beats', name: 'Beats', hint: 'Erkannte Beats der Musik', dirs: ['beats'], jobs: ['beats'] },
-  { id: 'masks', name: 'Masken', hint: 'Hintergrund entfernen', dirs: ['masks'], jobs: ['matte'] },
-  { id: 'transcripts', name: 'Erkannte Sprache', hint: 'Grundlage für Untertitel', dirs: ['transcripts'], jobs: ['transcribe'] }
+  { id: 'proxies', name: tx('Proxys'), hint: tx('Kleinere Kopien großer Videos für eine flüssige Vorschau'), dirs: ['proxies'], jobs: ['proxy'] },
+  { id: 'pictures', name: tx('Vorschaubilder'), hint: tx('Bilder in der Medienbibliothek und auf den Clips'), dirs: ['posters', 'filmstrips'], jobs: ['poster', 'filmstrip'] },
+  { id: 'waveforms', name: tx('Tonwellen'), hint: tx('Wellenformen auf den Clips'), dirs: ['waveforms'], jobs: ['waveform'] },
+  { id: 'beats', name: tx('Beats'), hint: tx('Erkannte Beats der Musik'), dirs: ['beats'], jobs: ['beats'] },
+  { id: 'masks', name: tx('Masken'), hint: tx('Hintergrund entfernen'), dirs: ['masks'], jobs: ['matte'] },
+  { id: 'transcripts', name: tx('Erkannte Sprache'), hint: tx('Grundlage für Untertitel'), dirs: ['transcripts'], jobs: ['transcribe'] }
 ]
 
 export const cacheArea = (id: string): CacheArea | undefined => CACHE_AREAS.find((a) => a.id === id)

@@ -10,6 +10,8 @@ import { useEditor } from '../editor/store'
 import { toast } from '../editor/toast'
 import { closeSettings, setSetting, useSettings, useSettingsDialog } from './settings-store'
 import { CheckTile } from '../ui/CheckTile'
+import { t } from '../i18n'
+import { LANGUAGE_NAMES, LANGUAGES, type LanguageSetting } from '@shared/i18n'
 
 /**
  * Einstellungen (Datei → Einstellungen, Strg+,): Vorschau/Proxys, Speicherplatz des Zwischenspeichers,
@@ -80,9 +82,12 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
     const todo = areas.filter((a) => (sizes.get(a.id) ?? 0) > 0)
     if (!todo.length) return
     const total = todo.reduce((n, a) => n + (sizes.get(a.id) ?? 0), 0)
-    const what = todo.length === 1 ? `„${todo[0].name}“` : 'den ganzen Zwischenspeicher'
+    const question =
+      todo.length === 1
+        ? t('„{name}“ leeren ({size})?', { name: t(todo[0].name), size: formatSize(total) })
+        : t('Den ganzen Zwischenspeicher leeren ({size})?', { size: formatSize(total) })
     // eslint-disable-next-line no-alert
-    if (ask && !window.confirm(`${what} leeren (${formatSize(total)})?\n\nDas ist gefahrlos: Was ein Projekt braucht, erstellt Veyra bei Bedarf neu.`)) return
+    if (ask && !window.confirm(`${question}\n\n${t('Das ist gefahrlos: Was ein Projekt braucht, erstellt Veyra bei Bedarf neu.')}`)) return
     setWorking(todo.length === 1 ? todo[0].id : 'all')
     let freed = 0
     let kept = 0
@@ -90,7 +95,7 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
     for (const a of todo) {
       const r = await window.veyra.cacheClear(a.id)
       if (!r.ok) {
-        refused.push(r.reason ?? a.name)
+        refused.push(r.reason ?? t(a.name))
         continue
       }
       freed += r.freed
@@ -101,7 +106,13 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
     await reload()
     for (const why of refused) toast(why, 'error')
     if (freed || !refused.length)
-      toast(`${formatSize(freed)} frei gemacht${kept ? ` (${kept} ${kept === 1 ? 'Datei wird' : 'Dateien werden'} gerade benutzt und ${kept === 1 ? 'bleibt' : 'bleiben'})` : ''}.`)
+      toast(
+        !kept
+          ? t('{size} frei gemacht.', { size: formatSize(freed) })
+          : kept === 1
+            ? t('{size} frei gemacht (1 Datei wird gerade benutzt und bleibt).', { size: formatSize(freed) })
+            : t('{size} frei gemacht ({n} Dateien werden gerade benutzt und bleiben).', { size: formatSize(freed), n: kept })
+      )
   }
 
   const models: ModelRow[] = []
@@ -110,7 +121,7 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
       if (speech.models[m.id])
         models.push({
           id: `speech:${m.id}`,
-          name: `Untertitel – ${m.name}`,
+          name: `${t('Untertitel')} – ${t(m.name)}`,
           size: m.size,
           jobs: ['transcribe', 'speech-download'],
           remove: async () => {
@@ -122,12 +133,12 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
     for (const m of MATTE_MODELS)
       for (const [net, label] of [
         [m.landscape, ''],
-        [m.portrait, ' (Hochformat)']
+        [m.portrait, ` (${t('Hochformat')})`]
       ] as const)
         if (net && nets[net.file])
           models.push({
             id: `matte:${net.file}`,
-            name: `Hintergrund entfernen – ${m.name}${label}`,
+            name: `${t('Hintergrund entfernen')} – ${t(m.name)}${label}`,
             size: net.size,
             jobs: ['matte', 'matte-download'],
             remove: async () => {
@@ -139,12 +150,12 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
 
   async function removeModel(m: ModelRow): Promise<void> {
     // eslint-disable-next-line no-alert
-    if (!window.confirm(`KI-Modell „${m.name}“ (${formatSize(m.size)}) löschen?\n\nBeim nächsten Gebrauch lädt Veyra es wieder herunter.`)) return
+    if (!window.confirm(`${t('KI-Modell „{name}“ ({size}) löschen?', { name: m.name, size: formatSize(m.size) })}\n\n${t('Beim nächsten Gebrauch lädt Veyra es wieder herunter.')}`)) return
     setWorking(m.id)
     const why = await m.remove()
     setWorking(null)
     if (why) toast(why, 'error')
-    else toast(`„${m.name}“ gelöscht – ${formatSize(m.size)} frei.`)
+    else toast(t('„{name}“ gelöscht – {size} frei.', { name: m.name, size: formatSize(m.size) }))
     await reload()
   }
 
@@ -155,25 +166,42 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
   const content = (
     <>
       <section className="mb-5">
-        <h3 className={h3}>Vorschau</h3>
+        <h3 className={h3}>{t('Sprache')}</h3>
+        <select
+          data-setting="language"
+          value={settings.language}
+          onChange={(e) => void setSetting({ language: e.target.value as LanguageSetting })}
+          className="rounded-control border border-border bg-surface-2 px-2 py-1 text-sm"
+        >
+          <option value="auto">{t('Automatisch (wie Windows)')}</option>
+          {LANGUAGES.map((l) => (
+            <option key={l} value={l}>
+              {LANGUAGE_NAMES[l]}
+            </option>
+          ))}
+        </select>
+      </section>
+
+      <section className="mb-5">
+        <h3 className={h3}>{t('Vorschau')}</h3>
         <Toggle
           id="useProxies"
           checked={settings.useProxies}
           onChange={(v) => void setSetting({ useProxies: v })}
-          label="Proxys in der Vorschau benutzen"
-          hint="Lange oder große Videos laufen damit flüssiger. Der Export nimmt immer die Originaldateien."
+          label={t('Proxys in der Vorschau benutzen')}
+          hint={t('Lange oder große Videos laufen damit flüssiger. Der Export nimmt immer die Originaldateien.')}
         />
         <Toggle
           id="autoProxies"
           checked={settings.autoProxies}
           onChange={(v) => void setSetting({ autoProxies: v })}
-          label="Proxys beim Import erstellen"
-          hint="Für Videos über 720p oder länger als 10 Minuten. Braucht Rechenzeit und Speicherplatz – aus: Die Vorschau nimmt die Originale."
+          label={t('Proxys beim Import erstellen')}
+          hint={t('Für Videos über 720p oder länger als 10 Minuten. Braucht Rechenzeit und Speicherplatz – aus: Die Vorschau nimmt die Originale.')}
         />
       </section>
 
       <section className="mb-5">
-        <h3 className={h3}>Speicherplatz (Zwischenspeicher)</h3>
+        <h3 className={h3}>{t('Speicherplatz (Zwischenspeicher)')}</h3>
         <div className="divide-y divide-border rounded-control border border-border">
           {CACHE_AREAS.map((a) => {
             const u = usage?.find((x) => x.id === a.id)
@@ -181,8 +209,8 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
             return (
               <div key={a.id} data-cache-row={a.id} data-cache-bytes={u?.bytes ?? ''} className="flex items-center gap-3 px-3 py-2">
                 <div className="min-w-0 flex-1">
-                  <div className="text-sm">{a.name}</div>
-                  <div className="truncate text-xs text-muted">{busy ? `Läuft gerade: ${busy.label}` : a.hint}</div>
+                  <div className="text-sm">{t(a.name)}</div>
+                  <div className="truncate text-xs text-muted">{busy ? t('Läuft gerade: {job}', { job: busy.label }) : t(a.hint)}</div>
                 </div>
                 <span className="w-20 text-right font-mono text-xs text-muted">{u ? formatSize(u.bytes) : '…'}</span>
                 <button
@@ -191,30 +219,30 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
                   data-cache={a.id}
                   className={btn}
                   disabled={!u?.bytes || !!busy || !!working}
-                  title={busy ? 'Erst wenn die Aufgabe fertig ist' : undefined}
+                  title={busy ? t('Erst wenn die Aufgabe fertig ist') : undefined}
                   onClick={() => void clear([a], true)}
                 >
-                  {working === a.id ? 'Leert …' : 'Leeren'}
+                  {working === a.id ? t('Leert …') : t('Leeren')}
                 </button>
               </div>
             )
           })}
           <div className="flex items-center gap-3 bg-surface-2 px-3 py-2">
-            <span className="flex-1 text-sm font-medium">Zusammen</span>
+            <span className="flex-1 text-sm font-medium">{t('Zusammen')}</span>
             <span className="w-20 text-right font-mono text-xs">{usage ? formatSize(totalCache) : '…'}</span>
             <button type="button" data-action="cache-clear-all" className={btn} disabled={!totalCache || !!working} onClick={() => void clear(CACHE_AREAS, true)}>
-              {working === 'all' ? 'Leert …' : 'Alles leeren'}
+              {working === 'all' ? t('Leert …') : t('Alles leeren')}
             </button>
           </div>
         </div>
-        <p className="mt-1.5 text-xs text-muted">Leeren ist gefahrlos: Was ein Projekt braucht, erstellt Veyra bei Bedarf neu (das kostet dann wieder etwas Rechenzeit).</p>
+        <p className="mt-1.5 text-xs text-muted">{t('Leeren ist gefahrlos: Was ein Projekt braucht, erstellt Veyra bei Bedarf neu (das kostet dann wieder etwas Rechenzeit).')}</p>
       </section>
 
       <section className="mb-5">
-        <h3 className={h3}>KI-Modelle</h3>
+        <h3 className={h3}>{t('KI-Modelle')}</h3>
         {models.length === 0 ? (
           <p data-models-empty className="text-sm text-muted">
-            {speech && nets ? 'Noch keine KI-Modelle heruntergeladen.' : 'Lädt …'}
+            {speech && nets ? t('Noch keine KI-Modelle heruntergeladen.') : t('Lädt …')}
           </p>
         ) : (
           <div className="divide-y divide-border rounded-control border border-border">
@@ -224,10 +252,10 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
                 <div key={m.id} data-model-row={m.id} className="flex items-center gap-3 px-3 py-2">
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm">{m.name}</div>
-                    {busy && <div className="truncate text-xs text-muted">Wird gerade benutzt: {busy.label}</div>}
+                    {busy && <div className="truncate text-xs text-muted">{t('Wird gerade benutzt: {job}', { job: busy.label })}</div>}
                   </div>
                   <span className="w-20 text-right font-mono text-xs text-muted">{formatSize(m.size)}</span>
-                  <button type="button" data-action="model-remove" className={btn} disabled={!!busy || !!working} onClick={() => void removeModel(m)} title="Löschen">
+                  <button type="button" data-action="model-remove" className={btn} disabled={!!busy || !!working} onClick={() => void removeModel(m)} title={t('Löschen')}>
                     <Trash2 size={13} />
                   </button>
                 </div>
@@ -235,16 +263,16 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
             })}
           </div>
         )}
-        <p className="mt-1.5 text-xs text-muted">Gelöschte Modelle lädt Veyra beim nächsten Gebrauch wieder herunter.</p>
+        <p className="mt-1.5 text-xs text-muted">{t('Gelöschte Modelle lädt Veyra beim nächsten Gebrauch wieder herunter.')}</p>
       </section>
 
       <button type="button" data-action="settings-more" className="flex items-center gap-1 text-sm text-muted hover:text-text" onClick={() => setMore(!more)} aria-expanded={more}>
-        {more ? <ChevronDown size={15} /> : <ChevronRight size={15} />} Mehr
+        {more ? <ChevronDown size={15} /> : <ChevronRight size={15} />} {t('Mehr')}
       </button>
       {more && (
         <section data-settings-more className="mt-3 space-y-4 rounded-control border border-border p-3">
           <label className="block text-sm">
-            <span className="mb-1 block">Sicherung gegen Absturz</span>
+            <span className="mb-1 block">{t('Sicherung gegen Absturz')}</span>
             <select
               data-setting="autosaveSeconds"
               value={settings.autosaveSeconds}
@@ -253,29 +281,29 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
             >
               {AUTOSAVE_CHOICES.map((c) => (
                 <option key={c.seconds} value={c.seconds}>
-                  {c.label}
+                  {t(c.label)}
                 </option>
               ))}
             </select>
             <span className="mt-1 block text-xs text-muted">
-              Veyra sichert ungespeicherte Änderungen im Hintergrund, damit nach einem Absturz nichts verloren geht. Deine Projektdatei wird dabei nicht überschrieben.
+              {t('Veyra sichert ungespeicherte Änderungen im Hintergrund, damit nach einem Absturz nichts verloren geht. Deine Projektdatei wird dabei nicht überschrieben.')}
             </span>
           </label>
           <CheckTile
             data-setting="updateCheck"
             on={settings.updateCheck}
             onChange={(v) => void setSetting({ updateCheck: v })}
-            label="Beim Start nach Updates suchen"
-            hint="Fragt bei GitHub nach einer neuen Version. Dabei sieht GitHub deine IP-Adresse – sonst wird nichts übertragen."
+            label={t('Beim Start nach Updates suchen')}
+            hint={t('Fragt bei GitHub nach einer neuen Version. Dabei sieht GitHub deine IP-Adresse – sonst wird nichts übertragen.')}
           />
           <div className="text-sm">
-            <span className="mb-1 block">Ordner</span>
+            <span className="mb-1 block">{t('Ordner')}</span>
             <div className="flex flex-wrap gap-2">
               <button type="button" className={`${btn} flex items-center gap-1.5`} onClick={() => void window.veyra.openAppFolder('cache')}>
-                <FolderOpen size={13} /> Zwischenspeicher
+                <FolderOpen size={13} /> {t('Zwischenspeicher')}
               </button>
               <button type="button" className={`${btn} flex items-center gap-1.5`} onClick={() => void window.veyra.openAppFolder('data')}>
-                <FolderOpen size={13} /> Einstellungen, KI-Modelle und Logs
+                <FolderOpen size={13} /> {t('Einstellungen, KI-Modelle und Logs')}
               </button>
             </div>
           </div>
@@ -287,7 +315,7 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
   if (inline)
     return (
       <div data-settings-dialog="page" className="flex max-w-[640px] flex-col">
-        <h1 className="mb-5 text-[26px] font-semibold tracking-[-0.02em]">Einstellungen</h1>
+        <h1 className="mb-5 text-[26px] font-semibold tracking-[-0.02em]">{t('Einstellungen')}</h1>
         {content}
       </div>
     )
@@ -297,8 +325,8 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
       <div data-settings-dialog className="max-h-[85vh] w-[40rem] overflow-y-auto rounded-panel border border-border bg-surface p-5 shadow-dialog animate-pop">
         <div className="mb-4 flex items-center gap-2">
           <Settings size={18} className="text-accent" />
-          <h2 className="text-lg font-semibold">Einstellungen</h2>
-          <button type="button" data-action="settings-close" className="ml-auto rounded-control p-1 text-muted hover:bg-border" onClick={closeSettings} title="Schließen (Esc)">
+          <h2 className="text-lg font-semibold">{t('Einstellungen')}</h2>
+          <button type="button" data-action="settings-close" className="ml-auto rounded-control p-1 text-muted hover:bg-border" onClick={closeSettings} title={t('Schließen (Esc)')}>
             <X size={16} />
           </button>
         </div>

@@ -5,6 +5,7 @@ import { readdir, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { APP_NAME } from '@shared/app-info'
 import { IPC } from '@shared/ipc'
+import { resolveLanguage, setLanguage } from '@shared/i18n'
 import { busyJob, cacheArea, CACHE_AREAS, formatSize, sanitizeSettings, type AppSettings, type CacheClearResult, type CacheUsage } from '@shared/settings'
 import { cacheDir } from './ffmpeg'
 import { currentJobs } from './jobs'
@@ -26,6 +27,9 @@ export function onSettingsChange(cb: (s: AppSettings) => void): void {
 }
 let writing: Promise<void> = Promise.resolve()
 
+/** Sprache für Dialoge und Meldungen des Hauptprozesses (automatisch = wie Windows) */
+const applyLanguage = (s: AppSettings): void => setLanguage(resolveLanguage(s.language, app.getPreferredSystemLanguages()))
+
 export function getSettings(): AppSettings {
   if (!settings) {
     try {
@@ -34,6 +38,7 @@ export function getSettings(): AppSettings {
       log('warn', `Einstellungen unlesbar, nehme Standardwerte: ${String(err)}`)
       settings = sanitizeSettings(null)
     }
+    applyLanguage(settings)
   }
   return settings
 }
@@ -52,6 +57,7 @@ function setSettings(patch: Partial<AppSettings>): AppSettings {
       await rename(`${file}.tmp`, file)
     })
     .catch((err) => log('error', `Einstellungen nicht gespeichert: ${String(err)}`))
+  applyLanguage(next)
   for (const w of BrowserWindow.getAllWindows()) w.webContents.send(IPC.settingsChanged, next)
   for (const cb of changeListeners) cb(next)
   return next

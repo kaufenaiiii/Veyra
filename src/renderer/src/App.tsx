@@ -22,6 +22,7 @@ import { Launcher } from './launcher/Launcher'
 import { EditorNewProjectDialog, runLauncherAction, useNewProjectDialog } from './launcher/editor-side'
 import { AskDialog, askOpen } from './ui/AskDialog'
 import { TechTest } from './techtest/TechTest'
+import { useLanguage } from './i18n'
 
 // Dateien, die NEBEN eine Ablagefläche fallen, sollen nicht das Fenster "öffnen".
 window.addEventListener('dragover', (e) => e.preventDefault())
@@ -39,6 +40,7 @@ function fileKey(e: KeyboardEvent): string | null {
 
 export function App(): React.JSX.Element {
   const view = useView((s) => s.view)
+  useLanguage()
   useExportFinishedToasts()
 
   useEffect(() => {

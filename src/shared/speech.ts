@@ -1,3 +1,4 @@
+import { tx } from './i18n'
 /**
  * Spracherkennung (Auto-Untertitel) mit whisper.cpp.
  *
@@ -49,7 +50,7 @@ const HF = 'https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955
 export const WHISPER_MODELS: readonly WhisperModel[] = [
   {
     id: 'base',
-    name: 'Schnell',
+    name: tx('Schnell'),
     detail: 'Flott, aber mehr Fehler bei Deutsch.',
     file: 'ggml-base-q5_1.bin',
     url: `${HF}/ggml-base-q5_1.bin`,
@@ -59,7 +60,7 @@ export const WHISPER_MODELS: readonly WhisperModel[] = [
   },
   {
     id: 'small',
-    name: 'Ausgewogen',
+    name: tx('Ausgewogen'),
     detail: 'Mittlere Größe und Genauigkeit.',
     file: 'ggml-small-q5_1.bin',
     url: `${HF}/ggml-small-q5_1.bin`,
@@ -69,7 +70,7 @@ export const WHISPER_MODELS: readonly WhisperModel[] = [
   },
   {
     id: 'large-v3-turbo',
-    name: 'Genau',
+    name: tx('Genau'),
     detail: 'Beste Erkennung für Deutsch. Empfohlen.',
     file: 'ggml-large-v3-turbo-q5_0.bin',
     url: `${HF}/ggml-large-v3-turbo-q5_0.bin`,

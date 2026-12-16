@@ -1,5 +1,6 @@
 import { sourceLength } from './project/speed'
 import { CUTOUT_BGS, CUTOUT_MODELS, type Clip, type Cutout, type CutoutBg, type CutoutModel, type MediaClip, type MediaItem, type Project } from './project/types'
+import { tx } from './i18n'
 
 /**
  * Hintergrund entfernen (Freistellen): KI-Modelle, Format des Zwischenspeichers und Bereichs-Rechnung.
@@ -50,7 +51,7 @@ const ONE = [1, 1, 1] as const
 export const MATTE_MODELS: readonly MatteModel[] = [
   {
     id: 'person',
-    name: 'Personen',
+    name: tx('Personen'),
     detail: 'Für Menschen (Facecam, Vlog). Schnell, ruhige Kanten.',
     speed: '1 Minute Video ≈ 15 s',
     license: 'Longpipe matting „large“ (MIT)',
@@ -83,7 +84,7 @@ export const MATTE_MODELS: readonly MatteModel[] = [
   },
   {
     id: 'all',
-    name: 'Alles',
+    name: tx('Alles'),
     detail: 'Für alles Auffällige: auch Tiere, Gegenstände, Spielfiguren. Genauer, aber langsam.',
     speed: '1 Minute Video ≈ 6 min',
     license: 'BiRefNet lite (MIT)',
