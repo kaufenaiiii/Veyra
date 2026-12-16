@@ -9,11 +9,13 @@ describe('Einstellungen', () => {
   })
 
   it('Änderungen auf bestehende Werte, nur erlaubte Abstände', () => {
-    const base = { autosaveSeconds: 120, useProxies: false, autoProxies: false, glass: false }
+    const base = { autosaveSeconds: 120, useProxies: false, autoProxies: false, glass: false, updateCheck: true }
     expect(sanitizeSettings({ autosaveSeconds: 300 }, base)).toEqual({ ...base, autosaveSeconds: 300 })
     expect(sanitizeSettings({ autosaveSeconds: 31 }, base)).toEqual(base)
     expect(sanitizeSettings({ useProxies: true }, base).useProxies).toBe(true)
     expect(sanitizeSettings({ glass: true }, base).glass).toBe(true)
+    expect(sanitizeSettings({ updateCheck: false }, base).updateCheck).toBe(false)
+    expect(sanitizeSettings({ updateCheck: 'nein' }, base).updateCheck).toBe(true)
   })
 
   it('Zwischenspeicher-Bereiche: eindeutig, laufende Jobs blockieren nur ihren Bereich', () => {

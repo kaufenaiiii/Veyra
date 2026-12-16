@@ -261,6 +261,13 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
               Veyra sichert ungespeicherte Änderungen im Hintergrund, damit nach einem Absturz nichts verloren geht. Deine Projektdatei wird dabei nicht überschrieben.
             </span>
           </label>
+          <CheckTile
+            data-setting="updateCheck"
+            on={settings.updateCheck}
+            onChange={(v) => void setSetting({ updateCheck: v })}
+            label="Beim Start nach Updates suchen"
+            hint="Fragt bei GitHub nach einer neuen Version. Dabei sieht GitHub deine IP-Adresse – sonst wird nichts übertragen."
+          />
           <div className="text-sm">
             <span className="mb-1 block">Ordner</span>
             <div className="flex flex-wrap gap-2">

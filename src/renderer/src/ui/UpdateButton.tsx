@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import { ArrowDownToLine } from 'lucide-react'
+import { GITHUB_REPO } from '@shared/app-info'
 import type { UpdateState } from '@shared/update'
 import { toast } from '../editor/toast'
 import { ask } from './AskDialog'
 
 /**
- * Knopf „Update“ oben rechts (Editor und Launcher). Er erscheint nur, wenn im Bau-Ordner ein neueres
- * Setup liegt (src/main/update.ts). Klick → kurze Rückfrage → Veyra schließt sich (fragt vorher wie
- * immer nach dem Speichern), installiert still und startet neu.
+ * Knopf „Update“ oben rechts (Editor und Launcher). Er erscheint nur, wenn es eine neuere Version gibt –
+ * im eigenen Bau-Ordner oder auf GitHub (src/main/update.ts). Klick → kurze Rückfrage → (bei GitHub
+ * Setup herunterladen und prüfen) → Veyra schließt sich (fragt vorher wie immer nach dem Speichern),
+ * installiert still und startet neu. Version ohne Installation: öffnet die Download-Seite.
  */
 export function UpdateButton(): React.JSX.Element | null {
   const [s, setS] = useState<UpdateState | null>(null)
@@ -28,6 +30,12 @@ export function UpdateButton(): React.JSX.Element | null {
   }, [])
 
   if (!s || s.status === 'none') return null
+  if (s.status === 'downloading')
+    return (
+      <span data-update="downloading" className="flex h-9 items-center gap-1.5 rounded-full bg-success/12 px-3.5 text-[13px] font-medium tabular-nums text-success" title={`Version ${s.version} wird heruntergeladen`}>
+        <ArrowDownToLine size={15} className="animate-pulse" /> Update lädt … {Math.round((s.progress ?? 0) * 100)} %
+      </span>
+    )
   if (s.status === 'installing')
     return (
       <span data-update="installing" className="flex h-9 items-center gap-1.5 rounded-full bg-success/12 px-3.5 text-[13px] font-medium text-success" title="Das Update wird installiert, sobald Veyra geschlossen ist">
@@ -52,9 +60,23 @@ export function UpdateButton(): React.JSX.Element | null {
 }
 
 async function installUpdate(s: UpdateState): Promise<void> {
+  if (s.manual) {
+    const choice = await ask(
+      `Version ${s.version} ist da`,
+      'Du nutzt Veyra ohne Installation. Lade auf der Download-Seite die neue ZIP-Datei herunter und entpacke sie anstelle der alten. Deine Projekte und Einstellungen bleiben erhalten.',
+      [
+        { label: 'Download-Seite öffnen', variant: 'primary' },
+        { label: 'Später', variant: 'secondary' }
+      ]
+    )
+    if (choice !== 0) return
+    const r = await window.veyra.updateInstall()
+    if (!r.ok) toast(r.error ?? 'Seite konnte nicht geöffnet werden', 'error')
+    return
+  }
   const choice = await ask(
     `Update auf Version ${s.version}`,
-    'Veyra schließt sich, installiert das Update (dauert etwa eine Minute, man sieht dabei nichts) und startet danach von selbst neu. Hast du ungespeicherte Änderungen, fragt Veyra vorher, ob sie gespeichert werden sollen.',
+    `${s.source === 'github' ? 'Veyra lädt das Update herunter, prüft es, schließt sich dann' : 'Veyra schließt sich'}, installiert das Update mit einem Fortschrittsfenster und startet danach von selbst neu. Hast du ungespeicherte Änderungen, fragt Veyra vorher, ob sie gespeichert werden sollen.`,
     [
       { label: 'Jetzt aktualisieren', variant: 'primary' },
       { label: 'Später', variant: 'secondary' }
@@ -68,8 +90,9 @@ async function installUpdate(s: UpdateState): Promise<void> {
 /** Menü „Nach Updates suchen“ */
 export async function checkForUpdates(): Promise<void> {
   const s = await window.veyra.updateCheck()
-  if (!s.supported && s.publicBuild) toast(`Diese Version ${s.current} sucht nicht selbst nach Updates. Neue Versionen gibt es auf github.com/kaufenaiiii/Veyra.`)
+  if (!s.supported && s.publicBuild) toast(`Neue Versionen gibt es auf github.com/${GITHUB_REPO}.`)
   else if (!s.supported) toast('Updates gibt es nur im installierten Veyra (nicht beim Start aus dem Entwicklungsordner).')
+  else if (s.offline) toast('GitHub ist gerade nicht erreichbar. Ist das Internet da? Bitte später noch einmal versuchen.', 'error')
   else if (s.status === 'none') toast(`Veyra ist auf dem neuesten Stand (Version ${s.current}).`)
   else toast(`Version ${s.version} ist da – oben rechts auf „Update“ klicken.`)
 }

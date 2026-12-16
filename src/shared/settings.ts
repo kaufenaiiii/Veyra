@@ -12,6 +12,8 @@ export interface AppSettings {
   autoProxies: boolean
   /** Glas-Effekt im Editor (Windows 11: das Hintergrundbild schimmert leicht durch) – zum Ausprobieren */
   glass: boolean
+  /** Veröffentlichte Version: beim Start bei GitHub nach einer neuen Version fragen */
+  updateCheck: boolean
 }
 
 export const AUTOSAVE_CHOICES: readonly { seconds: number; label: string }[] = [
@@ -21,7 +23,7 @@ export const AUTOSAVE_CHOICES: readonly { seconds: number; label: string }[] = [
   { seconds: 300, label: 'alle 5 Minuten' }
 ]
 
-export const DEFAULT_SETTINGS: AppSettings = { autosaveSeconds: 30, useProxies: true, autoProxies: true, glass: true }
+export const DEFAULT_SETTINGS: AppSettings = { autosaveSeconds: 30, useProxies: true, autoProxies: true, glass: true, updateCheck: true }
 
 /** Gespeicherte (oder geänderte) Einstellungen prüfen: Unbekanntes fällt weg, Fehlendes = Standard. */
 export function sanitizeSettings(raw: unknown, base: AppSettings = DEFAULT_SETTINGS): AppSettings {
@@ -32,7 +34,8 @@ export function sanitizeSettings(raw: unknown, base: AppSettings = DEFAULT_SETTI
     autosaveSeconds: secs,
     useProxies: bool(v['useProxies'], base.useProxies),
     autoProxies: bool(v['autoProxies'], base.autoProxies),
-    glass: bool(v['glass'], base.glass)
+    glass: bool(v['glass'], base.glass),
+    updateCheck: bool(v['updateCheck'], base.updateCheck)
   }
 }
 

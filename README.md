@@ -16,15 +16,15 @@
 
 ## Herunterladen
 
-### **[⬇ Veyra herunterladen](https://github.com/kaufenaiiii/Veyra/releases/download/v1.2.4/Veyra-Setup-1.2.4.exe)**
+### **[⬇ Veyra herunterladen](https://github.com/kaufenaiiii/Veyra/releases/download/v1.2.5/Veyra-Setup-1.2.5.exe)**
 
-Version 1.2.4 für Windows 10/11 (64 Bit), 166 MB. Datei öffnen und den
+Version 1.2.5 für Windows 10/11 (64 Bit), 166 MB. Datei öffnen und den
 Schritten folgen – Veyra erscheint danach im Startmenü.
 
 Windows warnt beim ersten Start, weil Veyra nicht digital signiert ist:
 **„Weitere Informationen“ → „Trotzdem ausführen“**. Das ist eine frühe
 Testversion – rechne mit Fehlern und sichere wichtige Projekte.
-[Alle Dateien, Prüfsummen und Quellen](https://github.com/kaufenaiiii/Veyra/releases/tag/v1.2.4)
+[Alle Dateien, Prüfsummen und Quellen](https://github.com/kaufenaiiii/Veyra/releases/tag/v1.2.5)
 
 Veyra ist ein Videoschnittprogramm für Windows mit deutscher Oberfläche.
 Schneide lange Aufnahmen, baue Gaming-Highlights zusammen und gestalte deine
@@ -65,7 +65,7 @@ Echte Aufnahmen aus Veyra **1.2.3**.
 | **Ton bearbeiten** | Wellenformen, Stereo-Pegel, Lautstärke sowie Ein- und Ausblenden |
 | **Tempo & Ausgabe** | Geschwindigkeit und Speed-Ramps, Hochkant- und Querformat, Videoexport |
 
-Die Angaben beziehen sich auf Veyra **1.2.4**.
+Die Angaben beziehen sich auf Veyra **1.2.5**.
 
 ## Aus dem Quellcode starten
 
@@ -121,8 +121,16 @@ Setup und Programm sind nicht digital signiert. Windows SmartScreen zeigt
 deshalb beim ersten Start eine Warnung („Weitere Informationen“ →
 „Trotzdem ausführen“). Die SHA256-Prüfsummen stehen im Release.
 
-Die veröffentlichte Version sucht nicht selbst nach Updates. Neue Versionen
-erscheinen unter [Releases](https://github.com/kaufenaiiii/Veyra/releases).
+### Updates
+
+Ab 1.2.5 fragt Veyra kurz nach dem Start bei GitHub, ob es ein neueres
+Release gibt. Dabei sieht GitHub die IP-Adresse, sonst wird nichts
+übertragen. Ist eine neue Version da, erscheint oben rechts der Knopf
+„Update“. Ein Klick lädt das Setup, prüft es gegen die SHA-256-Prüfsumme,
+die GitHub für die Datei angibt, und installiert es nach dem Schließen.
+In der Version ohne Installation öffnet der Knopf stattdessen die
+Download-Seite. Die automatische Suche lässt sich unter Einstellungen → Mehr
+ausschalten; „Nach Updates suchen“ im Menü fragt dann nur auf Wunsch.
 `npm.cmd run dist` baut weiterhin eine Version mit lokalem Update-Ordner
 für die eigene Entwicklung.
 

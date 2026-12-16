@@ -220,10 +220,10 @@ export interface VeyraApi {
   openLogs(): Promise<void>
   /** Update-Stand (meldet „gerade aktualisiert“ nur beim ersten Aufruf) */
   updateGetState(): Promise<UpdateState>
-  /** Jetzt im Update-Ordner nachsehen */
+  /** Jetzt nachsehen (Update-Ordner oder GitHub) */
   updateCheck(): Promise<UpdateState>
-  /** Update prüfen und Veyra zum Installieren schließen */
-  updateInstall(): Promise<{ ok: boolean; error?: string }>
+  /** Update laden und prüfen, dann Veyra zum Installieren schließen (Version ohne Installation: Download-Seite öffnen) */
+  updateInstall(): Promise<{ ok: boolean; error?: string; opened?: boolean }>
   onUpdateState(cb: (s: UpdateState) => void): () => void
   log(level: LogLevel, message: string): void
   quit(): Promise<void>
