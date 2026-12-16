@@ -12,7 +12,7 @@ const destination = path.join(root, 'release', 'source-review-' + version + '-' 
 if (fs.existsSync(destination)) throw new Error('Ziel existiert bereits')
 fs.mkdirSync(destination, { recursive: true })
 
-const directories = ['src', 'scripts', 'resources/licenses', 'resources/update', 'docs/third-party', '.github/ISSUE_TEMPLATE']
+const directories = ['src', 'scripts', 'resources/licenses', 'resources/update', 'docs/third-party', 'docs/assets', '.github/ISSUE_TEMPLATE']
 const files = [
   'LICENSE', 'LICENSE-DIRECTML-EXCEPTION.txt', 'README.md', 'CONTRIBUTING.md',
   'package.json', 'package-lock.json', 'tsconfig.json', 'electron.vite.config.ts',

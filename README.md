@@ -1,100 +1,118 @@
-# Veyra
+![Veyra – Einfach schneiden. Videoschnitt für Windows.](docs/assets/veyra-banner.png)
+
+<p align="center">
+  <a href="#was-veyra-kann">Funktionen</a>
+  &nbsp;·&nbsp;
+  <a href="#aus-dem-quellcode-starten">Loslegen</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/kaufenaiiii/Veyra/issues/new/choose">Fehler melden</a>
+  &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Mitmachen</a>
+</p>
 
 Veyra ist ein Videoschnittprogramm für Windows mit deutscher Oberfläche.
-Es ist auf lange Aufnahmen, Gaming-Clips und einen einfachen Schnittablauf ausgelegt.
+Schneide lange Aufnahmen, baue Gaming-Highlights zusammen und gestalte deine
+Clips mit Effekten, Übergängen und Texten.
 
-Veyras Quellcode wird unter GNU GPL Version 3 mit zusätzlicher
-DirectML-Erlaubnis veröffentlicht.
-Die fertigen Windows-Installer sind noch nicht öffentlich freigegeben.
+> **Quellcode verfügbar · Windows-Installer in Vorbereitung**
+>
+> Du kannst Veyra bereits selbst bauen. Ein fertiges Setup zum direkten
+> Installieren ist noch nicht veröffentlicht.
 
-## Funktionen
+## Was Veyra kann
 
-- Videos, Audiodateien und Bilder importieren.
-- Mehrere Spuren bearbeiten, Clips teilen, trimmen und verschieben.
-- Effekte, Übergänge, Texte und Textanimationen verwenden.
-- Untertitel mit herunterladbaren Spracherkennungsmodellen erzeugen.
-- Lautstärke, Bildausschnitt und Geschwindigkeit bearbeiten.
-- Projekte speichern und Videos exportieren.
+| Bereich | Möglichkeiten |
+| --- | --- |
+| **Schneiden** | Mehrere Video- und Audiospuren, Teilen, Trimmen, Verschieben, Einrasten und Rückgängig |
+| **Bild gestalten** | 28 Effekte, Bildausschnitt, Position, Deckkraft und animierte Keyframes |
+| **Übergänge** | 28 Übergänge mit Vorschau direkt in der Bibliothek |
+| **Text & Untertitel** | Textvorlagen, 10 Textanimationen und automatisch erzeugte Untertitel |
+| **Ton bearbeiten** | Wellenformen, Stereo-Pegel, Lautstärke sowie Ein- und Ausblenden |
+| **Tempo & Ausgabe** | Geschwindigkeit und Speed-Ramps, Hochkant- und Querformat, Videoexport |
 
-Mit dem Mausrad scrollst du durch die Timeline-Spuren nach oben und unten.
-Strg + Mausrad zoomt um den Mauszeiger. Über die Übersichtsleiste kannst du
-den sichtbaren Zeitbereich verschieben.
-
-## Entwicklungsstand
-
-Der aktuelle lokale Stand ist 1.2.3. Er wurde hauptsächlich auf einem
-Windows-PC mit AMD-Grafikkarte getestet. Andere Grafikkarten und PCs benötigen
-weitere Tests. Eine vollständige Liste unterstützter Systeme ist noch offen.
-
-Für den vorgesehenen Windows-Build wird ein 64-Bit-System benötigt.
-Hardware-Encoding hängt von Grafikkarte, Treiber und FFmpeg-Build ab.
-Einige KI-Funktionen laden zusätzliche Modelle herunter und benötigen dafür
-eine Internetverbindung sowie freien Speicherplatz.
+Die Angaben beziehen sich auf den Quellcode-Stand **1.2.3**.
 
 ## Aus dem Quellcode starten
 
-Du brauchst Windows, Git sowie eine aktuelle Node.js-LTS-Version mit npm.
-Eine frische Installation der Abhängigkeiten und der Neuaufbau wurden in
-einem getrennten Ordner auf dem Entwicklungs-PC geprüft.
-Ein Test auf einem zweiten PC steht noch aus.
-
-Im Projektordner führst du aus
+Du brauchst **Windows x64**, **Git** und **Node.js mit npm**.
 
 ```powershell
+git clone https://github.com/kaufenaiiii/Veyra.git
+Set-Location Veyra
 npm.cmd ci
 powershell -ExecutionPolicy Bypass -File scripts/get-ffmpeg.ps1
 powershell -ExecutionPolicy Bypass -File scripts/get-whisper.ps1
 npm.cmd run dev
 ```
 
-Die Downloadskripte holen zusätzliche Programme. Das FFmpeg-Skript lädt die feste Version 9.1 und prüft das Archiv per
-SHA256. Die vollständigen zugehörigen Quellen der statisch eingebundenen
-Bibliotheken fehlen für den öffentlichen Binärrelease noch.
+Die beiden Skripte laden FFmpeg und die Spracherkennungs-Engine.
+Zusätzliche Modelle für Untertitel und Freistellen werden bei Bedarf
+in Veyra heruntergeladen.
 
-## Prüfen und bauen
+<details>
+<summary><strong>Build, Tests und technische Hinweise</strong></summary>
+
+### Prüfen und bauen
 
 ```powershell
 npm.cmd run typecheck
 npm.cmd test
 npm.cmd run build
+npm.cmd run licenses
 ```
 
-`npm.cmd run dist` erstellt Setup und portable ZIP-Datei im Ordner `release`.
-Vor einer Weitergabe müssen die Lizenzhinweise und die zugehörigen Quellen
-der mitgelieferten Komponenten vollständig bereitstehen.
+Eine frische Installation der Abhängigkeiten, der Build und alle 391 Tests
+wurden für Stand 1.2.3 in einem getrennten Ordner auf dem Entwicklungs-PC
+geprüft. Ein Test auf einem zweiten PC steht noch aus.
 
-## Updates
+Die bisherigen Praxistests fanden hauptsächlich mit einer AMD-Grafikkarte
+statt. Hardware-Encoding hängt von Grafikkarte, Treiber und FFmpeg-Build ab.
 
-Der bisherige Updater sucht lokal nach neu gebauten Installationsdateien.
-Öffentliche Updates über GitHub sind noch nicht eingerichtet. Ein öffentlicher
-Build muss diesen lokalen Updateweg entsprechend anpassen.
+### Setup und portable Version
 
-## Fehler melden
+`npm.cmd run dist` erstellt Setup und portable ZIP-Datei im Ordner
+`release`. Vor einer öffentlichen Weitergabe sind die vollständigen
+zugehörigen Quellen der mitgelieferten Komponenten bereitzustellen.
+Beim verwendeten FFmpeg-9.1-Build ist dieser Punkt noch offen.
+Der Stand ist in [Quellen und Nachweise](docs/QUELLEN-UND-NACHWEISE.md)
+dokumentiert.
 
-Beschreibe, was du gemacht hast, welches Ergebnis du erwartet hast und was
-tatsächlich passiert ist. Nenne Veyra-Version, Windows-Version und Grafikkarte.
-Bei Exportproblemen helfen Format, Auflösung und Bildrate der Quelldatei.
+Der vorhandene Updater sucht lokal nach neu gebauten Installationsdateien.
+Öffentliche Updates über GitHub sind noch nicht eingerichtet.
+
+</details>
+
+## Schnell zurechtfinden
+
+| Aktion | Bedienung |
+| --- | --- |
+| Clip teilen | **S** |
+| Rückgängig | **Strg + Z** |
+| Durch die Timeline-Spuren scrollen | **Mausrad** |
+| Am Mauszeiger zoomen | **Strg + Mausrad** |
+| Anderen Zeitbereich zeigen | Den Ausschnitt in der Übersichtsleiste verschieben |
+
+## Gemeinsam besser machen
+
+**Ein Fehler ist dir aufgefallen?** Nutze die
+[Fehlermeldevorlage](https://github.com/kaufenaiiii/Veyra/issues/new/choose).
+Hilfreich sind die Veyra-Version, deine Windows-Version und die Schritte,
+mit denen sich das Problem wiederholen lässt.
+
+**Du möchtest etwas beitragen?** In [CONTRIBUTING.md](CONTRIBUTING.md)
+findest du Hinweise zum Entwickeln, Testen und Einreichen von Änderungen.
+
 Teile nur Material, das du veröffentlichen darfst. Entferne persönliche
-Informationen aus Screenshots, Projekten und Protokollen.
-
-Hinweise für Beiträge stehen in [CONTRIBUTING.md](CONTRIBUTING.md).
+Angaben aus Screenshots und Protokollen.
 
 ## Lizenz
 
-Copyright (c) 2026 kaufenaiiii und weitere Veyra-Beitragende.
+Veyras eigener Code steht unter **GNU GPL Version 3** mit einer gezielten
+**zusätzlichen Erlaubnis für DirectML**.
 
-Der eigene Programmcode von Veyra wird unter GNU GPL Version 3 veröffentlicht
-(`GPL-3.0-only`) mit einer gezielten
-[zusätzlichen Erlaubnis für DirectML](LICENSE-DIRECTML-EXCEPTION.txt).
-Den vollständigen GPL-Text findest du in [LICENSE](LICENSE).
-Weitergabe und Änderungen sind nach diesen Bedingungen erlaubt, auch
-kommerziell. Veyra wird ohne die in der Lizenz ausgeschlossene Gewährleistung
-bereitgestellt.
+[GPLv3](LICENSE) · [DirectML-Zusatzerlaubnis](LICENSE-DIRECTML-EXCEPTION.txt) ·
+[Drittanbieter und Schriften](docs/LIZENZEN.md)
 
-Fremde Komponenten behalten ihre eigenen Lizenzen. Dazu gehören die Schriften,
-Bibliotheken, externen Programme und separat heruntergeladenen Modelle.
-Siehe [die Lizenzübersicht](docs/LIZENZEN.md) und
-[die Drittanbieterhinweise](resources/licenses/DRITTANBIETER.txt).
-Die Prüfung der Binärpakete für die erste öffentliche Version läuft noch.
-Der aktuelle Stand der Quellenprüfung steht in
-[Quellen und Nachweise](docs/QUELLEN-UND-NACHWEISE.md).
+Fremde Komponenten behalten ihre eigenen Lizenzen.
+
+Copyright © 2026 kaufenaiiii und weitere Veyra-Beitragende.
