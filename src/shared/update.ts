@@ -30,6 +30,8 @@ export interface UpdateState {
   version?: string
   /** Nur im installierten Veyra gibt es Updates (nicht beim Starten aus dem Entwicklungsordner) */
   supported: boolean
+  /** Öffentlicher Build: keine lokale Update-Quelle, neue Versionen gibt es auf GitHub */
+  publicBuild?: boolean
   /** Gerade erfolgreich aktualisiert auf diese Version (wird einmal gemeldet) */
   justUpdated?: string
   /** Das letzte Update hat nicht geklappt (wird einmal gemeldet) */

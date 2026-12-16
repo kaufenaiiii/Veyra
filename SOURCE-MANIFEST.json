@@ -168,8 +168,8 @@
     },
     {
       "file": "electron.vite.config.ts",
-      "bytes": 881,
-      "sha256": "907611737f7a44cc578bb7ab668bf2fc88a5d2b55af05d0a93c73a8a406cb6e8"
+      "bytes": 1120,
+      "sha256": "2a84f96ea3f4cafa242819a6f32f12811b828078bd01ba3a2e04be49916c1f42"
     },
     {
       "file": "package-lock.json",
@@ -178,8 +178,8 @@
     },
     {
       "file": "package.json",
-      "bytes": 3955,
-      "sha256": "7e47a3d4987a3eafe03a48e9b5d1b2830a172f66c882bbcb493d98e815b8731f"
+      "bytes": 4008,
+      "sha256": "79d6f9d9a515f4a43a79154fdc30968b50cefe92694a2fa53e6c8ba7b8ca42ad"
     },
     {
       "file": "resources/licenses/DRITTANBIETER.txt",
@@ -408,8 +408,8 @@
     },
     {
       "file": "scripts/dist.cjs",
-      "bytes": 1853,
-      "sha256": "d87942d7142c4be77cadd11e41a898976abbf63b43226e64035b163ad25686fa"
+      "bytes": 2775,
+      "sha256": "a1cc56c01a22e61320e4f5f2043cb17fc819b30d9fa9321be9c195d6e527e432"
     },
     {
       "file": "scripts/ffmpeg-build/build.sh",
@@ -568,8 +568,8 @@
     },
     {
       "file": "src/main/update.ts",
-      "bytes": 8483,
-      "sha256": "07b5cfc7ddf72d03cdfda88d6dbf329410c2f66f85d9ee5dca58a1aed3017cbe"
+      "bytes": 8680,
+      "sha256": "da194700cb384d9035ab8f1eb68c673772fcfaad4d2f1b81e3d5fd24a827f3d0"
     },
     {
       "file": "src/main/window-load.ts",
@@ -1888,8 +1888,8 @@
     },
     {
       "file": "src/renderer/src/ui/UpdateButton.tsx",
-      "bytes": 3258,
-      "sha256": "8a81dcd304956fbeb6aedd9156886ba622b3d6dc6d52d5c99ba9ee428f7999e7"
+      "bytes": 3426,
+      "sha256": "34db8b0cbe4ee04f63e98856d7729c6466bfb2e4fde3835a37d4846c83ce52df"
     },
     {
       "file": "src/renderer/src/ui/WindowButtons.tsx",
@@ -2378,8 +2378,8 @@
     },
     {
       "file": "src/shared/update.ts",
-      "bytes": 2830,
-      "sha256": "9bb30140c082b437fe05f8cf1c3c1adc27ca1796f46add29a504b2745b730793"
+      "bytes": 2946,
+      "sha256": "65f21951950115218d3297c2e39579533fe3bcc03cebf2fb235c16769934c9a0"
     },
     {
       "file": "src/shared/waveform.test.ts",

@@ -16,8 +16,10 @@ import interFont from '../renderer/src/assets/fonts/inter/Inter-VF.ttf?asset'
 
 /** Bau-Nummer und Update-Ordner werden beim Bauen eingesetzt (electron.vite.config.ts); 0 = Entwicklung */
 const OWN_BUILD_ID = __VEYRA_BUILD_ID__
-const supported = (): boolean => (app.isPackaged && OWN_BUILD_ID > 0) || !!process.env['VEYRA_UPDATE_TEST']
 const updateDir = (): string => process.env['VEYRA_UPDATE_DIR'] || __VEYRA_UPDATE_DIR__
+/** Öffentliche Builds haben keinen eingebauten Update-Ordner (siehe electron.vite.config.ts) */
+const PUBLIC_BUILD = __VEYRA_UPDATE_DIR__ === ''
+const supported = (): boolean => !!updateDir() && ((app.isPackaged && OWN_BUILD_ID > 0) || !!process.env['VEYRA_UPDATE_TEST'])
 
 /** Merkzettel über das gestartete Update – beim nächsten Start: geklappt oder nicht? */
 const markerFile = (): string => join(app.getPath('userData'), 'update-pending.json')
@@ -33,6 +35,7 @@ function state(): UpdateState {
     current: app.getVersion(),
     version: found?.version,
     supported: supported(),
+    publicBuild: PUBLIC_BUILD,
     justUpdated,
     failed
   }

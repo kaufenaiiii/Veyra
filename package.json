@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "dist": "node scripts/dist.cjs",
+    "dist:public": "node scripts/dist.cjs --public",
     "licenses": "node scripts/collect-licenses.cjs && node scripts/check-licenses.cjs"
   },
   "devDependencies": {

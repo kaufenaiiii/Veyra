@@ -68,7 +68,8 @@ async function installUpdate(s: UpdateState): Promise<void> {
 /** Menü „Nach Updates suchen“ */
 export async function checkForUpdates(): Promise<void> {
   const s = await window.veyra.updateCheck()
-  if (!s.supported) toast('Updates gibt es nur im installierten Veyra (nicht beim Start aus dem Entwicklungsordner).')
+  if (!s.supported && s.publicBuild) toast(`Diese Version ${s.current} sucht nicht selbst nach Updates. Neue Versionen gibt es auf github.com/kaufenaiiii/Veyra.`)
+  else if (!s.supported) toast('Updates gibt es nur im installierten Veyra (nicht beim Start aus dem Entwicklungsordner).')
   else if (s.status === 'none') toast(`Veyra ist auf dem neuesten Stand (Version ${s.current}).`)
   else toast(`Version ${s.version} ist da – oben rechts auf „Update“ klicken.`)
 }
