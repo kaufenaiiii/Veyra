@@ -413,13 +413,13 @@
     },
     {
       "file": "scripts/ffmpeg-build/build.sh",
-      "bytes": 10473,
-      "sha256": "575810db16f09d9d76ff3119337fa5927ffcdbc79f27cfe3aa473f7db9ad23d5"
+      "bytes": 12080,
+      "sha256": "099219d9d4ffbecb7abf2df1dfa895ac2e0a33f1fb6c921865a6c4ea5fe469e6"
     },
     {
       "file": "scripts/ffmpeg-build/versions.env",
-      "bytes": 1479,
-      "sha256": "c219881b06a994c7c21c5b521dece72219cd72530d80045d388d3b4cbec8c979"
+      "bytes": 1993,
+      "sha256": "996de8c90ffbcd48ba50f87196a660fb3222538cf16d52312f1fe24a74002cfc"
     },
     {
       "file": "scripts/get-ffmpeg.ps1",

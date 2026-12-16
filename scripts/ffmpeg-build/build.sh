@@ -180,11 +180,26 @@ cp "$SRC/AMF-v$AMF_VERSION-LICENSE.txt" "$L/AMF-LICENSE.txt"
 log "Toolchain-Quellen"
 STATUS="$SRC/toolchain/STATUS.txt"
 : > "$STATUS"
+# Ältere Quellversionen sind oft nicht mehr im Ubuntu-Spiegel, aber dauerhaft im Ubuntu-Archiv auf
+# Launchpad. Dort wird die Paketbeschreibung (.dsc) geholt; jede darin genannte Datei wird gegen
+# die SHA256-Prüfsumme aus der .dsc geprüft.
+launchpad_source() { # paket version
+  local base="https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/$1/$2"
+  local dsc="$1_${2#*:}.dsc"
+  curl -fsSL --retry 5 -o "$SRC/toolchain/$dsc" "$base/$dsc" || return 1
+  sed -n '/^Checksums-Sha256:/,/^[^ ]/{/^ /p}' "$SRC/toolchain/$dsc" | while read -r sum size file; do
+    curl -fsSL --retry 5 -o "$SRC/toolchain/$file" "$base/$file" || exit 1
+    echo "$sum  $SRC/toolchain/$file" | sha256sum -c --quiet - || exit 1
+    [ "$(stat -c %s "$SRC/toolchain/$file")" = "$size" ] || exit 1
+  done
+}
 toolchain_source() { # paket version
   if (cd "$SRC/toolchain" && apt-get source --download-only "$1=$2" >/dev/null 2>&1); then
-    echo "OK      $1 $2" | tee -a "$STATUS"
+    echo "OK      $1 $2 (Ubuntu-Spiegel)" | tee -a "$STATUS"
+  elif launchpad_source "$1" "$2"; then
+    echo "OK      $1 $2 (Ubuntu-Archiv auf Launchpad, Prüfsummen aus der .dsc)" | tee -a "$STATUS"
   else
-    echo "FEHLT   $1 $2 (apt-get source nicht verfügbar)" | tee -a "$STATUS"
+    echo "FEHLT   $1 $2" | tee -a "$STATUS"
   fi
 }
 MINGW_DEV_VER="$(dpkg-query -W -f='${source:Version}' mingw-w64-x86-64-dev)"
@@ -198,10 +213,19 @@ echo "Built-Using: $BUILT_USING" >> "$STATUS"
 echo "$BUILT_USING" | tr ',' '\n' | sed -n 's/^ *\(gcc-[0-9]*\) (= \(.*\))$/\1 \2/p' | while read -r pkg ver; do
   toolchain_source "$pkg" "$ver"
 done
-for f in "$SRC/toolchain"/mingw-w64_*.orig.tar.*; do
-  [ -e "$f" ] && tar -xf "$f" --wildcards --no-anchored -O 'COPYING.MinGW-w64-runtime.txt' > "$L/mingw-w64-COPYING.MinGW-w64-runtime.txt" 2>/dev/null || true
-done
-[ -s "$L/mingw-w64-COPYING.MinGW-w64-runtime.txt" ] || rm -f "$L/mingw-w64-COPYING.MinGW-w64-runtime.txt"
+if grep -q '^FEHLT' "$STATUS"; then echo "Nicht alle Toolchain-Quellen gefunden"; exit 1; fi
+
+# Lizenztexte der eingebundenen Laufzeitteile: mingw-w64 (aus dem Quellarchiv) und libgcc (GCC Runtime Library Exception)
+MINGW_ORIG="$(ls "$SRC/toolchain"/mingw-w64_*.orig.tar.bz2)"
+tar -xjOf "$MINGW_ORIG" --wildcards '*/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt' > "$L/mingw-w64-COPYING.MinGW-w64-runtime.txt"
+tar -xjOf "$MINGW_ORIG" --wildcards '*/DISCLAIMER.PD' > "$L/mingw-w64-DISCLAIMER.PD"
+curl -fsSL --retry 5 -o "$L/libgcc-COPYING.RUNTIME" "$GCC_RUNTIME_EXCEPTION_URL"
+echo "$GCC_RUNTIME_EXCEPTION_SHA256  $L/libgcc-COPYING.RUNTIME" | sha256sum -c -
+curl -fsSL --retry 5 -o "$L/libgcc-COPYING3" "$GCC_COPYING3_URL"
+echo "$GCC_COPYING3_SHA256  $L/libgcc-COPYING3" | sha256sum -c -
+[ -s "$L/mingw-w64-COPYING.MinGW-w64-runtime.txt" ] && [ -s "$L/mingw-w64-DISCLAIMER.PD" ]
+# Gegenprobe: win32-Thread-Modell, also kein winpthreads im Programm
+! grep -qa winpthread "$BIN/ffmpeg.exe" "$BIN/ffprobe.exe"
 
 # ---------------------------------------------------------------- Bauinformationen
 cp "$HERE/versions.env" "$HERE/build.sh" "$SRC/build-recipe/"
