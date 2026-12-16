@@ -1,13 +1,13 @@
 [
   {
     "file": "resources/bin/ffmpeg.exe",
-    "sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
-    "verifiedAgainst": "GyanD/codexffmpeg release 9.1"
+    "sha256": "4922088568a03b64bf799a68b829cbf79eed7d77fab56d686e39a9b826f54c4b",
+    "verifiedAgainst": "Veyra FFmpeg 9.1 build, GitHub Actions kaufenaiiii/Veyra run 49892491694 (commit e360c97), artifact veyra-ffmpeg-9.1-win64 sha256 7fbe5eb45c4d0509a46c0bee4e504a1726215ffdf5cdcbb71e61d9f8bddb84d8"
   },
   {
     "file": "resources/bin/ffprobe.exe",
-    "sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
-    "verifiedAgainst": "GyanD/codexffmpeg release 9.1"
+    "sha256": "129523202cd4d732dac2c4304f154a7a1ec0e9aa39bb171bca067f4fc3c9452f",
+    "verifiedAgainst": "Veyra FFmpeg 9.1 build, GitHub Actions kaufenaiiii/Veyra run 49892491694 (commit e360c97), artifact veyra-ffmpeg-9.1-win64 sha256 7fbe5eb45c4d0509a46c0bee4e504a1726215ffdf5cdcbb71e61d9f8bddb84d8"
   },
   {
     "file": "DirectML.dll",

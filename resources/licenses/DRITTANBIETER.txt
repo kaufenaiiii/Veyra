@@ -1,6 +1,6 @@
 VEYRA – LIZENZEN UND QUELLEN ANDERER ANBIETER
 ============================================
-Vorbereitungsstand vom 16.12.2026
+Stand vom 16.12.2026, Veyra 1.2.4
 
 Veyras eigener Code steht unter GNU GPL Version 3 mit zusätzlicher
 DirectML-Erlaubnis. Die vollständigen Texte werden unter veyra/LICENSE
@@ -35,20 +35,35 @@ npm-components.json. Im Renderer sind Bibliotheken gebündelt.
 
 3. FFmpeg und FFprobe 9.1
 --------------------------
-Unveränderte Binärdateien aus dem essentials-Build von Gyan Doshi.
-Veyra startet sie als getrennte Programme.
-GNU GPL Version 3, vollständiger Text unter ../bin/FFMPEG-LICENSE.txt.
-https://github.com/GyanD/codexffmpeg/releases/tag/9.1
-https://github.com/FFmpeg/FFmpeg/commit/74e4393595
+Eigener, schlanker Build für Veyra aus unveränderten Quellen. Veyra startet
+ffmpeg.exe und ffprobe.exe als getrennte Programme. Wegen x264 gilt für die
+beiden Programme die GNU GPL (Version 2 oder später, wie von FFmpeg mit
+--enable-gpl festgelegt).
 
-WICHTIG FÜR DEN VORBEREITUNGSSTAND
-Das FFmpeg-Hauptquellarchiv ist gesichert. Die vollständigen passenden
-Quellen und Bauinformationen der statisch eingebundenen externen
-Bibliotheken sind noch nicht vollständig zugeordnet und bereitgestellt.
-Das betrifft beispielsweise x264, x265, GnuTLS und Rubber Band.
-Ein allgemeiner Projektlink erfüllt diese Bereitstellung nicht allein.
-Vor der öffentlichen Weitergabe des bisherigen Binärpakets ist dieser
-Punkt zu lösen. Details stehen in docs/QUELLEN-UND-NACHWEISE.md im Projekt.
+Enthalten (statisch eingebunden):
+  FFmpeg 9.1                     LGPL 2.1+/GPL 2+   ffmpeg/licenses/FFmpeg-*
+  x264 (stable, b35605ac)        GPL 2+             ffmpeg/licenses/x264-COPYING
+  dav1d 1.5.5                    BSD-2-Clause       ffmpeg/licenses/dav1d-COPYING
+  zlib 1.4                       zlib-Lizenz        ffmpeg/licenses/zlib-LICENSE
+  AMD AMF-Header 1.5.3           MIT                ffmpeg/licenses/AMF-LICENSE.txt
+  mingw-w64 11.0.1 Laufzeitteile ZPL/Public Domain  ffmpeg/licenses/mingw-w64-*
+  libgcc aus GCC 13.2.0          GPL 3 mit GCC Runtime Library Exception
+                                                    ffmpeg/licenses/libgcc-*
+Die AMD-Grafiktreiber-Bibliothek (amfrt64.dll) ist nicht enthalten; FFmpeg
+lädt sie nur, wenn der AMD-Treiber sie bereitstellt.
+
+Bauweise, Compiler-Versionen, configure-Zeile und Prüfsummen stehen in
+ffmpeg/BUILDINFO.txt und ffmpeg/SHA256SUMS.txt.
+
+Vollständige zugehörige Quellen
+Alle verwendeten Quellarchive (FFmpeg, x264, dav1d, zlib, AMF-Header, die
+Ubuntu-Quellpakete von mingw-w64, gcc-mingw-w64 und gcc-13) sowie die
+Bauanleitung liegen als veyra-ffmpeg-9.1-sources.zip im selben GitHub-Release
+wie dieses Programm und im Release ffmpeg-9.1-veyra1:
+https://github.com/kaufenaiiii/Veyra/releases
+Die Bauanleitung selbst steht im Quellcode unter scripts/ffmpeg-build und
+.github/workflows/ffmpeg-build.yml.
+https://ffmpeg.org/legal.html
 
 4. whisper.cpp b5907
 ---------------------
@@ -94,6 +109,10 @@ https://github.com/google/fonts
 --------------------------------------
 Die vollständigen mitgelieferten Lizenzsammlungen liegen neben Veyra.exe
 in LICENSE.electron.txt und LICENSES.chromium.html.
+Electron bringt eine eigene ffmpeg.dll (Chromium-FFmpeg, LGPL 2.1+) mit.
+Die passenden Quellen (Chromium-FFmpeg 9db86ce5b5 und Electron 45.6.1 mit
+seinen FFmpeg-Patches) liegen als electron-45.6.1-ffmpeg-sources.zip im
+selben GitHub-Release wie dieses Programm.
 Die Electron-Version wird vom verwendeten Paket und der Anwendung bestimmt.
 https://github.com/electron/electron
 

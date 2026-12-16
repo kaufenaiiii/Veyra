@@ -1,18 +1,13 @@
 [
   {
-    "file": "resources/bin/FFMPEG-LICENSE.txt",
-    "bytes": 35147,
-    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
-  },
-  {
     "file": "resources/bin/ffmpeg.exe",
-    "bytes": 110590976,
-    "sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07"
+    "bytes": 34417664,
+    "sha256": "4922088568a03b64bf799a68b829cbf79eed7d77fab56d686e39a9b826f54c4b"
   },
   {
     "file": "resources/bin/ffprobe.exe",
-    "bytes": 110374912,
-    "sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08"
+    "bytes": 34192896,
+    "sha256": "129523202cd4d732dac2c4304f154a7a1ec0e9aa39bb171bca067f4fc3c9452f"
   },
   {
     "file": "resources/bin/whisper/ggml-base.dll",

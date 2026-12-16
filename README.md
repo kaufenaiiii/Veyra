@@ -16,10 +16,11 @@ Veyra ist ein Videoschnittprogramm für Windows mit deutscher Oberfläche.
 Schneide lange Aufnahmen, baue Gaming-Highlights zusammen und gestalte deine
 Clips mit Effekten, Übergängen und Texten.
 
-> **Quellcode verfügbar · Windows-Installer in Vorbereitung**
+> **Erste Windows-Testversion 1.2.4**
 >
-> Du kannst Veyra bereits selbst bauen. Ein fertiges Setup zum direkten
-> Installieren ist noch nicht veröffentlicht.
+> Setup und portable Version findest du unter
+> [Releases](https://github.com/kaufenaiiii/Veyra/releases). Es ist eine
+> frühe Testversion: Rechne mit Fehlern und sichere wichtige Projekte.
 
 ## So sieht Veyra aus
 
@@ -56,7 +57,7 @@ Echte Aufnahmen aus Veyra **1.2.3**.
 | **Ton bearbeiten** | Wellenformen, Stereo-Pegel, Lautstärke sowie Ein- und Ausblenden |
 | **Tempo & Ausgabe** | Geschwindigkeit und Speed-Ramps, Hochkant- und Querformat, Videoexport |
 
-Die Angaben beziehen sich auf den Quellcode-Stand **1.2.3**.
+Die Angaben beziehen sich auf Veyra **1.2.4**.
 
 ## Aus dem Quellcode starten
 
@@ -71,7 +72,9 @@ powershell -ExecutionPolicy Bypass -File scripts/get-whisper.ps1
 npm.cmd run dev
 ```
 
-Die beiden Skripte laden FFmpeg und die Spracherkennungs-Engine.
+Die beiden Skripte laden FFmpeg und die Spracherkennungs-Engine und prüfen
+dabei feste Prüfsummen. FFmpeg ist ein eigener schlanker Build, der aus
+[`scripts/ffmpeg-build`](scripts/ffmpeg-build) auf GitHub Actions entsteht.
 Zusätzliche Modelle für Untertitel und Freistellen werden bei Bedarf
 in Veyra heruntergeladen.
 
@@ -87,24 +90,33 @@ npm.cmd run build
 npm.cmd run licenses
 ```
 
-Eine frische Installation der Abhängigkeiten, der Build und alle 391 Tests
-wurden für Stand 1.2.3 in einem getrennten Ordner auf dem Entwicklungs-PC
-geprüft. Ein Test auf einem zweiten PC steht noch aus.
+Für 1.2.4 wurden eine frische Installation der Abhängigkeiten, die
+TypeScript-Prüfung und alle 391 Tests in einem getrennten Ordner auf dem
+Entwicklungs-PC geprüft. Ein Test auf einem zweiten PC steht noch aus.
 
-Die bisherigen Praxistests fanden hauptsächlich mit einer AMD-Grafikkarte
-statt. Hardware-Encoding hängt von Grafikkarte, Treiber und FFmpeg-Build ab.
+Die bisherigen Praxistests fanden mit einer AMD-Grafikkarte statt
+(Radeon RX 9060 XT). Hardware-Encoding hängt von Grafikkarte und Treiber ab.
+Mit NVIDIA- oder Intel-Grafik ist Veyra noch nicht getestet.
 
 ### Setup und portable Version
 
-`npm.cmd run dist` erstellt Setup und portable ZIP-Datei im Ordner
-`release`. Vor einer öffentlichen Weitergabe sind die vollständigen
-zugehörigen Quellen der mitgelieferten Komponenten bereitzustellen.
-Beim verwendeten FFmpeg-9.1-Build ist dieser Punkt noch offen.
-Der Stand ist in [Quellen und Nachweise](docs/QUELLEN-UND-NACHWEISE.md)
-dokumentiert.
+`npm.cmd run dist:public` erstellt Setup und portable ZIP-Datei im Ordner
+`release`, so wie sie auf GitHub veröffentlicht werden. Der Bau bricht ab,
+wenn ein lokaler Projektpfad im Programm landen würde oder FFmpeg nicht dem
+dokumentierten Build entspricht.
 
-Der vorhandene Updater sucht lokal nach neu gebauten Installationsdateien.
-Öffentliche Updates über GitHub sind noch nicht eingerichtet.
+Die vollständigen Quellen des mitgelieferten FFmpeg und der `ffmpeg.dll`
+von Electron liegen im jeweiligen Release. Details stehen in
+[Quellen und Nachweise](docs/QUELLEN-UND-NACHWEISE.md).
+
+Setup und Programm sind nicht digital signiert. Windows SmartScreen zeigt
+deshalb beim ersten Start eine Warnung („Weitere Informationen“ →
+„Trotzdem ausführen“). Die SHA256-Prüfsummen stehen im Release.
+
+Die veröffentlichte Version sucht nicht selbst nach Updates. Neue Versionen
+erscheinen unter [Releases](https://github.com/kaufenaiiii/Veyra/releases).
+`npm.cmd run dist` baut weiterhin eine Version mit lokalem Update-Ordner
+für die eigene Entwicklung.
 
 </details>
 

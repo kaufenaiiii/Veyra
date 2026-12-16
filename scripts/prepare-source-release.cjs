@@ -12,13 +12,13 @@ const destination = path.join(root, 'release', 'source-review-' + version + '-' 
 if (fs.existsSync(destination)) throw new Error('Ziel existiert bereits')
 fs.mkdirSync(destination, { recursive: true })
 
-const directories = ['src', 'scripts', 'resources/licenses', 'resources/update', 'docs/third-party', 'docs/assets', '.github/ISSUE_TEMPLATE']
+const directories = ['src', 'scripts', 'resources/licenses', 'resources/update', 'docs/third-party', 'docs/assets', '.github/ISSUE_TEMPLATE', '.github/workflows']
 const files = [
   'LICENSE', 'LICENSE-DIRECTML-EXCEPTION.txt', 'README.md', 'CONTRIBUTING.md',
   'package.json', 'package-lock.json', 'tsconfig.json', 'electron.vite.config.ts',
   'vitest.config.mts', '.gitattributes', 'Veyra starten.cmd',
   'build/icon.svg', 'build/icon.png', 'build/icon.ico',
-  'docs/LIZENZEN.md', 'docs/QUELLEN-UND-NACHWEISE.md', 'docs/QUELLENANFRAGE-FFMPEG.txt'
+  'docs/LIZENZEN.md', 'docs/QUELLEN-UND-NACHWEISE.md'
 ]
 
 function copy(relative) {
@@ -75,7 +75,7 @@ function inspect(dir) {
 inspect(destination)
 fs.writeFileSync(path.join(destination, 'SOURCE-MANIFEST.json'), JSON.stringify({
   version, files: manifest, historyIncluded: false,
-  binaryReleaseReady: false, unresolved: ['Complete corresponding sources for FFmpeg essentials build'],
+  binaryReleaseReady: false, unresolved: [],
   scan: { findings, limitations: 'Pattern scan only. Archives and binary metadata are not rescanned.' }
 }, null, 2) + '\n')
 if (findings.length) {

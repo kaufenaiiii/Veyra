@@ -33,7 +33,19 @@ for (const folder of fs.readdirSync(fonts)) {
   if (fs.statSync(dir).isDirectory() && fs.readdirSync(dir).some((f) => /\.(ttf|otf)$/i.test(f)) && !fs.existsSync(path.join(dir, 'OFL.txt'))) throw new Error('Schriftlizenz fehlt: ' + folder)
 }
 console.log(components.length + ' npm-Lizenznachweise, ' + originalDocs.length + ' Originaldokumente, Mediabunny-Quellarchiv und Schriftlizenzen geprüft.')
-console.log('Die FFmpeg-Quellen sind noch unvollständig. Siehe docs/QUELLEN-UND-NACHWEISE.md vor einer Veröffentlichung.')
+// FFmpeg: Lizenztexte und Bauinfo müssen unverändert zum Build passen (Prüfsummen aus dem Build selbst)
+const ffmpegDir = path.join(licenses, 'ffmpeg')
+let ffmpegFiles = 0
+for (const line of fs.readFileSync(path.join(ffmpegDir, 'SHA256SUMS.txt'), 'utf8').split(/\r?\n/).filter(Boolean)) {
+  const [sum, rel] = line.split(/\s+\*?/)
+  if (/^\.\/ff(mpeg|probe)\.exe$/.test(rel)) continue
+  if (hash(fs.readFileSync(path.join(ffmpegDir, rel))) !== sum) throw new Error('FFmpeg-Nachweis verändert: ' + rel)
+  ffmpegFiles++
+}
+for (const required of ['BUILDINFO.txt', 'licenses/FFmpeg-COPYING.GPLv2', 'licenses/x264-COPYING', 'licenses/libgcc-COPYING.RUNTIME']) {
+  if (!fs.existsSync(path.join(ffmpegDir, required))) throw new Error('FFmpeg-Nachweis fehlt: ' + required)
+}
+console.log(ffmpegFiles + ' FFmpeg-Lizenz- und Baudateien geprüft. Die passenden Quellen liegen im GitHub-Release ffmpeg-9.1-veyra1 (siehe docs/QUELLEN-UND-NACHWEISE.md).')
 const packedAt = process.argv.indexOf('--packed')
 if (packedAt >= 0) {
   if (!process.argv[packedAt + 1]) throw new Error('Paketordner hinter --packed fehlt')

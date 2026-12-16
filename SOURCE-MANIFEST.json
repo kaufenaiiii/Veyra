@@ -1,5 +1,5 @@
 {
-  "version": "1.2.3",
+  "version": "1.2.4",
   "files": [
     {
       "file": ".gitattributes",
@@ -38,8 +38,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 5207,
-      "sha256": "4690f51929da5e4194028d6e761b706d1219f78680d9ae8d32b58305c26e80fa"
+      "bytes": 5889,
+      "sha256": "b14c3f32102b2f9ba8bdb9ef0293bddfb8b973335806010ae2e2ade6891f2a7c"
     },
     {
       "file": "Veyra starten.cmd",
@@ -63,18 +63,13 @@
     },
     {
       "file": "docs/LIZENZEN.md",
-      "bytes": 4855,
-      "sha256": "b02c69f8b347595f06d5bc862271ec4b6dc080ca5c6504cc671da341455216d7"
+      "bytes": 5053,
+      "sha256": "b9743737566fd81e379f663af3928a264d4723129b10b1ae34a4ce0fb0b3d1d3"
     },
     {
       "file": "docs/QUELLEN-UND-NACHWEISE.md",
-      "bytes": 8066,
-      "sha256": "d2d05aae9a88589ad51f21e998fbf0905ec62e238beebe391b6037951a3f1117"
-    },
-    {
-      "file": "docs/QUELLENANFRAGE-FFMPEG.txt",
-      "bytes": 1258,
-      "sha256": "36fe481ab5d029b00d56a4f04f799733f48696bddc5d8b2e2ef962daff13b2a1"
+      "bytes": 9838,
+      "sha256": "6cb4bafcd0e33481045383fb015949001fc9eaa1c888b6e68c39119c2f8eb23a"
     },
     {
       "file": "docs/assets/screenshots/README.md",
@@ -127,34 +122,9 @@
       "sha256": "405e0d7c8713aa8fdcbef800b229adbf37aec181a3a62c74f68359e2e342a33f"
     },
     {
-      "file": "docs/third-party/ffmpeg-9.1-build.txt",
-      "bytes": 1536,
-      "sha256": "0b5092ff3c29b4b6a865b8fed46a288feb32c9c69476227764e916b345870aa9"
-    },
-    {
-      "file": "docs/third-party/ffmpeg-9.1-buildconf.txt",
-      "bytes": 2936,
-      "sha256": "05ca512354d6733786968a29cba62dd3b56801c6b4fcfa82b51a3860df3a809d"
-    },
-    {
-      "file": "docs/third-party/ffmpeg-9.1-provider-README.txt",
-      "bytes": 43002,
-      "sha256": "693a04eb542211fceb84169b073578311c0fed751d716ff90806e0818c71e780"
-    },
-    {
-      "file": "docs/third-party/ffmpeg-provider-library-versions.json",
-      "bytes": 3125,
-      "sha256": "8e6926bfbe6c8bf75b0aa488903ac766fb44ea7e0e5b077254c78de608257014"
-    },
-    {
-      "file": "docs/third-party/ffmpeg-source-status.json",
-      "bytes": 477,
-      "sha256": "518e232020f0f7731f0f8d3fb43bc0d14afe746ba4b8462bab760670a95f3541"
-    },
-    {
       "file": "docs/third-party/native-and-font-files.json",
-      "bytes": 7215,
-      "sha256": "2aff1ce20382a58ff118a1364cbb403b153818395b898a2e0c79742b6d8d27bc"
+      "bytes": 7050,
+      "sha256": "6756103c0b2311f7ad0efb2c584777b9bd329bf74a24367be14b5901d0176e19"
     },
     {
       "file": "docs/third-party/npm-lock-inventory.json",
@@ -163,28 +133,28 @@
     },
     {
       "file": "docs/third-party/verified-files.json",
-      "bytes": 1142,
-      "sha256": "c77e5b2a63270e0e14b55336cec64dab971d2c27502bb2a9bb24e91a1be52b70"
+      "bytes": 1472,
+      "sha256": "f81b6407312664a0e3d517aad2523fa2cfd14108b13d109a3792a09a906f5cf9"
     },
     {
       "file": "electron.vite.config.ts",
-      "bytes": 1120,
-      "sha256": "2a84f96ea3f4cafa242819a6f32f12811b828078bd01ba3a2e04be49916c1f42"
+      "bytes": 1506,
+      "sha256": "71f31be008425f6ad0002453848411e49a8f66d02694d5688ba9c922a4a05a28"
     },
     {
       "file": "package-lock.json",
       "bytes": 228874,
-      "sha256": "620edc41c9268dadf9c4e56575a9846d68b2a2e7d88e78300c53a8c5c7764456"
+      "sha256": "dfd9259ba1ca387f25ab598d6ad95a1ef4096eef4c97f4799d3b7bcb73edbcc3"
     },
     {
       "file": "package.json",
       "bytes": 4008,
-      "sha256": "79d6f9d9a515f4a43a79154fdc30968b50cefe92694a2fa53e6c8ba7b8ca42ad"
+      "sha256": "a668296b7c5216e423767cd2791f454233f366dc4d4344804576e9d73a918d3a"
     },
     {
       "file": "resources/licenses/DRITTANBIETER.txt",
-      "bytes": 5378,
-      "sha256": "cd3ccb834226d09579ff72c47f4812885890c9aebf37bbe74392d9c20267fae5"
+      "bytes": 6509,
+      "sha256": "c185d29790af8eeaa8ebe62c4565a16f474eff3ed0785a202d7f0707d6beed0d"
     },
     {
       "file": "resources/licenses/DirectML-1.15.4-LICENSE.txt",
@@ -195,6 +165,76 @@
       "file": "resources/licenses/DirectXShaderCompiler-1.8.2502-LICENSE.txt",
       "bytes": 29241,
       "sha256": "27a49e35d1da96eba18fba54bc882667ff0ff8c0254f16f2b6e165d605ba7df8"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/BUILDINFO.txt",
+      "bytes": 4141,
+      "sha256": "af200a22c4da3bd59b27ae359d226d055382d56f0258ca9289d91450787eb057"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/SHA256SUMS.txt",
+      "bytes": 1408,
+      "sha256": "98480587d7925daa07add3bbc4b76cf6e724f64318ad56266f51d2dc740e3d6c"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/AMF-LICENSE.txt",
+      "bytes": 1747,
+      "sha256": "eb297397aaa455b5668ab67d216b83828466152dab123fa92384c6ec16b74170"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/FFmpeg-COPYING.GPLv2",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/FFmpeg-COPYING.GPLv3",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/FFmpeg-COPYING.LGPLv2.1",
+      "bytes": 26517,
+      "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/FFmpeg-LICENSE.md",
+      "bytes": 4352,
+      "sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/dav1d-COPYING",
+      "bytes": 1317,
+      "sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/libgcc-COPYING.RUNTIME",
+      "bytes": 3324,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/libgcc-COPYING3",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/mingw-w64-COPYING.MinGW-w64-runtime.txt",
+      "bytes": 10936,
+      "sha256": "e9b2dc02451ea29092a1f25fa0f3c07207ed421f1807dffb0c4e6dce69dee7bd"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/mingw-w64-DISCLAIMER.PD",
+      "bytes": 454,
+      "sha256": "87f33608570312a0f2a9745edcb2527275df813b13982e8c3b3f893d88a4141a"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/x264-COPYING",
+      "bytes": 17992,
+      "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670"
+    },
+    {
+      "file": "resources/licenses/ffmpeg/licenses/zlib-LICENSE",
+      "bytes": 1002,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
     },
     {
       "file": "resources/licenses/models/birefnet-2713d12-LICENSE.txt",
@@ -393,13 +433,13 @@
     },
     {
       "file": "scripts/check-bundle.cjs",
-      "bytes": 1276,
-      "sha256": "0c1dd09e57f6107bae4f56a52f78eada1fab6539d2497bdd3290f5592cf70190"
+      "bytes": 2119,
+      "sha256": "eb999be796f31592e771279bf16f8102470119de33109f0be7d9ec36d7faebe3"
     },
     {
       "file": "scripts/check-licenses.cjs",
-      "bytes": 4209,
-      "sha256": "4f4f19daf2258941cfd6259d893321efd8677656a5cb006607790b8820e05966"
+      "bytes": 5030,
+      "sha256": "17590afac58d5366ac8949b7f6119c77e692e9b2808ed8e365e88a3a4a6fa75c"
     },
     {
       "file": "scripts/collect-licenses.cjs",
@@ -423,8 +463,8 @@
     },
     {
       "file": "scripts/get-ffmpeg.ps1",
-      "bytes": 2014,
-      "sha256": "261f6073f122837dae4e5f93a41d3c294e75bb76ee9cda29c46fa5c4c04860a6"
+      "bytes": 2799,
+      "sha256": "a8f8b707d13fa6dd9d7a7f376868734c27f2babed2657a8e0cdebd83d1b0d23d"
     },
     {
       "file": "scripts/get-whisper.ps1",
@@ -433,8 +473,8 @@
     },
     {
       "file": "scripts/prepare-source-release.cjs",
-      "bytes": 4680,
-      "sha256": "e9718171b54b87e9593abefdb9f305e25d6d8ac35ac85e56a9500a569956ad0e"
+      "bytes": 4607,
+      "sha256": "b9124859f21917dfd55e8191e3c892fb54ecd4559b4589e755c0b1cc4d9bcb64"
     },
     {
       "file": "scripts/render-icon.cjs",
@@ -2405,7 +2445,8 @@
   "historyIncluded": false,
   "binaryReleaseReady": false,
   "unresolved": [
-    "Complete corresponding sources for FFmpeg essentials build"
+    "Installer not yet run in a clean Windows environment (contents verified byte-for-byte against the tested portable build)",
+    "Not yet tested on a second PC or with NVIDIA/Intel graphics"
   ],
   "scan": {
     "findings": [],

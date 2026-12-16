@@ -36,17 +36,19 @@ unzutreffend.
 
 | Bestandteil | Lizenznachweis |
 |---|---|
-| FFmpeg/FFprobe 9.1 essentials von gyan.dev | GPLv3-Text unter resources/bin/FFMPEG-LICENSE.txt; vollständiges zugehöriges Quellpaket noch offen |
+| FFmpeg/FFprobe 9.1, eigener Build (mit x264, dav1d, zlib, AMF-Headern) | Lizenztexte, BUILDINFO.txt und Prüfsummen unter resources/licenses/ffmpeg; alle Quellen als veyra-ffmpeg-9.1-sources.zip im GitHub-Release |
 | whisper.cpp b5907 mit ggml-CPU-Dateien | Original-MIT-Text unter resources/licenses/whisper-b5907-LICENSE.txt |
 | DirectML 1.15.4 | Vollständige proprietäre Microsoft-Bedingungen unter resources/licenses/DirectML-1.15.4-LICENSE.txt |
 | DirectX Shader Compiler 1.8.2502 | Vollständige LICENSE.TXT des Tags unter resources/licenses |
 | Electron, Chromium und Node.js | LICENSE.electron.txt und LICENSES.chromium.html neben Veyra.exe |
 
-FFmpeg wird als eigenes Programm gestartet. Der statische FFmpeg-Build
-enthält unter anderem x264, x265, GnuTLS und Rubber Band. Für die Weitergabe
-des Binärpakets fehlen noch die vollständigen passenden Quellen und
-Bauinformationen der eingebauten externen Bibliotheken.
-Das ist in [Quellen und Nachweise](QUELLEN-UND-NACHWEISE.md) dokumentiert.
+FFmpeg wird als eigenes Programm gestartet. Veyra verwendet einen eigenen,
+schlanken FFmpeg-Build, der öffentlich auf GitHub Actions aus festgelegten
+Quellen entsteht (scripts/ffmpeg-build, .github/workflows/ffmpeg-build.yml).
+Wegen x264 stehen ffmpeg.exe und ffprobe.exe unter der GPL. Alle Quellen
+einschließlich der Compiler-Laufzeitteile werden beim Bau mitgesammelt und
+neben dem Programm veröffentlicht. Details stehen in
+[Quellen und Nachweise](QUELLEN-UND-NACHWEISE.md).
 
 DirectML bleibt proprietär. Die gezielte zusätzliche Erlaubnis gilt für die
 Kombination mit Veyras eigenem GPL-Code. Sie ersetzt weder Microsofts

@@ -14,10 +14,20 @@ const updateDefines = {
   __VEYRA_UPDATE_DIR__: JSON.stringify(publicBuild ? '' : resolve(__dirname, 'release'))
 }
 
+// Der Bundler schreibt vor Worker-Module eine Kommentarzeile mit dem absoluten Projektpfad
+// („// ./beats-worker?nodeWorker&importer=C:/…“). Die gehört nicht ins fertige Programm.
+const stripImporterPaths = {
+  name: 'veyra-strip-importer-paths',
+  renderChunk(code: string) {
+    return code.replace(/^\/\/ .*[?&]importer=.*$/gm, '')
+  }
+}
+
 export default defineConfig({
   main: {
     resolve: { alias: shared },
-    define: updateDefines
+    define: updateDefines,
+    plugins: [stripImporterPaths]
   },
   preload: {
     resolve: { alias: shared }
