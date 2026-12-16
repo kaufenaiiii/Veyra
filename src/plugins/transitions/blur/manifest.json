@@ -1,0 +1,19 @@
+{
+  "id": "blur",
+  "name": "Unschärfe",
+  "category": "effekt",
+  "description": "Das alte Bild verschwimmt, das neue wird aus der Unschärfe scharf.",
+  "duration": 0.8,
+  "params": [
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

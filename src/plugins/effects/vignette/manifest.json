@@ -1,0 +1,12 @@
+{
+  "id": "vignette",
+  "name": "Vignette",
+  "category": "licht",
+  "description": "Dunkelt die Ränder ab und lenkt den Blick zur Mitte.",
+  "params": [
+    { "id": "amount", "name": "Stärke", "type": "number", "min": 0, "max": 100, "step": 1, "default": 70, "unit": "%" },
+    { "id": "size", "name": "Größe", "type": "number", "min": 0, "max": 100, "step": 1, "default": 50, "unit": "%" },
+    { "id": "softness", "name": "Weichheit", "type": "number", "min": 0, "max": 100, "step": 1, "default": 60, "unit": "%", "advanced": true },
+    { "id": "color", "name": "Farbe", "type": "color", "default": "#000000", "advanced": true }
+  ]
+}

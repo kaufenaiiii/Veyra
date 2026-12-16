@@ -1,0 +1,19 @@
+{
+  "id": "glitch",
+  "name": "Glitch",
+  "category": "effekt",
+  "description": "Um den Schnitt herum zerreißt das Bild digital – verschobene Streifen, Farbversatz.",
+  "duration": 0.5,
+  "params": [
+    {
+      "id": "strength",
+      "name": "Stärke",
+      "type": "number",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "default": 70,
+      "unit": "%"
+    }
+  ]
+}

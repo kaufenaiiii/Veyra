@@ -1,0 +1,152 @@
+{
+  "name": "veyra",
+  "productName": "Veyra",
+  "version": "1.2.3",
+  "private": true,
+  "description": "Veyra – eigenes Videoschnittprogramm",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dist": "node scripts/dist.cjs",
+    "licenses": "node scripts/collect-licenses.cjs && node scripts/check-licenses.cjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "lucide-react": "^1.89.0",
+    "mediabunny": "^1.66.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "zustand": "^5.1.0"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.31.1"
+  },
+  "build": {
+    "appId": "de.veyra.editor",
+    "productName": "Veyra",
+    "copyright": "Copyright (c) 2026 kaufenaiiii and Veyra contributors",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "afterPack": "scripts/after-pack.cjs",
+    "files": [
+      "out/**",
+      "package.json",
+      "!node_modules/onnxruntime-node/bin/napi-v6/{darwin,linux}/**",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**"
+    ],
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/bin/napi-v6/win32/x64/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin",
+        "to": "bin"
+      },
+      {
+        "from": "resources/licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "resources/update",
+        "to": "update"
+      },
+      {
+        "from": "src/renderer/src/assets/fonts",
+        "to": "licenses/fonts",
+        "filter": [
+          "**/OFL.txt"
+        ]
+      },
+      {
+        "from": "node_modules/react/LICENSE",
+        "to": "licenses/react-LICENSE.txt"
+      },
+      {
+        "from": "node_modules/react-dom/LICENSE",
+        "to": "licenses/react-dom-LICENSE.txt"
+      },
+      {
+        "from": "node_modules/zustand/LICENSE",
+        "to": "licenses/zustand-LICENSE.txt"
+      },
+      {
+        "from": "node_modules/lucide-react/LICENSE",
+        "to": "licenses/lucide-react-LICENSE.txt"
+      },
+      {
+        "from": "node_modules/mediabunny/LICENSE",
+        "to": "licenses/mediabunny-LICENSE.txt"
+      },
+      {
+        "from": "LICENSE",
+        "to": "licenses/veyra/LICENSE"
+      },
+      {
+        "from": "LICENSE-DIRECTML-EXCEPTION.txt",
+        "to": "licenses/veyra/LICENSE-DIRECTML-EXCEPTION.txt"
+      }
+    ],
+    "fileAssociations": [
+      {
+        "ext": "veyra",
+        "name": "Veyra-Projekt",
+        "description": "Veyra-Projekt",
+        "icon": "build/icon.ico",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-portabel.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "de_DE"
+      ],
+      "language": "1031",
+      "artifactName": "${productName}-Setup-${version}.exe",
+      "uninstallDisplayName": "${productName}"
+    }
+  },
+  "license": "GPL-3.0-only"
+}

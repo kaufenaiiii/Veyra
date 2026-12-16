@@ -1,0 +1,111 @@
+VEYRA – LIZENZEN UND QUELLEN ANDERER ANBIETER
+============================================
+Vorbereitungsstand vom 16.12.2026
+
+Veyras eigener Code steht unter GNU GPL Version 3 mit zusätzlicher
+DirectML-Erlaubnis. Die vollständigen Texte werden unter veyra/LICENSE
+und veyra/LICENSE-DIRECTML-EXCEPTION.txt mitgeliefert.
+Fremde Komponenten behalten die nachfolgend genannten Lizenzen.
+
+1. JavaScript- und Node-Bibliotheken
+------------------------------------
+Die enthaltenen Paketversionen, Lizenzkennungen, Ursprungsarchive und
+Prüfsummen stehen in npm-components.json.
+Alle gesammelten Original-Lizenztexte liegen im Unterordner npm.
+Dazu gehören React, React DOM, Scheduler, Zustand, Lucide, Mediabunny,
+ONNX Runtime für Node und dessen mitgelieferte Hilfspakete.
+Ein Paket kann im Programm enthalten sein, auch wenn es hauptsächlich
+beim Installieren einer Abhängigkeit verwendet wird.
+
+2. Mediabunny 1.66.5
+---------------------
+Mediabunny steht unter Mozilla Public License 2.0.
+Der Originaltext liegt unter mediabunny-LICENSE.txt und im npm-Unterordner.
+Die unveränderten TypeScript-Quellen liegen im mitgelieferten Originalarchiv
+sources/mediabunny-1.66.5.tgz. Zum Entpacken eignet sich beispielsweise 7-Zip
+oder tar. Im Archiv liegen sie unter package/src, die Lizenz unter
+package/LICENSE. Das Archiv entspricht der in package-lock.json
+festgelegten SHA512-Prüfsumme.
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.5.tgz
+https://github.com/Vanilagy/mediabunny
+
+Die übrigen ursprünglichen npm-Quellen sind nicht pauschal vollständig in
+app.asar enthalten. Paketarchive und integrity-Werte stehen in
+npm-components.json. Im Renderer sind Bibliotheken gebündelt.
+
+3. FFmpeg und FFprobe 9.1
+--------------------------
+Unveränderte Binärdateien aus dem essentials-Build von Gyan Doshi.
+Veyra startet sie als getrennte Programme.
+GNU GPL Version 3, vollständiger Text unter ../bin/FFMPEG-LICENSE.txt.
+https://github.com/GyanD/codexffmpeg/releases/tag/9.1
+https://github.com/FFmpeg/FFmpeg/commit/74e4393595
+
+WICHTIG FÜR DEN VORBEREITUNGSSTAND
+Das FFmpeg-Hauptquellarchiv ist gesichert. Die vollständigen passenden
+Quellen und Bauinformationen der statisch eingebundenen externen
+Bibliotheken sind noch nicht vollständig zugeordnet und bereitgestellt.
+Das betrifft beispielsweise x264, x265, GnuTLS und Rubber Band.
+Ein allgemeiner Projektlink erfüllt diese Bereitstellung nicht allein.
+Vor der öffentlichen Weitergabe des bisherigen Binärpakets ist dieser
+Punkt zu lösen. Details stehen in docs/QUELLEN-UND-NACHWEISE.md im Projekt.
+
+4. whisper.cpp b5907
+---------------------
+Mitgelieferte Engine unter ../bin/whisper.
+Vollständiger MIT-Text unter whisper-b5907-LICENSE.txt.
+https://github.com/ggml-org/whisper.cpp/tree/b5907
+https://github.com/ggml-org/whisper.cpp/releases/tag/b5907
+
+5. ONNX Runtime 1.31.1
+-----------------------
+MIT-Text unter onnxruntime-1.31.1-LICENSE.txt.
+Vollständige Hinweise der enthaltenen Fremdkomponenten unter
+onnxruntime-1.31.1-ThirdPartyNotices.txt.
+https://github.com/microsoft/onnxruntime/tree/v1.31.1
+
+6. Microsoft DirectML 1.15.4
+----------------------------
+DirectML ist proprietäre Microsoft-Software und steht nicht unter der GPL.
+Der vollständige unveränderte Text aus dem NuGet-Paket liegt unter
+DirectML-1.15.4-LICENSE.txt.
+Er erlaubt die dort beschriebene Weitergabe innerhalb von Anwendungen
+für Windows und Xbox. Er enthält eigene Beschränkungen und Hinweise
+zu möglicher Datenübermittlung an Microsoft.
+Veyras zusätzliche GPL-Erlaubnis ändert Microsofts Bedingungen nicht.
+https://www.nuget.org/packages/Microsoft.AI.DirectML/1.15.4
+
+7. DirectX Shader Compiler 1.8.2502
+-----------------------------------
+Der vollständige Originaltext einschließlich zusätzlicher enthaltenen
+Lizenztexte liegt unter DirectXShaderCompiler-1.8.2502-LICENSE.txt.
+Die bisherige gekürzte NCSA-Wiedergabe wurde dadurch ersetzt.
+https://github.com/microsoft/DirectXShaderCompiler/tree/v1.8.2502
+
+8. Schriften
+--------------
+Inter, Montserrat, Oswald, Bebas Neue, Anton, Bangers, Pacifico, Caveat
+und Playfair Display stehen unter SIL Open Font License 1.1.
+Die jeweiligen unveränderten Lizenztexte liegen unter fonts/<name>/OFL.txt.
+Die Schriftdateien stehen unter ihren eigenen Bedingungen.
+https://github.com/google/fonts
+
+9. Electron mit Chromium und Node.js
+--------------------------------------
+Die vollständigen mitgelieferten Lizenzsammlungen liegen neben Veyra.exe
+in LICENSE.electron.txt und LICENSES.chromium.html.
+Die Electron-Version wird vom verwendeten Paket und der Anwendung bestimmt.
+https://github.com/electron/electron
+
+10. Erst bei Bedarf heruntergeladene Modelle
+---------------------------------------------
+Whisper, Silero VAD, Longpipe und BiRefNet werden separat heruntergeladen.
+Die Modellkarten der festgelegten Hugging-Face-Revisionen nennen MIT.
+Kopien der Modellkarten und die verfügbaren Original-Lizenztexte liegen
+unter models. Sie behalten ihre eigenen Bedingungen.
+Die Downloadadressen und SHA256-Werte stehen im Quellcode in
+src/shared/speech.ts und src/shared/matte.ts.
+Eine abgeleitete Übersicht steht in docs/third-party/downloads.json.
+
+Die Herkunft und SHA256-Werte der gesammelten Originaldokumente sind in
+original-documents.json verzeichnet.

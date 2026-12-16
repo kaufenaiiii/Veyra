@@ -1,0 +1,83 @@
+{
+  "id": "swing",
+  "name": "Pendeln",
+  "category": "text-animation",
+  "description": "Schwingt schräg ins Bild und pendelt um die Mitte.",
+  "duration": {
+    "in": 0.55,
+    "out": 0.45,
+    "loop": 2
+  },
+  "in": {
+    "opacity": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.5,
+        "v": 1,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 1,
+        "ease": "inOut"
+      }
+    ],
+    "rotation": [
+      {
+        "t": 0,
+        "v": -25,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.3333333333333333,
+        "v": 7,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.6666666666666666,
+        "v": -2,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 0,
+        "ease": "inOut"
+      }
+    ],
+    "x": [
+      {
+        "t": 0,
+        "v": -65,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 0,
+        "ease": "inOut"
+      }
+    ]
+  },
+  "loop": {
+    "rotation": [
+      {
+        "t": 0,
+        "v": -5,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.5,
+        "v": 5,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": -5,
+        "ease": "inOut"
+      }
+    ]
+  }
+}

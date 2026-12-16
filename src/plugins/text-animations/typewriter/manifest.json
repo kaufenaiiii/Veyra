@@ -1,0 +1,20 @@
+{
+  "id": "typewriter",
+  "name": "Schreibmaschine",
+  "category": "text-animation",
+  "description": "Buchstabe für Buchstabe tippen bzw. wieder löschen. Dauerhaft: tippt immer wieder neu.",
+  "duration": { "in": 1.2, "out": 0.8, "loop": 2.5 },
+  "in": {
+    "reveal": [
+      { "t": 0, "v": 0 },
+      { "t": 1, "v": 1 }
+    ]
+  },
+  "loop": {
+    "reveal": [
+      { "t": 0, "v": 0 },
+      { "t": 0.6, "v": 1 },
+      { "t": 1, "v": 1 }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "pop",
+  "name": "Pop",
+  "category": "text-animation",
+  "description": "Springt aus dem Nichts auf und federt kurz nach.",
+  "duration": { "in": 0.45, "out": 0.35, "loop": 0.9 },
+  "in": {
+    "scale": [
+      { "t": 0, "v": 0, "ease": "backOut" },
+      { "t": 1, "v": 1 }
+    ],
+    "opacity": [
+      { "t": 0, "v": 0 },
+      { "t": 0.25, "v": 1 }
+    ]
+  },
+  "loop": {
+    "scale": [
+      { "t": 0, "v": 1, "ease": "inOut" },
+      { "t": 0.5, "v": 1.08, "ease": "inOut" },
+      { "t": 1, "v": 1 }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "slide",
+  "name": "Reinrutschen",
+  "category": "text-animation",
+  "description": "Kommt von links ins Bild und rutscht nach rechts wieder hinaus. Dauerhaft: schwingt leicht hin und her.",
+  "duration": { "in": 0.5, "out": 0.45, "loop": 2 },
+  "in": {
+    "x": [
+      { "t": 0, "v": -180, "ease": "out" },
+      { "t": 1, "v": 0 }
+    ],
+    "opacity": [
+      { "t": 0, "v": 0 },
+      { "t": 0.4, "v": 1 }
+    ]
+  },
+  "out": {
+    "x": [
+      { "t": 0, "v": 0, "ease": "in" },
+      { "t": 1, "v": 180 }
+    ],
+    "opacity": [
+      { "t": 0, "v": 1 },
+      { "t": 0.6, "v": 1 },
+      { "t": 1, "v": 0 }
+    ]
+  },
+  "loop": {
+    "x": [
+      { "t": 0, "v": 0, "ease": "out" },
+      { "t": 0.25, "v": 14, "ease": "inOut" },
+      { "t": 0.75, "v": -14, "ease": "in" },
+      { "t": 1, "v": 0 }
+    ]
+  }
+}

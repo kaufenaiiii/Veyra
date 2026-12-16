@@ -1,0 +1,13 @@
+{
+  "id": "adjust",
+  "name": "Farbe anpassen",
+  "category": "farbe",
+  "description": "Helligkeit, Kontrast, Sättigung und Farbtemperatur – die wichtigsten Farbregler.",
+  "params": [
+    {"id": "brightness", "name": "Helligkeit", "type": "number", "min": -100, "max": 100, "step": 1, "default": 0, "unit": ""},
+    {"id": "contrast", "name": "Kontrast", "type": "number", "min": -100, "max": 100, "step": 1, "default": 0, "unit": ""},
+    {"id": "saturation", "name": "Sättigung", "type": "number", "min": -100, "max": 100, "step": 1, "default": 0, "unit": ""},
+    {"id": "temperature", "name": "Temperatur", "type": "number", "min": -100, "max": 100, "step": 1, "default": 0, "unit": ""},
+    {"id": "tint", "name": "Tönung", "type": "number", "min": -100, "max": 100, "step": 1, "default": 0, "unit": "", "advanced": true}
+  ]
+}

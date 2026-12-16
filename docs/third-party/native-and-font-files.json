@@ -1,0 +1,202 @@
+[
+  {
+    "file": "resources/bin/FFMPEG-LICENSE.txt",
+    "bytes": 35147,
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  },
+  {
+    "file": "resources/bin/ffmpeg.exe",
+    "bytes": 110590976,
+    "sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07"
+  },
+  {
+    "file": "resources/bin/ffprobe.exe",
+    "bytes": 110374912,
+    "sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08"
+  },
+  {
+    "file": "resources/bin/whisper/ggml-base.dll",
+    "bytes": 730112,
+    "sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0"
+  },
+  {
+    "file": "resources/bin/whisper/ggml-cpu-alderlake.dll",
+    "bytes": 1020928,
+    "sha256": "ad8f82b0844638d32ae3430164253c2959c6ced3df91dfe537bf4a4659a78192"
+  },
+  {
+    "file": "resources/bin/whisper/ggml-cpu-cannonlake.dll",
+    "bytes": 1064448,
+    "sha256": "ee77279108cabd969f343d59e1b276cd4865e253fd9a95ff2964a3ffc8deb1e1"
+  },
+  {
+    "file": "resources/bin/whisper/ggml-cpu-cascadelake.dll",
+    "bytes": 1069056,
+    "sha256": "5fc36128c3fd4bdd9695a15a6fb107f0ddae8dfdfff5ebeb2c164cb86fab6c44"
+  },
+  {
+    "file": "resources/bin/whisper/ggml-cpu-haswell.dll",
+    "bytes": 1021952,
+    "sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412"
+  },
+  {
+    "file": "resources/bin/whisper/ggml-cpu-icelake.dll",
+    "bytes": 1069056,
+    "sha256": "0c81fb0c1eb667d16704db6769746452204765948e0acccf5a4ac0c24d48de87"
+  },
+  {
+    "file": "resources/bin/whisper/ggml-cpu-sandybridge.dll",
+    "bytes": 1051136,
+    "sha256": "7359322839c10611644a5f4905ae2bf94727f0d75199f7952c0156bbc07428a4"
+  },
+  {
+    "file": "resources/bin/whisper/ggml-cpu-skylakex.dll",
+    "bytes": 1064448,
+    "sha256": "1677c24c9dfc47e78af1a23151c39d7275198bc6195c6d3c6b303ab845527d48"
+  },
+  {
+    "file": "resources/bin/whisper/ggml-cpu-sse42.dll",
+    "bytes": 854016,
+    "sha256": "12750ca1f363f89aac65897eec07e263f529fd4935d0ee12922663c7904b95e2"
+  },
+  {
+    "file": "resources/bin/whisper/ggml-cpu-x64.dll",
+    "bytes": 859136,
+    "sha256": "c693e520294a5c4c664676d32a5adbd4dd4afc737abd7f722299833d46807ad1"
+  },
+  {
+    "file": "resources/bin/whisper/ggml.dll",
+    "bytes": 62464,
+    "sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361"
+  },
+  {
+    "file": "resources/bin/whisper/whisper-cli.exe",
+    "bytes": 500736,
+    "sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab"
+  },
+  {
+    "file": "resources/bin/whisper/whisper.dll",
+    "bytes": 1315840,
+    "sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79"
+  },
+  {
+    "file": "node_modules/onnxruntime-node/bin/napi-v6/win32/x64/DirectML.dll",
+    "bytes": 18527544,
+    "sha256": "d16be72fa002dd610cca93e376f0ef44865dfce43de4b7bf9738af22534f7a9d"
+  },
+  {
+    "file": "node_modules/onnxruntime-node/bin/napi-v6/win32/x64/dxcompiler.dll",
+    "bytes": 17986400,
+    "sha256": "430eed027979399769a325b60319aca4e4afa4daebe475d3c763dcf2a0190a72"
+  },
+  {
+    "file": "node_modules/onnxruntime-node/bin/napi-v6/win32/x64/onnxruntime.dll",
+    "bytes": 31736672,
+    "sha256": "beb6e1edba0e74c132453fe4df113da2ea2b99ef8ea7dfc25696a872efd11c45"
+  },
+  {
+    "file": "node_modules/onnxruntime-node/bin/napi-v6/win32/x64/onnxruntime_binding.node",
+    "bytes": 358200,
+    "sha256": "8d9f996ff7dcc60c4899aa87aa7abe07d806f9c314882f44a001d0fd8a23d16f"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/anton/Anton-Regular.ttf",
+    "bytes": 170812,
+    "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/anton/OFL.txt",
+    "bytes": 4484,
+    "sha256": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/bangers/Bangers-Regular.ttf",
+    "bytes": 93148,
+    "sha256": "4160a7311de9342674cce9160cde9fcbb30f48190397d86ff1b70b455af65824"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/bangers/OFL.txt",
+    "bytes": 4479,
+    "sha256": "630dd5a307c0657b094d324e069b390edf90182fe5003639e06c02a0e5769af7"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/bebasneue/BebasNeue-Regular.ttf",
+    "bytes": 61400,
+    "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/bebasneue/OFL.txt",
+    "bytes": 4337,
+    "sha256": "72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/caveat/Caveat-VF.ttf",
+    "bytes": 403648,
+    "sha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/caveat/OFL.txt",
+    "bytes": 4385,
+    "sha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/inter/Inter-VF.ttf",
+    "bytes": 876576,
+    "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/inter/OFL.txt",
+    "bytes": 4377,
+    "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/montserrat/Montserrat-Italic-VF.ttf",
+    "bytes": 762376,
+    "sha256": "51607f316bc020e59f03cbf51543eecffbea501c0b31d73e5b82927c5cca442c"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/montserrat/Montserrat-VF.ttf",
+    "bytes": 744936,
+    "sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/montserrat/OFL.txt",
+    "bytes": 4400,
+    "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/oswald/OFL.txt",
+    "bytes": 4483,
+    "sha256": "0fd731a904b729a4e02eaf5e8ebd06783edd9abe400e8882760160230675b652"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/oswald/Oswald-VF.ttf",
+    "bytes": 172088,
+    "sha256": "5b38c246e255a12f5712d640d56bcced0472466fc68983d2d0410ec0457c2817"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/pacifico/OFL.txt",
+    "bytes": 4389,
+    "sha256": "a47e5daeda73568969395c656823102678f2eefb0d7d7ecb47aac4cc17e42204"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/pacifico/Pacifico-Regular.ttf",
+    "bytes": 329380,
+    "sha256": "5b6c0d5334a7bf77dea52b975c5a0c408878c0f7115ed5b6fb151f634b7bf701"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/playfairdisplay/OFL.txt",
+    "bytes": 4449,
+    "sha256": "566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/playfairdisplay/PlayfairDisplay-Italic-VF.ttf",
+    "bytes": 278688,
+    "sha256": "a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b"
+  },
+  {
+    "file": "src/renderer/src/assets/fonts/playfairdisplay/PlayfairDisplay-VF.ttf",
+    "bytes": 300724,
+    "sha256": "c40f2293766a503bc70cce9e512ef844a4ccb7cbcde792fe2ea31d191917d8d6"
+  }
+]

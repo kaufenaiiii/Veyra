@@ -1,0 +1,25 @@
+{
+  "id": "film-burn",
+  "name": "Filmbrand",
+  "category": "effekt",
+  "description": "Warmes Licht wandert über die Schnittkante.",
+  "duration": 0.85,
+  "params": [
+    {
+      "id": "tint",
+      "name": "Lichtfarbe",
+      "type": "color",
+      "default": "#ff822c"
+    },
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    }
+  ]
+}

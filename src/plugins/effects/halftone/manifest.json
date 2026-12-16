@@ -1,0 +1,28 @@
+{
+  "id": "halftone",
+  "name": "Comic-Raster",
+  "category": "stil",
+  "description": "Druckpunkte in variabler Größe setzen helle und dunkle Flächen ab.",
+  "params": [
+    {
+      "id": "spacing",
+      "name": "Punktabstand",
+      "type": "number",
+      "min": 3,
+      "max": 45,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    }
+  ]
+}

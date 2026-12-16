@@ -1,0 +1,25 @@
+{
+  "id": "clock",
+  "name": "Uhr",
+  "category": "form",
+  "description": "Ein Zeiger läuft von 12 Uhr einmal herum und deckt das neue Bild auf.",
+  "duration": 1.0,
+  "params": [
+    {
+      "id": "direction",
+      "name": "Richtung",
+      "type": "choice",
+      "options": [
+        {
+          "value": "cw",
+          "label": "Im Uhrzeigersinn"
+        },
+        {
+          "value": "ccw",
+          "label": "Gegen den Uhrzeigersinn"
+        }
+      ],
+      "default": "cw"
+    }
+  ]
+}

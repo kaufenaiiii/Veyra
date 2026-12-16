@@ -1,0 +1,36 @@
+{
+  "id": "spin",
+  "name": "Drehen",
+  "category": "zoom",
+  "description": "Das alte Bild dreht sich klein, das neue dreht sich groß herein.",
+  "duration": 0.8,
+  "params": [
+    {
+      "id": "direction",
+      "name": "Richtung",
+      "type": "choice",
+      "options": [
+        {
+          "value": "cw",
+          "label": "Im Uhrzeigersinn"
+        },
+        {
+          "value": "ccw",
+          "label": "Gegen den Uhrzeigersinn"
+        }
+      ],
+      "default": "cw"
+    },
+    {
+      "id": "shrink",
+      "name": "Verkleinern",
+      "type": "number",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "default": 80,
+      "unit": "%",
+      "advanced": true
+    }
+  ]
+}

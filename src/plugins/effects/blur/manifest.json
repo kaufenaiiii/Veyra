@@ -1,0 +1,10 @@
+{
+  "id": "blur",
+  "name": "Weichzeichner",
+  "category": "unschaerfe",
+  "description": "Macht das Bild unscharf, z. B. für Hintergründe oder zum Verpixeln-Ersatz.",
+  "passes": 2,
+  "params": [
+    { "id": "radius", "name": "Stärke", "type": "number", "min": 0, "max": 100, "step": 1, "default": 20, "unit": "px" }
+  ]
+}

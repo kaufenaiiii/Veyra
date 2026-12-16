@@ -1,0 +1,38 @@
+{
+  "id": "kaleidoscope",
+  "name": "Kaleidoskop",
+  "category": "verzerrung",
+  "description": "Spiegelt das Bild in drehenden symmetrischen Segmenten.",
+  "params": [
+    {
+      "id": "segments",
+      "name": "Segmente",
+      "type": "number",
+      "min": 3,
+      "max": 16,
+      "step": 1,
+      "default": 6,
+      "unit": ""
+    },
+    {
+      "id": "turn",
+      "name": "Drehung",
+      "type": "number",
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "default": 0,
+      "unit": "°"
+    },
+    {
+      "id": "speed",
+      "name": "Tempo",
+      "type": "number",
+      "min": 0,
+      "max": 4,
+      "step": 0.1,
+      "default": 0,
+      "unit": ""
+    }
+  ]
+}

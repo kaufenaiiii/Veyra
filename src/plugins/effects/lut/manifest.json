@@ -1,0 +1,10 @@
+{
+  "id": "lut",
+  "name": "LUT-Datei",
+  "category": "farbe",
+  "description": "Farblook aus einer .cube-Datei (z. B. aus dem Internet oder einem anderen Schnittprogramm).",
+  "params": [
+    {"id": "lut", "name": "LUT-Datei", "type": "lut"},
+    {"id": "amount", "name": "Stärke", "type": "number", "min": 0, "max": 100, "step": 1, "default": 100, "unit": "%"}
+  ]
+}

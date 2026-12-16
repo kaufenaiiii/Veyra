@@ -1,0 +1,26 @@
+{
+  "id": "flash",
+  "name": "Blitz",
+  "category": "einfach",
+  "description": "Kurz hell überstrahlt – im hellsten Moment wechselt das Bild.",
+  "duration": 0.6,
+  "params": [
+    {
+      "id": "strength",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "id": "color",
+      "name": "Farbe",
+      "type": "color",
+      "default": "#ffffff",
+      "advanced": true
+    }
+  ]
+}

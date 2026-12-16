@@ -1,0 +1,61 @@
+{
+  "id": "float",
+  "name": "Schweben",
+  "category": "text-animation",
+  "description": "Steigt sanft auf und schwebt anschließend auf und ab.",
+  "duration": {
+    "in": 0.55,
+    "out": 0.45,
+    "loop": 2.4
+  },
+  "in": {
+    "opacity": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.5,
+        "v": 1,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 1,
+        "ease": "inOut"
+      }
+    ],
+    "y": [
+      {
+        "t": 0,
+        "v": 70,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 0,
+        "ease": "inOut"
+      }
+    ]
+  },
+  "loop": {
+    "y": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.5,
+        "v": -12,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 0,
+        "ease": "inOut"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "file": "whisper-bin-x64.zip",
+    "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+    "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b",
+    "size": 9168428,
+    "delivery": "bundled engine with download fallback"
+  },
+  {
+    "file": "ggml-silero-v5.1.2.bin",
+    "url": "https://huggingface.co/ggml-org/whisper-vad/resolve/9ffd54a1e1ee413ddf265af9913beaf518d1639b/ggml-silero-v5.1.2.bin",
+    "sha256": "29940d98d42b91fbd05ce489f3ecf7c72f0a42f027e4875919a28fb4c04ea2cf",
+    "size": 885098,
+    "delivery": "download on demand"
+  },
+  {
+    "file": "ggml-base-q5_1.bin",
+    "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base-q5_1.bin",
+    "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+    "size": 59707625,
+    "delivery": "download on demand"
+  },
+  {
+    "file": "ggml-small-q5_1.bin",
+    "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin",
+    "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+    "size": 190085487,
+    "delivery": "download on demand"
+  },
+  {
+    "file": "ggml-large-v3-turbo-q5_0.bin",
+    "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin",
+    "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+    "size": 574041195,
+    "delivery": "download on demand"
+  },
+  {
+    "file": "longpipe-l-landscape-521aefe.onnx",
+    "url": "https://huggingface.co/Longpipe/longpipe/resolve/521aefefe13e238aeb8bab0916e6dfe2456bbdd1/onnx/large/matting_landscape.onnx",
+    "sha256": "2dab0b195cd712477a1549d38465e28dcca4ad05efe407c9406f08caa6c6e4da",
+    "size": 14209298,
+    "delivery": "download on demand"
+  },
+  {
+    "file": "longpipe-l-portrait-521aefe.onnx",
+    "url": "https://huggingface.co/Longpipe/longpipe/resolve/521aefefe13e238aeb8bab0916e6dfe2456bbdd1/onnx/large/matting_portrait.onnx",
+    "sha256": "c3333f3740bcbfc8054aec5919ee9d2388dea188c13b4a507b4d75e722af347b",
+    "size": 14209298,
+    "delivery": "download on demand"
+  },
+  {
+    "file": "birefnet-lite-fp16-de15b22.onnx",
+    "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/de15b22ba131738a16dff04aab8bdf8dc32e3ac1/onnx/model_fp16.onnx",
+    "sha256": "d39b897ceb16ae654c1731f3dba0cf9b368d9cae74b5a57459b455cc8bfec402",
+    "size": 114538221,
+    "delivery": "download on demand"
+  }
+]

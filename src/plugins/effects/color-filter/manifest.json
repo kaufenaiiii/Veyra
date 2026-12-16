@@ -1,0 +1,10 @@
+{
+  "id": "color-filter",
+  "name": "Farbfilter",
+  "category": "farbe",
+  "description": "Färbt das Bild in einer Farbe ein, z. B. warm (Sonnenuntergang) oder kühl (Nacht).",
+  "params": [
+    {"id": "color", "name": "Farbe", "type": "color", "default": "#ff8a3d"},
+    {"id": "amount", "name": "Stärke", "type": "number", "min": 0, "max": 100, "step": 1, "default": 50, "unit": "%"}
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "file": "resources/bin/ffmpeg.exe",
+    "sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+    "verifiedAgainst": "GyanD/codexffmpeg release 9.1"
+  },
+  {
+    "file": "resources/bin/ffprobe.exe",
+    "sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+    "verifiedAgainst": "GyanD/codexffmpeg release 9.1"
+  },
+  {
+    "file": "DirectML.dll",
+    "sha256": "d16be72fa002dd610cca93e376f0ef44865dfce43de4b7bf9738af22534f7a9d",
+    "verifiedAgainst": "Microsoft.AI.DirectML 1.15.4 NuGet",
+    "comparison": "PE image identical after excluding certificate table, certificate directory and checksum; whole files differ in signature"
+  },
+  {
+    "component": "whisper.cpp",
+    "verifiedFiles": 13,
+    "verifiedAgainst": "ggml-org/whisper.cpp b5907"
+  },
+  {
+    "component": "mediabunny",
+    "version": "1.66.5",
+    "sourceFilesCompared": 70,
+    "npmIntegrity": "sha512-g2H+TdA0cKszM4ZKae9JszxWKLUpmte1Je/F9TY5Et0uO9a6k82V7HGrI3X9RT6ILFOK3Vi2nB9SjifWn5yyPw==",
+    "sha256": "5ff58a9c422550422e75def409bf69e6f722eb49b4135b3d8a352d073547c198"
+  }
+]

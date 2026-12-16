@@ -1,0 +1,33 @@
+{
+  "id": "push",
+  "name": "Schieben",
+  "category": "wischen",
+  "description": "Das neue Bild schiebt das alte aus dem Bild.",
+  "duration": 0.5,
+  "params": [
+    {
+      "id": "direction",
+      "name": "Richtung",
+      "type": "choice",
+      "options": [
+        {
+          "value": "left",
+          "label": "Nach links"
+        },
+        {
+          "value": "right",
+          "label": "Nach rechts"
+        },
+        {
+          "value": "up",
+          "label": "Nach oben"
+        },
+        {
+          "value": "down",
+          "label": "Nach unten"
+        }
+      ],
+      "default": "left"
+    }
+  ]
+}

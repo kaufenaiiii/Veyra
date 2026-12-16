@@ -1,0 +1,19 @@
+{
+  "id": "swirl",
+  "name": "Wirbel",
+  "category": "zoom",
+  "description": "Das Bild wird zur Mitte hin verwirbelt und wechselt im stärksten Moment.",
+  "duration": 1.0,
+  "params": [
+    {
+      "id": "strength",
+      "name": "Stärke",
+      "type": "number",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "unit": "%"
+    }
+  ]
+}

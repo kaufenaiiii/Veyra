@@ -1,0 +1,35 @@
+{
+  "id": "blinds",
+  "name": "Jalousie",
+  "category": "wischen",
+  "description": "Streifen klappen gleichzeitig vom alten zum neuen Bild um.",
+  "duration": 0.8,
+  "params": [
+    {
+      "id": "stripes",
+      "name": "Streifen",
+      "type": "number",
+      "min": 2,
+      "max": 40,
+      "step": 1,
+      "default": 10,
+      "unit": ""
+    },
+    {
+      "id": "direction",
+      "name": "Richtung",
+      "type": "choice",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "Waagrecht"
+        },
+        {
+          "value": "vertical",
+          "label": "Senkrecht"
+        }
+      ],
+      "default": "horizontal"
+    }
+  ]
+}

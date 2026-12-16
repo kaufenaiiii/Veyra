@@ -1,0 +1,10 @@
+{
+  "id": "dip",
+  "name": "Schwarzblende",
+  "category": "einfach",
+  "description": "Erst ins Schwarze (oder eine andere Farbe), dann ins neue Bild – gut für Szenenwechsel.",
+  "duration": 0.8,
+  "params": [
+    {"id": "color", "name": "Farbe", "type": "color", "default": "#000000", "advanced": true}
+  ]
+}

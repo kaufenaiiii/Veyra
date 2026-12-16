@@ -1,0 +1,11 @@
+{
+  "id": "shake",
+  "name": "Wackeln",
+  "category": "bewegung",
+  "description": "Kamera-Wackeln wie aus der Hand gefilmt – oder heftig bei Explosionen und Bass.",
+  "params": [
+    {"id": "amount", "name": "Stärke", "type": "number", "min": 0, "max": 100, "step": 1, "default": 25, "unit": "px"},
+    {"id": "speed", "name": "Tempo", "type": "number", "min": 1, "max": 30, "step": 1, "default": 8, "unit": ""},
+    {"id": "rotate", "name": "Drehen", "type": "number", "min": 0, "max": 10, "step": 0.5, "default": 1, "unit": "°", "advanced": true}
+  ]
+}

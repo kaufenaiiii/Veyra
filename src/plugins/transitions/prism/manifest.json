@@ -1,0 +1,19 @@
+{
+  "id": "prism",
+  "name": "Prisma",
+  "category": "zoom",
+  "description": "Ein kurzer Zoom trennt die Farbkanäle beim Bildwechsel.",
+  "duration": 0.55,
+  "params": [
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    }
+  ]
+}

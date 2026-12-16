@@ -1,0 +1,11 @@
+{
+  "id": "mirror",
+  "name": "Spiegeln",
+  "category": "verzerrung",
+  "description": "Spiegelt das Bild – oder macht eine Hälfte zum Spiegelbild der anderen.",
+  "params": [
+    {"id": "flipX", "name": "Links ↔ rechts", "type": "toggle", "default": true},
+    {"id": "flipY", "name": "Oben ↔ unten", "type": "toggle", "default": false},
+    {"id": "symmetric", "name": "Nur eine Hälfte (Symmetrie)", "type": "toggle", "default": false, "advanced": true}
+  ]
+}

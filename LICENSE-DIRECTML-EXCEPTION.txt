@@ -1,0 +1,20 @@
+Additional permission under GNU GPL version 3 section 7
+
+The copyright holders of Veyra who adopt this additional permission
+permit you to link or combine their GPLv3-covered Veyra code with the
+unmodified Microsoft DirectML Redistributable Library, including through
+ONNX Runtime, and to convey the resulting work.
+
+The GNU GPL version 3 continues to apply to the covered Veyra code.
+DirectML remains subject to Microsoft's separate license terms.
+This permission does not grant rights to any third-party code beyond
+those granted by its respective copyright holders.
+
+When conveying the resulting work, provide the Corresponding Source for
+the GPL-covered parts as required by the GNU GPL version 3. This additional
+permission does not require you to provide source code for the unmodified
+Microsoft DirectML Redistributable Library.
+
+You may remove this additional permission from your modified version.
+If you do, this permission no longer authorizes combining that version
+with DirectML.

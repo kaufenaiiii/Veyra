@@ -1,0 +1,28 @@
+{
+  "id": "handheld",
+  "name": "Handkamera",
+  "category": "bewegung",
+  "description": "Sanfte Kamerafahrt mit unregelmäßiger Bewegung und leichter Drehung.",
+  "params": [
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 32,
+      "unit": "%"
+    },
+    {
+      "id": "speed",
+      "name": "Tempo",
+      "type": "number",
+      "min": 0,
+      "max": 4,
+      "step": 0.1,
+      "default": 1,
+      "unit": ""
+    }
+  ]
+}

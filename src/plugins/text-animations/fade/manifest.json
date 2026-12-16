@@ -1,0 +1,20 @@
+{
+  "id": "fade",
+  "name": "Einblenden",
+  "category": "text-animation",
+  "description": "Wird weich sichtbar bzw. unsichtbar. Dauerhaft: pulsiert sanft.",
+  "duration": { "in": 0.5, "out": 0.5, "loop": 1.4 },
+  "in": {
+    "opacity": [
+      { "t": 0, "v": 0, "ease": "out" },
+      { "t": 1, "v": 1 }
+    ]
+  },
+  "loop": {
+    "opacity": [
+      { "t": 0, "v": 1, "ease": "inOut" },
+      { "t": 0.5, "v": 0.35, "ease": "inOut" },
+      { "t": 1, "v": 1 }
+    ]
+  }
+}

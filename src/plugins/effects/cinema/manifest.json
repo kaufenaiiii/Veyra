@@ -1,0 +1,18 @@
+{
+  "id": "cinema",
+  "name": "Kino-Kontrast",
+  "category": "farbe",
+  "description": "Kühle Schatten und warme Lichter für einen filmischen Look.",
+  "params": [
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    }
+  ]
+}

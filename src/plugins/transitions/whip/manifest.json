@@ -1,0 +1,19 @@
+{
+  "id": "whip",
+  "name": "Reißschwenk",
+  "category": "wischen",
+  "description": "Schneller Schwenk mit horizontaler Bewegungsunschärfe.",
+  "duration": 0.45,
+  "params": [
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    }
+  ]
+}

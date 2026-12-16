@@ -1,0 +1,44 @@
+{
+  "id": "slide",
+  "name": "Darüberschieben",
+  "category": "wischen",
+  "description": "Das neue Bild fährt über das stehende alte.",
+  "duration": 0.5,
+  "params": [
+    {
+      "id": "direction",
+      "name": "Richtung",
+      "type": "choice",
+      "options": [
+        {
+          "value": "left",
+          "label": "Nach links"
+        },
+        {
+          "value": "right",
+          "label": "Nach rechts"
+        },
+        {
+          "value": "up",
+          "label": "Nach oben"
+        },
+        {
+          "value": "down",
+          "label": "Nach unten"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "id": "shade",
+      "name": "Altes Bild abdunkeln",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40,
+      "unit": "%",
+      "advanced": true
+    }
+  ]
+}

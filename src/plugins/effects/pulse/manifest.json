@@ -1,0 +1,11 @@
+{
+  "id": "pulse",
+  "name": "Pulsieren",
+  "category": "bewegung",
+  "description": "Kurzes Hineinzoomen im Takt – passt zu Musik mit deutlichem Beat.",
+  "duration": 4,
+  "params": [
+    {"id": "amount", "name": "Stärke", "type": "number", "min": 0, "max": 100, "step": 1, "default": 40, "unit": "%"},
+    {"id": "tempo", "name": "Tempo", "type": "number", "min": 30, "max": 240, "step": 1, "default": 120, "unit": "BPM"}
+  ]
+}

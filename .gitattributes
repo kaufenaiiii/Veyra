@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.exe binary
+
+# Original-Lizenztexte und Prüfnachweise bytegetreu erhalten
+/resources/licenses/** -text
+/src/renderer/src/assets/fonts/** -text
+/docs/third-party/** -text
+/LICENSE -text
+/LICENSE-DIRECTML-EXCEPTION.txt -text

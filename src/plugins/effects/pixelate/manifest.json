@@ -1,0 +1,9 @@
+{
+  "id": "pixelate",
+  "name": "Verpixeln",
+  "category": "unschaerfe",
+  "description": "Grobe Pixel-Blöcke – zum Unkenntlichmachen oder als Retro-Look.",
+  "params": [
+    {"id": "size", "name": "Blockgröße", "type": "number", "min": 2, "max": 100, "step": 1, "default": 24, "unit": "px"}
+  ]
+}

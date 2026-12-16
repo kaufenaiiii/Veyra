@@ -1,0 +1,19 @@
+{
+  "id": "pixelate",
+  "name": "Verpixeln",
+  "category": "effekt",
+  "description": "Das Bild zerfällt in immer größere Blöcke, wechselt und wird wieder scharf.",
+  "duration": 0.8,
+  "params": [
+    {
+      "id": "blockSize",
+      "name": "Größte Blöcke",
+      "type": "number",
+      "min": 10,
+      "max": 120,
+      "step": 1,
+      "default": 60,
+      "unit": "px"
+    }
+  ]
+}

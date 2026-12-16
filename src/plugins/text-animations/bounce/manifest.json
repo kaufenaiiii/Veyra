@@ -1,0 +1,50 @@
+{
+  "id": "bounce",
+  "name": "Hüpfen",
+  "category": "text-animation",
+  "description": "Fällt von oben herein und springt aus. Dauerhaft: hüpft auf der Stelle.",
+  "duration": { "in": 0.8, "out": 0.5, "loop": 0.8 },
+  "in": {
+    "y": [
+      { "t": 0, "v": -320, "ease": "bounceOut" },
+      { "t": 1, "v": 0 }
+    ],
+    "opacity": [
+      { "t": 0, "v": 0 },
+      { "t": 0.12, "v": 1 }
+    ]
+  },
+  "out": {
+    "y": [
+      { "t": 0, "v": 0, "ease": "out" },
+      { "t": 0.3, "v": -60, "ease": "in" },
+      { "t": 1, "v": 400 }
+    ],
+    "opacity": [
+      { "t": 0, "v": 1 },
+      { "t": 0.7, "v": 1 },
+      { "t": 1, "v": 0 }
+    ]
+  },
+  "loop": {
+    "y": [
+      { "t": 0, "v": 0, "ease": "out" },
+      { "t": 0.5, "v": -34, "ease": "in" },
+      { "t": 1, "v": 0 }
+    ],
+    "scaleY": [
+      { "t": 0, "v": 0.92, "ease": "out" },
+      { "t": 0.15, "v": 1.04, "ease": "inOut" },
+      { "t": 0.5, "v": 1, "ease": "inOut" },
+      { "t": 0.9, "v": 1.02, "ease": "in" },
+      { "t": 1, "v": 0.92 }
+    ],
+    "scaleX": [
+      { "t": 0, "v": 1.06, "ease": "out" },
+      { "t": 0.15, "v": 0.98, "ease": "inOut" },
+      { "t": 0.5, "v": 1, "ease": "inOut" },
+      { "t": 0.9, "v": 0.99, "ease": "in" },
+      { "t": 1, "v": 1.06 }
+    ]
+  }
+}

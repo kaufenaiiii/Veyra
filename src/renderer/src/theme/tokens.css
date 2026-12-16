@@ -1,0 +1,78 @@
+/*
+ * Design-Tokens – die EINE Stelle für Farben, Schriften, Abstände, Radien, Schatten und Animationen.
+ * Look nach dem abgesegneten Entwurf (Phase 7): dunkelblau/schwarz, ruhig und klar, Akzent Apple-Blau.
+ * Tailwind macht daraus Klassen wie bg-surface, text-muted, rounded-panel, shadow-pop, ease-veyra usw.
+ */
+/* "static": alle Variablen landen immer im CSS – auch die, die nur das Timeline-Canvas liest. */
+@theme static {
+  /* Farben */
+  --color-bg: #06080e;
+  --color-surface: #0c101a;
+  --color-surface-2: #151b29;
+  --color-border: #232b3d;
+  --color-text: #f5f7fb;
+  --color-muted: #8e95a8;
+  --color-dim: #6f7790;
+  --color-accent: #0a84ff;
+  --color-accent-hover: #4da3ff;
+  --color-danger: #ff5c6c;
+  --color-success: #30d158;
+  --color-warning: #ffb340;
+  /* Glas: Menüs und Fenster, die über allem schweben */
+  --color-glass: rgba(20, 26, 42, 0.94);
+  /* Gewählt (Segment-Umschalter, Reiter) */
+  --color-selected: #26324d;
+
+  --range-track: #30394b;
+  --range-thumb: #f2f6ff;
+  --range-thumb-size: 12px;
+  --range-track-size: 4px;
+
+  /* Timeline */
+  --timeline-gap: 6px;
+  --color-clip-video: #2a5fc4;
+  --color-clip-video-end: #1b3f86;
+  --color-clip-audio: #11514c;
+  --color-clip-audio-end: #0b3b37;
+  --color-waveform: #6fe0cc;
+  --color-cut: #ff5a5f;
+  --color-clip-image: #1f5f8a;
+  --color-clip-text: #4a3a92;
+  --color-clip-caption: #6b5218;
+  --color-clip-effect: #7a2c5c;
+  /* Übersichtsleiste „Ganzes Projekt“: hellere Striche je Clip-Art */
+  --color-mini-video: #5d95ff;
+  --color-mini-audio: #2bb3a3;
+  --color-mini-text: #8a7cf0;
+  --color-mini-caption: #c79a3a;
+  --color-mini-effect: #c0609a;
+  --color-playhead: #ff4d6d;
+  --color-snap: #ffd84d;
+  --color-marker: #f5b942;
+  --color-beat: #eef4ff;
+
+  /* Schriften: Inter (mitgeliefert, Apple-ähnlich, siehe styles.css), sonst Windows-Schrift */
+  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, monospace;
+
+  /* Radien */
+  --radius-panel: 14px;
+  --radius-tile: 12px;
+  --radius-control: 8px;
+
+  /* Schatten */
+  --shadow-pop: 0 24px 70px rgba(0, 0, 0, 0.6);
+  --shadow-dialog: 0 40px 120px rgba(0, 0, 0, 0.7);
+  --shadow-cta: 0 6px 22px rgba(10, 132, 255, 0.35);
+
+  /* Animationen: weich auslaufend, wie bei Apple */
+  --ease-veyra: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Abstände (zusätzlich zu Tailwinds Standard) */
+  --spacing-panel: 8px;
+}
+
+/* Dunkle Oberfläche: Windows zeichnet Bildlaufleisten, Auswahllisten und Häkchen ebenfalls dunkel */
+:root {
+  color-scheme: dark;
+}

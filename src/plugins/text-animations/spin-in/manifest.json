@@ -1,0 +1,66 @@
+{
+  "id": "spin-in",
+  "name": "Eindrehen",
+  "category": "text-animation",
+  "description": "Dreht sich aus der Bildmitte auf. Als Dauereffekt dreht sich der Text einmal pro Durchlauf.",
+  "duration": {
+    "in": 0.55,
+    "out": 0.45,
+    "loop": 4
+  },
+  "in": {
+    "opacity": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.5,
+        "v": 1,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 1,
+        "ease": "inOut"
+      }
+    ],
+    "rotation": [
+      {
+        "t": 0,
+        "v": -140,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 0,
+        "ease": "inOut"
+      }
+    ],
+    "scale": [
+      {
+        "t": 0,
+        "v": 0.12,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 1,
+        "ease": "inOut"
+      }
+    ]
+  },
+  "loop": {
+    "rotation": [
+      {
+        "t": 0,
+        "v": 0
+      },
+      {
+        "t": 1,
+        "v": 360
+      }
+    ]
+  }
+}

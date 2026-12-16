@@ -1,0 +1,120 @@
+{
+  "id": "stretch",
+  "name": "Gummiband",
+  "category": "text-animation",
+  "description": "Zieht sich in die Breite und federt in die normale Form zurück.",
+  "duration": {
+    "in": 0.55,
+    "out": 0.45,
+    "loop": 1.4
+  },
+  "in": {
+    "opacity": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.5,
+        "v": 1,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 1,
+        "ease": "inOut"
+      }
+    ],
+    "scaleX": [
+      {
+        "t": 0,
+        "v": 0.1,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.3333333333333333,
+        "v": 1.22,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.6666666666666666,
+        "v": 0.94,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 1,
+        "ease": "inOut"
+      }
+    ],
+    "scaleY": [
+      {
+        "t": 0,
+        "v": 1.45,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.3333333333333333,
+        "v": 0.82,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.6666666666666666,
+        "v": 1.04,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 1,
+        "ease": "inOut"
+      }
+    ]
+  },
+  "loop": {
+    "scaleX": [
+      {
+        "t": 0,
+        "v": 1,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.3333333333333333,
+        "v": 1.09,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.6666666666666666,
+        "v": 0.97,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 1,
+        "ease": "inOut"
+      }
+    ],
+    "scaleY": [
+      {
+        "t": 0,
+        "v": 1,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.3333333333333333,
+        "v": 0.93,
+        "ease": "inOut"
+      },
+      {
+        "t": 0.6666666666666666,
+        "v": 1.04,
+        "ease": "inOut"
+      },
+      {
+        "t": 1,
+        "v": 1,
+        "ease": "inOut"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "component": "FFmpeg core only",
+  "upstream": "https://github.com/FFmpeg/FFmpeg/commit/74e4393595",
+  "archiveUrl": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/74e4393595",
+  "localCache": "third_party/source-cache/ffmpeg-74e4393595.tar.gz",
+  "sha256": "5afdabf98fc1d7cbd7ce04ce4daa682aab837c51634b545eafc656af49039b7b",
+  "completeCorrespondingSource": false,
+  "missing": "Source versions and build information of statically linked external libraries"
+}

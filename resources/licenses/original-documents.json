@@ -1,0 +1,67 @@
+[
+  {
+    "file": "onnxruntime-1.31.1-ThirdPartyNotices.txt",
+    "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/ThirdPartyNotices.txt",
+    "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3"
+  },
+  {
+    "file": "onnxruntime-1.31.1-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/LICENSE",
+    "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+  },
+  {
+    "file": "whisper-b5907-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/b5907/LICENSE",
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+  },
+  {
+    "file": "DirectXShaderCompiler-1.8.2502-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/microsoft/DirectXShaderCompiler/v1.8.2502/LICENSE.TXT",
+    "sha256": "27a49e35d1da96eba18fba54bc882667ff0ff8c0254f16f2b6e165d605ba7df8"
+  },
+  {
+    "file": "DirectML-1.15.4-LICENSE.txt",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ai.directml/1.15.4/microsoft.ai.directml.1.15.4.nupkg",
+    "sha256": "a05138e3a085ff60a44881eedfa58dccb03ecc1d7b1f6ae888418e8c2fec4b8d"
+  },
+  {
+    "file": "models/whisper-5359861-MODEL-CARD.md",
+    "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/README.md",
+    "sha256": "21fd967098804f33fc84e803fb0e5ab7666d71801f4027cf28a65e7af09c1758"
+  },
+  {
+    "file": "models/silero-9ffd54a-MODEL-CARD.md",
+    "url": "https://huggingface.co/ggml-org/whisper-vad/resolve/9ffd54a1e1ee413ddf265af9913beaf518d1639b/README.md",
+    "sha256": "6c1077880c654e84e103c34d2f7560e058ee62fecd2bc868db0249641c5d247e"
+  },
+  {
+    "file": "models/longpipe-521aefe-MODEL-CARD.md",
+    "url": "https://huggingface.co/Longpipe/longpipe/resolve/521aefefe13e238aeb8bab0916e6dfe2456bbdd1/README.md",
+    "sha256": "e7395c05147df4470c90b698a248929f35974679ba3c7a643c7c728b309f0550"
+  },
+  {
+    "file": "models/longpipe-521aefe-LICENSE.txt",
+    "url": "https://huggingface.co/Longpipe/longpipe/resolve/521aefefe13e238aeb8bab0916e6dfe2456bbdd1/LICENSE",
+    "sha256": "6b48a79845c26bb831e800ef9965e30eff424882cbb402a2bcab43064d4a4017"
+  },
+  {
+    "file": "models/birefnet-de15b22-MODEL-CARD.md",
+    "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/de15b22ba131738a16dff04aab8bdf8dc32e3ac1/README.md",
+    "sha256": "95be7ac786fc40352e1405c397767af132e3e44f7eb6b924391bb145a2446542"
+  },
+  {
+    "file": "models/openai-whisper-v20240930-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/openai/whisper/v20240930/LICENSE",
+    "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+  },
+  {
+    "file": "models/silero-v5.1.2-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/snakers4/silero-vad/v5.1.2/LICENSE",
+    "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b"
+  },
+  {
+    "file": "models/birefnet-2713d12-LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/ZhengPeng7/BiRefNet/2713d1293ce8a923d5878f1f30177b78770bf24c/LICENSE",
+    "sha256": "92a7089e0915fc32bc40067560b398f1e6a7a5958abd7d04eda393629a5acefb"
+  }
+]

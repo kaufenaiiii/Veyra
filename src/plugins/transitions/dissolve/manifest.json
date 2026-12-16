@@ -1,0 +1,19 @@
+{
+  "id": "dissolve",
+  "name": "Auflösen",
+  "category": "einfach",
+  "description": "Das neue Bild erscheint in vielen kleinen zufälligen Stücken.",
+  "duration": 0.8,
+  "params": [
+    {
+      "id": "grain",
+      "name": "Körnung",
+      "type": "number",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "default": 3,
+      "unit": "px"
+    }
+  ]
+}

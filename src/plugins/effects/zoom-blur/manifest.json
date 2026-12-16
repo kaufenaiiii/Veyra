@@ -1,0 +1,11 @@
+{
+  "id": "zoom-blur",
+  "name": "Zoom-Unschärfe",
+  "category": "unschaerfe",
+  "description": "Unschärfe strahlenförmig zur Mitte – wirkt wie schnelles Hineinzoomen.",
+  "params": [
+    {"id": "amount", "name": "Stärke", "type": "number", "min": 0, "max": 100, "step": 1, "default": 40, "unit": "%"},
+    {"id": "x", "name": "Mitte waagrecht", "type": "number", "min": 0, "max": 100, "step": 1, "default": 50, "unit": "%", "advanced": true},
+    {"id": "y", "name": "Mitte senkrecht", "type": "number", "min": 0, "max": 100, "step": 1, "default": 50, "unit": "%", "advanced": true}
+  ]
+}

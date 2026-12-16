@@ -1,0 +1,36 @@
+{
+  "id": "circle",
+  "name": "Kreis",
+  "category": "form",
+  "description": "Das neue Bild geht als Kreis in der Mitte auf – oder das alte schließt sich zum Kreis.",
+  "duration": 0.8,
+  "params": [
+    {
+      "id": "direction",
+      "name": "Richtung",
+      "type": "choice",
+      "options": [
+        {
+          "value": "open",
+          "label": "Aufgehen (von innen)"
+        },
+        {
+          "value": "close",
+          "label": "Zugehen (nach innen)"
+        }
+      ],
+      "default": "open"
+    },
+    {
+      "id": "softness",
+      "name": "Weiche Kante",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "unit": "%",
+      "advanced": true
+    }
+  ]
+}

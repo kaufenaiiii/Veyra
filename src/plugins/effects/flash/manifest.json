@@ -1,0 +1,14 @@
+{
+  "id": "flash",
+  "name": "Blitz",
+  "category": "licht",
+  "description": "Kurzer heller Blitz am Anfang – oder im Takt der Musik wiederholt.",
+  "duration": 1,
+  "params": [
+    {"id": "amount", "name": "Stärke", "type": "number", "min": 0, "max": 100, "step": 1, "default": 100, "unit": "%"},
+    {"id": "fade", "name": "Abklingen", "type": "number", "min": 0.05, "max": 2, "step": 0.05, "default": 0.4, "unit": "s"},
+    {"id": "color", "name": "Farbe", "type": "color", "default": "#ffffff", "advanced": true},
+    {"id": "beat", "name": "Im Takt wiederholen", "type": "toggle", "default": false, "advanced": true},
+    {"id": "tempo", "name": "Tempo", "type": "number", "min": 30, "max": 240, "step": 1, "default": 120, "unit": "BPM", "advanced": true}
+  ]
+}

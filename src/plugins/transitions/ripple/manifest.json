@@ -1,0 +1,19 @@
+{
+  "id": "ripple",
+  "name": "Wasserring",
+  "category": "effekt",
+  "description": "Eine kreisförmige Welle legt das zweite Bild frei.",
+  "duration": 1.1,
+  "params": [
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    }
+  ]
+}

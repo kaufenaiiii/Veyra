@@ -1,0 +1,11 @@
+{
+  "id": "rgb-split",
+  "name": "RGB-Split",
+  "category": "stil",
+  "description": "Rot und Blau verschieben sich gegeneinander – Musikvideo- und Gaming-Look.",
+  "params": [
+    {"id": "amount", "name": "Abstand", "type": "number", "min": 0, "max": 100, "step": 1, "default": 12, "unit": "px"},
+    {"id": "angle", "name": "Richtung", "type": "number", "min": 0, "max": 360, "step": 1, "default": 0, "unit": "°", "advanced": true},
+    {"id": "jitter", "name": "Zittern", "type": "toggle", "default": false, "advanced": true}
+  ]
+}

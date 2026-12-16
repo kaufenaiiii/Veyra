@@ -1,0 +1,11 @@
+{
+  "id": "wipe",
+  "name": "Wischen",
+  "category": "wischen",
+  "description": "Das neue Bild schiebt sich mit einer Kante über das alte.",
+  "duration": 0.6,
+  "params": [
+    {"id": "angle", "name": "Richtung", "type": "number", "min": 0, "max": 360, "step": 1, "default": 0, "unit": "°"},
+    {"id": "softness", "name": "Weiche Kante", "type": "number", "min": 0, "max": 100, "step": 1, "default": 10, "unit": "%", "advanced": true}
+  ]
+}

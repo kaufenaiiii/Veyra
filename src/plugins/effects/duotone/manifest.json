@@ -1,0 +1,30 @@
+{
+  "id": "duotone",
+  "name": "Duoton",
+  "category": "farbe",
+  "description": "Färbt Schatten und Lichter mit zwei frei gewählten Farben.",
+  "params": [
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    },
+    {
+      "id": "darkTone",
+      "name": "Schatten",
+      "type": "color",
+      "default": "#172357"
+    },
+    {
+      "id": "lightTone",
+      "name": "Lichter",
+      "type": "color",
+      "default": "#ffb678"
+    }
+  ]
+}

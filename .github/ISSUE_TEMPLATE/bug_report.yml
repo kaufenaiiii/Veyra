@@ -1,0 +1,34 @@
+name: Fehler melden
+description: Beschreibe ein Problem mit Veyra.
+title: "[Fehler] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deine Fehlermeldung. Entferne persönliche Angaben aus Screenshots und Protokollen.
+        Bitte keine Passwörter oder Zugriffsschlüssel teilen.
+  - type: input
+    id: version
+    attributes:
+      label: Veyra-Version
+      placeholder: Zum Beispiel 1.2.3 oder ein eigener Build
+  - type: input
+    id: system
+    attributes:
+      label: Windows-Version und Grafikkarte
+  - type: textarea
+    id: steps
+    attributes:
+      label: Wie lässt sich der Fehler nachstellen?
+      description: Beschreibe deine Schritte und was dabei passiert.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was hast du erwartet?
+  - type: textarea
+    id: media
+    attributes:
+      label: Falls es eine Mediendatei betrifft
+      description: Format, Auflösung und Bildrate helfen bei der Prüfung.

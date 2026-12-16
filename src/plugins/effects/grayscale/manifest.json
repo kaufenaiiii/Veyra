@@ -1,0 +1,9 @@
+{
+  "id": "grayscale",
+  "name": "Schwarz-Weiß",
+  "category": "farbe",
+  "description": "Nimmt die Farbe heraus – ganz oder nur teilweise.",
+  "params": [
+    { "id": "amount", "name": "Stärke", "type": "number", "min": 0, "max": 100, "step": 1, "default": 100, "unit": "%" }
+  ]
+}

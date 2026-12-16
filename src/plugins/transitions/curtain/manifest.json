@@ -1,0 +1,19 @@
+{
+  "id": "curtain",
+  "name": "Vorhang",
+  "category": "wischen",
+  "description": "Zwei Kanten gleiten von der Mitte zu den Seiten.",
+  "duration": 0.8,
+  "params": [
+    {
+      "id": "softness",
+      "name": "Weiche Kante",
+      "type": "number",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "%"
+    }
+  ]
+}

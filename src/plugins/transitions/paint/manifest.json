@@ -1,0 +1,29 @@
+{
+  "id": "paint",
+  "name": "Tintenrand",
+  "category": "effekt",
+  "description": "Ein unregelmäßiger, fein ausgefranster Rand läuft von unten nach oben.",
+  "duration": 0.8,
+  "params": [
+    {
+      "id": "count",
+      "name": "Anzahl",
+      "type": "number",
+      "min": 2,
+      "max": 32,
+      "step": 1,
+      "default": 9,
+      "unit": ""
+    },
+    {
+      "id": "softness",
+      "name": "Weiche Kante",
+      "type": "number",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "%"
+    }
+  ]
+}

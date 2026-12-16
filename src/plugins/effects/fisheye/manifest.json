@@ -1,0 +1,28 @@
+{
+  "id": "fisheye",
+  "name": "Fischauge",
+  "category": "verzerrung",
+  "description": "Vergrößert die Bildmitte wie eine gewölbte Linse.",
+  "params": [
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    },
+    {
+      "id": "radius",
+      "name": "Radius",
+      "type": "number",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "default": 70,
+      "unit": "%"
+    }
+  ]
+}

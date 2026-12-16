@@ -1,0 +1,22 @@
+{
+  "electronVersion": "45.6.1",
+  "chromiumVersion": "156.0.8078.129",
+  "chromiumFFmpegRevision": "9db86ce5b5b454dfc96c435f9f0723012980c37f",
+  "ffmpegDllSha256": "cd214d64bfe65edeee5c6ea292779724f700ae278f21c6d327c117af87202385",
+  "verifiedAgainst": "Official electron-v45.6.1-win32-x64.zip and SHASUMS256.txt",
+  "sources": [
+    {
+      "file": "third_party/source-cache/electron-v45.6.1.tar.gz",
+      "url": "https://codeload.github.com/electron/electron/tar.gz/refs/tags/v45.6.1",
+      "sha256": "686acf47108016b03fadfe283ba6a9a49ec2bf45db517975bcbdbb453f6f210a"
+    },
+    {
+      "file": "third_party/source-cache/chromium-ffmpeg-9db86ce.tar.gz",
+      "url": "https://chromium.googlesource.com/chromium/third_party/ffmpeg/+archive/9db86ce5b5b454dfc96c435f9f0723012980c37f.tar.gz",
+      "sha256": "8299cef83ccb6393526d6c68a7b4f5a4dfafce968508f46a5faf9786c93e4518"
+    }
+  ],
+  "patches": "electron-45.6.1/patches/ffmpeg; ordered list in .patches",
+  "buildInstructions": "electron-45.6.1/docs/development/build-instructions-gn.md",
+  "status": "Upstream FFmpeg source and Electron patches collected; not rebuilt in this audit"
+}

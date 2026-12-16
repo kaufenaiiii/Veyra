@@ -1,0 +1,38 @@
+{
+  "id": "crt",
+  "name": "Röhrenmonitor",
+  "category": "stil",
+  "description": "Gebogenes Bild mit feinen Scanlinien und wanderndem Lichtband.",
+  "params": [
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    },
+    {
+      "id": "bend",
+      "name": "Wölbung",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 35,
+      "unit": "%"
+    },
+    {
+      "id": "speed",
+      "name": "Tempo",
+      "type": "number",
+      "min": 0,
+      "max": 4,
+      "step": 0.1,
+      "default": 1,
+      "unit": ""
+    }
+  ]
+}

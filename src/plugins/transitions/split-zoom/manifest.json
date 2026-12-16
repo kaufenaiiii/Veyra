@@ -1,0 +1,19 @@
+{
+  "id": "split-zoom",
+  "name": "Geteilter Zoom",
+  "category": "zoom",
+  "description": "Die Bildhälften gleiten auseinander und geben den nächsten Clip frei.",
+  "duration": 0.74,
+  "params": [
+    {
+      "id": "amount",
+      "name": "Stärke",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    }
+  ]
+}

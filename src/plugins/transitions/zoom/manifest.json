@@ -1,0 +1,19 @@
+{
+  "id": "zoom",
+  "name": "Zoom",
+  "category": "zoom",
+  "description": "Schneller Zoom ins alte Bild mit Bewegungsunschärfe, das neue zoomt zurück.",
+  "duration": 0.6,
+  "params": [
+    {
+      "id": "strength",
+      "name": "Stärke",
+      "type": "number",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "unit": "%"
+    }
+  ]
+}
