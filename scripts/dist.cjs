@@ -1,4 +1,4 @@
-// Setup und portable Version bauen (npm.cmd run dist) – mit Update-Info:
+// Setup und Version ohne Installation bauen (npm.cmd run dist) – mit Update-Info:
 // 1. prüfen, ob alles Mitzuliefernde da ist, 2. mit einer neuen Bau-Nummer bauen (das Programm kennt so
 // seine eigene), 3. packen, 4. release\veyra-update.json schreiben → ein installiertes, älteres Veyra
 // zeigt danach den Knopf „Update“ (src/main/update.ts).

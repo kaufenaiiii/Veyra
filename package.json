@@ -132,7 +132,7 @@
           ]
         }
       ],
-      "artifactName": "${productName}-${version}-portabel.${ext}"
+      "artifactName": "${productName}-${version}-ohne-Installation.${ext}"
     },
     "nsis": {
       "oneClick": false,

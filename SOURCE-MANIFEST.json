@@ -38,8 +38,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 5889,
-      "sha256": "b14c3f32102b2f9ba8bdb9ef0293bddfb8b973335806010ae2e2ade6891f2a7c"
+      "bytes": 6345,
+      "sha256": "c7e8100e5e5fa93030fb34c4c850db57e81ccd944788407348840f538351f691"
     },
     {
       "file": "Veyra starten.cmd",
@@ -148,8 +148,8 @@
     },
     {
       "file": "package.json",
-      "bytes": 4008,
-      "sha256": "a668296b7c5216e423767cd2791f454233f366dc4d4344804576e9d73a918d3a"
+      "bytes": 4017,
+      "sha256": "227bc1c5dc5deb210c3c42f8dcec3830f91f159861c03a9b54d5e8dc1b7407c2"
     },
     {
       "file": "resources/licenses/DRITTANBIETER.txt",
@@ -433,8 +433,8 @@
     },
     {
       "file": "scripts/check-bundle.cjs",
-      "bytes": 2119,
-      "sha256": "eb999be796f31592e771279bf16f8102470119de33109f0be7d9ec36d7faebe3"
+      "bytes": 2140,
+      "sha256": "f5412ea98bdb2837266ece500a457c4597067bbf9d978e555e66042b45077306"
     },
     {
       "file": "scripts/check-licenses.cjs",
@@ -448,8 +448,8 @@
     },
     {
       "file": "scripts/dist.cjs",
-      "bytes": 2775,
-      "sha256": "a1cc56c01a22e61320e4f5f2043cb17fc819b30d9fa9321be9c195d6e527e432"
+      "bytes": 2784,
+      "sha256": "dad7ac5f214c7a17708f24b2270a36233169dbe4e67e2aede30c0ff5df31b27b"
     },
     {
       "file": "scripts/ffmpeg-build/build.sh",

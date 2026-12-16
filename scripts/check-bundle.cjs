@@ -1,4 +1,4 @@
-// Vor dem Bauen von Setup/portabler Version: sind alle mitzuliefernden Programme da?
+// Vor dem Bauen von Setup und Version ohne Installation: sind alle mitzuliefernden Programme da?
 const fs = require('node:fs')
 const path = require('node:path')
 
@@ -32,4 +32,4 @@ if (fs.existsSync(path.join(root, 'resources/bin/FFMPEG-LICENSE.txt'))) {
   console.error('resources/bin/FFMPEG-LICENSE.txt stammt vom alten FFmpeg und gehört nicht ins Setup – bitte löschen.')
   process.exit(1)
 }
-console.log('Alles da – baue Setup und portable Version ...')
+console.log('Alles da – baue Setup und Version ohne Installation ...')

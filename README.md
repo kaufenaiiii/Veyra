@@ -1,6 +1,8 @@
 ![Veyra – Einfach schneiden. Videoschnitt für Windows.](docs/assets/veyra-banner.png)
 
 <p align="center">
+  <a href="#herunterladen"><strong>Herunterladen</strong></a>
+  &nbsp;·&nbsp;
   <a href="#was-veyra-kann">Funktionen</a>
   &nbsp;·&nbsp;
   <a href="#so-sieht-veyra-aus">Screenshots</a>
@@ -12,15 +14,21 @@
   <a href="CONTRIBUTING.md">Mitmachen</a>
 </p>
 
+## Herunterladen
+
+### **[⬇ Veyra herunterladen](https://github.com/kaufenaiiii/Veyra/releases/download/v1.2.4/Veyra-Setup-1.2.4.exe)**
+
+Version 1.2.4 für Windows 10/11 (64 Bit), 166 MB. Datei öffnen und den
+Schritten folgen – Veyra erscheint danach im Startmenü.
+
+Windows warnt beim ersten Start, weil Veyra nicht digital signiert ist:
+**„Weitere Informationen“ → „Trotzdem ausführen“**. Das ist eine frühe
+Testversion – rechne mit Fehlern und sichere wichtige Projekte.
+[Alle Dateien, Prüfsummen und Quellen](https://github.com/kaufenaiiii/Veyra/releases/tag/v1.2.4)
+
 Veyra ist ein Videoschnittprogramm für Windows mit deutscher Oberfläche.
 Schneide lange Aufnahmen, baue Gaming-Highlights zusammen und gestalte deine
 Clips mit Effekten, Übergängen und Texten.
-
-> **Erste Windows-Testversion 1.2.4**
->
-> Setup und portable Version findest du unter
-> [Releases](https://github.com/kaufenaiiii/Veyra/releases). Es ist eine
-> frühe Testversion: Rechne mit Fehlern und sichere wichtige Projekte.
 
 ## So sieht Veyra aus
 
@@ -98,9 +106,9 @@ Die bisherigen Praxistests fanden mit einer AMD-Grafikkarte statt
 (Radeon RX 9060 XT). Hardware-Encoding hängt von Grafikkarte und Treiber ab.
 Mit NVIDIA- oder Intel-Grafik ist Veyra noch nicht getestet.
 
-### Setup und portable Version
+### Setup und Version ohne Installation
 
-`npm.cmd run dist:public` erstellt Setup und portable ZIP-Datei im Ordner
+`npm.cmd run dist:public` erstellt Setup und ZIP-Datei ohne Installation im Ordner
 `release`, so wie sie auf GitHub veröffentlicht werden. Der Bau bricht ab,
 wenn ein lokaler Projektpfad im Programm landen würde oder FFmpeg nicht dem
 dokumentierten Build entspricht.
