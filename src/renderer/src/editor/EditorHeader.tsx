@@ -16,6 +16,7 @@ import { JobsIndicator } from './JobsIndicator'
 import { applyPreset, useLayout } from './layout-store'
 import { runCommand } from './shortcuts'
 import { useEditor } from './store'
+import { t, tx } from '../i18n'
 
 /** Befehle, die auch außerhalb der Editor-Ansicht gelten (alle anderen wechseln erst in den Editor) */
 const FILE_COMMANDS = new Set(['new', 'open', 'save', 'saveAs', 'settings', 'shortcuts'])
@@ -74,21 +75,21 @@ export function EditorHeader(): React.JSX.Element {
       onDoubleClick={(e) => e.target === e.currentTarget && window.veyra.windowControl('maximize')}
     >
       <div className={`flex items-center gap-1.5 justify-self-start ${noDrag}`}>
-        <button type="button" data-view="start" className={`${round} gap-1.5 pr-3 pl-2 text-[13px] font-medium text-[#c9cfdc]`} onClick={() => void goHome()} title="Zurück zu den Projekten">
-          <ChevronLeft size={16} /> Projekte
+        <button type="button" data-view="start" className={`${round} gap-1.5 pr-3 pl-2 text-[13px] font-medium text-[#c9cfdc]`} onClick={() => void goHome()} title={t('Zurück zu den Projekten')}>
+          <ChevronLeft size={16} /> {t('Projekte')}
         </button>
         <AppMenu />
         {view === 'techtest' && (
           <button type="button" data-view="editor" className={`${round} px-3 text-[13px] font-medium text-[#c9cfdc]`} onClick={() => showView('editor')}>
-            Zum Editor
+            {t('Zum Editor')}
           </button>
         )}
         {inEditor && (
           <>
-            <button type="button" aria-label="Rückgängig" className={`${round} w-10 justify-center text-[#a3aabb]`} onClick={() => runCommand('undo')} disabled={!undoLabel} title={undoLabel ? `Rückgängig: ${undoLabel} (Strg+Z)` : 'Nichts rückgängig zu machen'}>
+            <button type="button" aria-label={t('Rückgängig')} className={`${round} w-10 justify-center text-[#a3aabb]`} onClick={() => runCommand('undo')} disabled={!undoLabel} title={undoLabel ? `${t('Rückgängig: {action}', { action: undoLabel })} (${keysOf('undo')})` : t('Nichts rückgängig zu machen')}>
               <Undo2 size={18} />
             </button>
-            <button type="button" aria-label="Wiederholen" className={`${round} w-10 justify-center text-[#a3aabb]`} onClick={() => runCommand('redo')} disabled={!redoLabel} title={redoLabel ? `Wiederholen: ${redoLabel} (Strg+Y)` : 'Nichts zu wiederholen'}>
+            <button type="button" aria-label={t('Wiederholen')} className={`${round} w-10 justify-center text-[#a3aabb]`} onClick={() => runCommand('redo')} disabled={!redoLabel} title={redoLabel ? `${t('Wiederholen: {action}', { action: redoLabel })} (${keysOf('redo')})` : t('Nichts zu wiederholen')}>
               <Redo2 size={18} />
             </button>
           </>
@@ -97,15 +98,15 @@ export function EditorHeader(): React.JSX.Element {
 
       <div className="pointer-events-none flex min-w-0 flex-col items-center gap-px">
         {view === 'techtest' ? (
-          <span className="text-sm font-semibold">Technik-Test</span>
+          <span className="text-sm font-semibold">{t('Technik-Test')}</span>
         ) : inEditor ? (
           <>
             <span data-project-name className="max-w-[40vw] truncate text-sm font-semibold">
               {name}
             </span>
             <span className="text-[11px] text-dim">
-              {dirty ? <span className="text-accent-hover">Nicht gespeichert</span> : saved ? 'Gespeichert' : 'Noch nicht gespeichert'}
-              {formatName && ` · ${formatName} ${format}`}
+              {dirty ? <span className="text-accent-hover">{t('Nicht gespeichert')}</span> : saved ? t('Gespeichert') : t('Noch nicht gespeichert')}
+              {formatName && ` · ${t(formatName)} ${format}`}
             </span>
           </>
         ) : (
@@ -122,18 +123,18 @@ export function EditorHeader(): React.JSX.Element {
             data-action="open-search"
             className="flex h-9 w-[200px] items-center gap-2 rounded-full bg-white/5 pr-2 pl-3.5 text-[13px] text-muted transition-colors duration-200 hover:bg-white/8 hover:text-white max-[1180px]:w-9 max-[1180px]:justify-center max-[1180px]:p-0"
             onClick={() => runCommand('search')}
-            title="Suchen: Was möchtest du tun? (Strg+K)"
-            aria-label="Suchen (Strg+K)"
+            title={`${t('Suchen: Was möchtest du tun?')} (${keysOf('search')})`}
+            aria-label={`${t('Suchen')} (${keysOf('search')})`}
           >
             <Search size={15} className="shrink-0" />
-            <span className="flex-1 text-left max-[1180px]:hidden">Suchen …</span>
-            <span className="rounded-[7px] bg-white/7 px-[7px] py-0.5 text-[11px] text-[#a3aabb] max-[1180px]:hidden">Strg K</span>
+            <span className="flex-1 text-left max-[1180px]:hidden">{t('Suchen …')}</span>
+            <span className="rounded-[7px] bg-white/7 px-[7px] py-0.5 text-[11px] text-[#a3aabb] max-[1180px]:hidden">{keysOf('search')?.replace('+', ' ')}</span>
           </button>
         )}
         {inEditor && <LayoutMenu />}
         {inEditor && (
-          <Button variant="primary" className="px-5 font-semibold" onClick={() => runCommand('export')} title="Video exportieren (Strg+E)">
-            Exportieren
+          <Button variant="primary" className="px-5 font-semibold" onClick={() => runCommand('export')} title={`${t('Video exportieren')} (${keysOf('export')})`}>
+            {t('Exportieren')}
           </Button>
         )}
         <div className="ml-1">
@@ -164,7 +165,7 @@ function LayoutMenu(): React.JSX.Element {
       </button>
       {open && (
         <div data-layout-menu className="glass animate-pop absolute top-11 right-0 z-40 flex w-[290px] origin-top-right flex-col gap-0.5 rounded-[16px] p-2">
-          <span className="px-3 pt-2 pb-1 text-[11px] font-semibold text-muted">Aufteilung</span>
+          <span className="px-3 pt-2 pb-1 text-[11px] font-semibold text-muted">{t('Aufteilung')}</span>
           {LAYOUT_PRESETS.map((p) => (
             <button
               key={p.id}
@@ -177,12 +178,12 @@ function LayoutMenu(): React.JSX.Element {
               }}
               className={`flex min-h-12 flex-col items-start justify-center gap-0.5 rounded-[10px] px-3 py-1.5 text-left text-sm font-medium transition-colors hover:bg-white/7 ${current === p.id ? 'bg-accent/18' : ''}`}
             >
-              {p.name}
-              <span className="text-xs font-normal text-muted">{p.hint}</span>
+              {t(p.name)}
+              <span className="text-xs font-normal text-muted">{t(p.hint)}</span>
             </button>
           ))}
-          <span className="px-3 pt-2.5 pb-1 text-[11px] font-semibold text-muted">Aussehen</span>
-          <CheckTile data-setting="glass" on={glass} onChange={(v) => void setSetting({ glass: v })} label="Glas-Effekt" hint="Hintergrundbild schimmert leicht durch (Windows 11)" />
+          <span className="px-3 pt-2.5 pb-1 text-[11px] font-semibold text-muted">{t('Aussehen')}</span>
+          <CheckTile data-setting="glass" on={glass} onChange={(v) => void setSetting({ glass: v })} label={t('Glas-Effekt')} hint={t('Hintergrundbild schimmert leicht durch (Windows 11)')} />
         </div>
       )}
     </div>
@@ -195,37 +196,37 @@ type MenuItem = { label: string; command?: string; run?: () => void; keys?: stri
 function AppMenu(): React.JSX.Element {
   const [open, setOpen] = useState(false)
   const ref = useDismiss(open, () => setOpen(false))
-  const cmd = (label: string, command: string): MenuItem => ({ label, command, keys: keysOf(command) })
+  const cmd = (label: string, command: string): MenuItem => ({ label: t(label), command, keys: keysOf(command) })
   const columns: { title: string; items: MenuItem[] }[][] = [
     [
       {
-        title: 'Projekt',
+        title: t('Projekt'),
         items: [
-          cmd('Neues Projekt …', 'new'),
-          cmd('Projekt öffnen …', 'open'),
-          cmd('Speichern', 'save'),
-          cmd('Speichern unter …', 'saveAs'),
-          cmd('Medien importieren …', 'import'),
-          cmd('Video exportieren …', 'export')
+          cmd(tx('Neues Projekt …'), 'new'),
+          cmd(tx('Projekt öffnen …'), 'open'),
+          cmd(tx('Speichern'), 'save'),
+          cmd(tx('Speichern unter …'), 'saveAs'),
+          cmd(tx('Medien importieren …'), 'import'),
+          cmd(tx('Video exportieren …'), 'export')
         ]
       },
       {
-        title: 'Programm',
+        title: t('Programm'),
         items: [
-          cmd('Suchen …', 'search'),
-          { ...cmd('Einstellungen …', 'settings'), data: 'open-settings' },
-          cmd('Tastenkürzel', 'shortcuts'),
-          { label: 'Logs öffnen', run: () => void window.veyra.openLogs(), data: 'open-logs' },
-          { label: 'Nach Updates suchen', run: () => void checkForUpdates(), data: 'check-updates' },
-          { label: 'Technik-Test', run: () => showView('techtest'), data: 'techtest' },
-          { label: 'Vollbild', run: () => window.veyra.windowControl('fullscreen'), keys: 'F11' },
-          { label: 'Neu laden', run: () => window.veyra.windowControl('reload') },
-          { label: 'Entwicklerwerkzeuge', run: () => window.veyra.windowControl('devtools') },
+          cmd(tx('Suchen …'), 'search'),
+          { ...cmd(tx('Einstellungen …'), 'settings'), data: 'open-settings' },
+          cmd(tx('Tastenkürzel'), 'shortcuts'),
+          { label: t('Logs öffnen'), run: () => void window.veyra.openLogs(), data: 'open-logs' },
+          { label: t('Nach Updates suchen'), run: () => void checkForUpdates(), data: 'check-updates' },
+          { label: t('Technik-Test'), run: () => showView('techtest'), data: 'techtest' },
+          { label: t('Vollbild'), run: () => window.veyra.windowControl('fullscreen'), keys: 'F11' },
+          { label: t('Neu laden'), run: () => window.veyra.windowControl('reload') },
+          { label: t('Entwicklerwerkzeuge'), run: () => window.veyra.windowControl('devtools') },
           {
-            label: `Über ${APP_NAME}`,
+            label: t('Über {app}', { app: APP_NAME }),
             run: () =>
               void window.veyra.getAppInfo().then((i) =>
-                ask(`${APP_NAME} ${i.version}`, `Kostenlos, für den eigenen Gebrauch. Electron ${i.electron}, Chrome ${i.chrome}. Logdatei: ${i.logFile}`, [{ label: 'OK', variant: 'primary' }])
+                ask(`${APP_NAME} ${i.version}`, t('Kostenlos, für den eigenen Gebrauch. Electron {electron}, Chrome {chrome}. Logdatei: {log}', { electron: i.electron, chrome: i.chrome, log: i.logFile }), [{ label: 'OK', variant: 'primary' }])
               )
           }
         ]
@@ -233,25 +234,25 @@ function AppMenu(): React.JSX.Element {
     ],
     [
       {
-        title: 'Bearbeiten',
+        title: t('Bearbeiten'),
         items: [
-          cmd('Rückgängig', 'undo'),
-          cmd('Wiederholen', 'redo'),
-          cmd('Ausschneiden', 'cut'),
-          cmd('Kopieren', 'copy'),
-          cmd('Einfügen', 'paste'),
-          cmd('Verdoppeln', 'duplicate'),
-          cmd('Alles auswählen', 'selectAll'),
-          cmd('Teilen am Abspielkopf', 'split'),
-          cmd('Löschen', 'delete'),
-          cmd('Marker setzen / entfernen', 'marker'),
-          cmd('In-Punkt setzen', 'in'),
-          cmd('Out-Punkt setzen', 'out'),
-          cmd('In/Out-Bereich entfernen', 'clearInOut'),
-          cmd('Zum vorherigen Marker/Schnitt', 'prevPoint'),
-          cmd('Zum nächsten Marker/Schnitt', 'nextPoint'),
-          cmd('Stille entfernen …', 'silence'),
-          cmd('Auf den Beat …', 'beatSync')
+          cmd(tx('Rückgängig'), 'undo'),
+          cmd(tx('Wiederholen'), 'redo'),
+          cmd(tx('Ausschneiden'), 'cut'),
+          cmd(tx('Kopieren'), 'copy'),
+          cmd(tx('Einfügen'), 'paste'),
+          cmd(tx('Verdoppeln'), 'duplicate'),
+          cmd(tx('Alles auswählen'), 'selectAll'),
+          cmd(tx('Teilen am Abspielkopf'), 'split'),
+          cmd(tx('Löschen'), 'delete'),
+          cmd(tx('Marker setzen / entfernen'), 'marker'),
+          cmd(tx('In-Punkt setzen'), 'in'),
+          cmd(tx('Out-Punkt setzen'), 'out'),
+          cmd(tx('In/Out-Bereich entfernen'), 'clearInOut'),
+          cmd(tx('Zum vorherigen Marker/Schnitt'), 'prevPoint'),
+          cmd(tx('Zum nächsten Marker/Schnitt'), 'nextPoint'),
+          cmd(tx('Stille entfernen …'), 'silence'),
+          cmd(tx('Auf den Beat …'), 'beatSync')
         ]
       }
     ]
@@ -267,8 +268,8 @@ function AppMenu(): React.JSX.Element {
     <div ref={ref} className="relative">
       <button
         type="button"
-        aria-label="Menü"
-        title="Menü (alle Befehle)"
+        aria-label={t('Menü')}
+        title={t('Menü (alle Befehle)')}
         data-app-menu-button
         aria-expanded={open}
         onClick={() => setOpen(!open)}

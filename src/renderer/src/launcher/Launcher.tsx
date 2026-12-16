@@ -19,6 +19,7 @@ import { AppIcon } from '../ui/AppIcon'
 import { WindowButtons } from '../ui/WindowButtons'
 import { UpdateButton } from '../ui/UpdateButton'
 import { FormatShape, NewProjectDialog, type NewProjectChoice } from './NewProjectDialog'
+import { t } from '../i18n'
 
 /** Seiten im rechten Bereich – sie wechseln sofort, ohne Fenster, die aufpoppen */
 type Page = 'start' | 'projects' | 'new' | 'settings' | 'help'
@@ -26,7 +27,7 @@ type Page = 'start' | 'projects' | 'new' | 'settings' | 'help'
 /** „Guten Morgen“ / „Guten Tag“ / „Guten Abend“ */
 function greeting(d = new Date()): string {
   const h = d.getHours()
-  return h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend'
+  return h < 11 ? t('Guten Morgen') : h < 18 ? t('Guten Tag') : t('Guten Abend')
 }
 
 /**
@@ -100,7 +101,7 @@ export function Launcher(props: {
       if (!r.ok && r.message) toast(r.message, 'error')
       return r.ok
     } catch (err) {
-      toast(`Das hat nicht geklappt: ${String(err)}`, 'error')
+      toast(t('Das hat nicht geklappt: {error}', { error: String(err) }), 'error')
       return false
     } finally {
       setBusy(false)
@@ -120,8 +121,8 @@ export function Launcher(props: {
 
   const openRecent = (it: RecentInfo): void => {
     if (!it.exists) {
-      toast(`„${it.name}“ gibt es nicht mehr an diesem Ort (verschoben oder gelöscht?).`, 'error', {
-        label: 'Aus der Liste entfernen',
+      toast(t('„{name}“ gibt es nicht mehr an diesem Ort (verschoben oder gelöscht?).', { name: it.name }), 'error', {
+        label: t('Aus der Liste entfernen'),
         run: () => void window.veyra.recentRemove(it.file)
       })
       return
@@ -176,10 +177,10 @@ export function Launcher(props: {
             <AppIcon size={30} />
             <span className="text-lg font-semibold tracking-[-0.01em]">{APP_NAME}</span>
           </div>
-          {nav('start', <House size={18} />, 'Start', () => go('start'))}
-          {nav('projects', <LayoutGrid size={18} />, 'Projekte', () => go('projects'))}
-          {nav('settings', <Settings size={18} />, 'Einstellungen', () => go('settings'))}
-          {nav('help', <CircleHelp size={18} />, 'Hilfe & Tastenkürzel', () => go('help'))}
+          {nav('start', <House size={18} />, t('Start'), () => go('start'))}
+          {nav('projects', <LayoutGrid size={18} />, t('Projekte'), () => go('projects'))}
+          {nav('settings', <Settings size={18} />, t('Einstellungen'), () => go('settings'))}
+          {nav('help', <CircleHelp size={18} />, t('Hilfe & Tastenkürzel'), () => go('help'))}
           <div className="flex-1" />
           {props.back && (
             <button
@@ -190,12 +191,12 @@ export function Launcher(props: {
             >
               <ArrowRight size={14} className="shrink-0 text-accent" />
               <span className="min-w-0">
-                <span className="block font-medium text-text">Zurück zum Projekt</span>
+                <span className="block font-medium text-text">{t('Zurück zum Projekt')}</span>
                 <span className="block truncate text-dim">{props.back.label}</span>
               </span>
             </button>
           )}
-          <div className="px-3 text-xs text-dim">{version && `Version ${version}`}</div>
+          <div className="px-3 text-xs text-dim">{version && t('Version {v}', { v: version })}</div>
         </nav>
 
         <main ref={mainRef} className="min-w-0 flex-1 overflow-y-auto px-10 pt-[30px] pb-8">
@@ -204,15 +205,15 @@ export function Launcher(props: {
               <div className={`flex items-end justify-between gap-5 ${intro ? 'animate-fade' : ''}`}>
                 <div className="flex flex-col gap-1.5">
                   <h1 className="text-[32px] leading-tight font-semibold tracking-[-0.02em]">{greeting()}</h1>
-                  <p className="text-[15px] text-muted">Was möchtest du heute schneiden?</p>
+                  <p className="text-[15px] text-muted">{t('Was möchtest du heute schneiden?')}</p>
                 </div>
                 <Button variant="secondary" data-action="start-open" className="h-10 border border-white/12 px-[18px] text-sm" onClick={() => void openFile()}>
-                  <FolderOpen size={16} /> Projekt öffnen …
+                  <FolderOpen size={16} /> {t('Projekt öffnen …')}
                 </Button>
               </div>
 
               <section className="flex flex-col gap-3.5">
-                <h2 className="text-[17px] font-semibold">Neues Projekt</h2>
+                <h2 className="text-[17px] font-semibold">{t('Neues Projekt')}</h2>
                 <div className="grid grid-cols-3 gap-4">
                   {FORMATS.map((f, i) => (
                     <button
@@ -232,9 +233,9 @@ export function Launcher(props: {
                       </span>
                       <span className="flex flex-col gap-0.5">
                         <span className="text-base font-semibold">
-                          {f.name} · {f.id}
+                          {t(f.name)} · {f.id}
                         </span>
-                        <span className="text-[13px] text-muted">{f.hint}</span>
+                        <span className="text-[13px] text-muted">{t(f.hint)}</span>
                       </span>
                     </button>
                   ))}
@@ -244,16 +245,16 @@ export function Launcher(props: {
                   className={`flex h-14 items-center justify-center gap-2.5 rounded-tile border border-dashed text-sm transition-colors duration-200 ${dragOver ? 'border-accent bg-accent/10 text-text' : 'border-white/14 text-muted'}`}
                 >
                   <Upload size={18} />
-                  Videos hierher ziehen – daraus wird sofort ein neues Projekt
+                  {t('Videos hierher ziehen – daraus wird sofort ein neues Projekt')}
                 </div>
               </section>
 
               <section className="flex flex-col gap-3.5">
                 <div className="flex items-baseline justify-between">
-                  <h2 className="text-[17px] font-semibold">Zuletzt geöffnet</h2>
+                  <h2 className="text-[17px] font-semibold">{t('Zuletzt geöffnet')}</h2>
                   {items && items.length > 4 && (
                     <button type="button" className="text-[13px] text-accent-hover hover:underline" onClick={() => go('projects')}>
-                      Alle anzeigen
+                      {t('Alle anzeigen')}
                     </button>
                   )}
                 </div>
@@ -265,9 +266,9 @@ export function Launcher(props: {
           {page === 'projects' && (
             <div className="flex flex-col gap-5">
               <div className="flex items-end justify-between gap-5">
-                <h1 className="text-[26px] font-semibold tracking-[-0.02em]">Projekte</h1>
+                <h1 className="text-[26px] font-semibold tracking-[-0.02em]">{t('Projekte')}</h1>
                 <Button variant="secondary" className="h-10 border border-white/12 px-[18px] text-sm" onClick={() => void openFile()}>
-                  <FolderOpen size={16} /> Anderes Projekt öffnen …
+                  <FolderOpen size={16} /> {t('Anderes Projekt öffnen …')}
                 </Button>
               </div>
               <RecentGrid activeFile={props.activeFile} items={items} onOpen={openRecent} />
@@ -298,12 +299,12 @@ function TitleBar(): React.JSX.Element {
 }
 
 function RecentGrid(props: { activeFile?: string | null; items: RecentInfo[] | null; limit?: number; onOpen: (it: RecentInfo) => void; intro?: boolean }): React.JSX.Element {
-  if (props.items === null) return <p className="text-sm text-muted">Lädt …</p>
+  if (props.items === null) return <p className="text-sm text-muted">{t('Lädt …')}</p>
   if (props.items.length === 0)
     return (
       <div data-recent-empty className="flex items-center gap-3 rounded-panel border border-dashed border-white/12 p-6 text-sm text-muted">
         <Film size={22} />
-        Noch keine Projekte. Leg oben mit einem neuen Projekt los – es erscheint dann hier.
+        {t('Noch keine Projekte. Leg oben mit einem neuen Projekt los – es erscheint dann hier.')}
       </div>
     )
   const list = props.limit ? props.items.slice(0, props.limit) : props.items
@@ -326,13 +327,13 @@ function RecentCard({ it, index, intro, onOpen, active }: { active: boolean; it:
   const manage = (action: 'rename' | 'duplicate'): void => {
     const duplicate = action === 'duplicate'
     inputDialog({
-      title: duplicate ? 'Projekt duplizieren' : 'Projekt umbenennen',
-      value: duplicate ? it.name.slice(0, 72) + ' – Kopie' : it.name,
-      validate: (v) => !v.trim() || v.length > 80 || /[<>:"/\\|?*]|[. ]$/.test(v) ? 'Bitte einen gültigen Namen eingeben.' :
-        v.trim().toLowerCase() === it.name.toLowerCase() ? 'Bitte einen anderen Namen wählen.' : '',
+      title: duplicate ? t('Projekt duplizieren') : t('Projekt umbenennen'),
+      value: duplicate ? `${it.name.slice(0, 72)} – ${t('Kopie')}` : it.name,
+      validate: (v) => !v.trim() || v.length > 80 || /[<>:"/\\|?*]|[. ]$/.test(v) ? t('Bitte einen gültigen Namen eingeben.') :
+        v.trim().toLowerCase() === it.name.toLowerCase() ? t('Bitte einen anderen Namen wählen.') : '',
       submit: async (v) => {
         await window.veyra.recentManage(it.file, action, v.trim())
-        toast(duplicate ? 'Projekt dupliziert' : 'Projekt umbenannt')
+        toast(duplicate ? t('Projekt dupliziert') : t('Projekt umbenannt'))
       }
     })
   }
@@ -345,11 +346,11 @@ function RecentCard({ it, index, intro, onOpen, active }: { active: boolean; it:
       tabIndex={0}
       data-recent-item={it.file}
       onContextMenu={(e) => contextMenu(e, [
-        { label: 'Öffnen', icon: FolderOpen, run: onOpen, disabled: !it.exists },
-        { label: 'Umbenennen …', icon: Pencil, run: () => manage('rename'), disabled: !it.exists || active },
-        { label: 'Duplizieren …', icon: CopyPlus, run: () => manage('duplicate'), disabled: !it.exists },
-        { label: 'Im Explorer anzeigen', icon: FolderSearch, run: () => window.veyra.showInFolder(it.file), disabled: !it.exists },
-        { label: 'Aus der Liste entfernen', icon: X, divider: true, run: () => window.veyra.recentRemove(it.file) }
+        { label: t('Öffnen'), icon: FolderOpen, run: onOpen, disabled: !it.exists },
+        { label: t('Umbenennen …'), icon: Pencil, run: () => manage('rename'), disabled: !it.exists || active },
+        { label: t('Duplizieren …'), icon: CopyPlus, run: () => manage('duplicate'), disabled: !it.exists },
+        { label: t('Im Explorer anzeigen'), icon: FolderSearch, run: () => window.veyra.showInFolder(it.file), disabled: !it.exists },
+        { label: t('Aus der Liste entfernen'), icon: X, divider: true, run: () => window.veyra.recentRemove(it.file) }
       ])}
       data-recent-missing={it.exists ? undefined : ''}
       title={it.file}
@@ -381,7 +382,7 @@ function RecentCard({ it, index, intro, onOpen, active }: { active: boolean; it:
         {strip && scrub && <StripScrub strip={strip} scrub={scrub} />}
         {!it.exists && (
           <div className="absolute inset-0 flex items-center justify-center gap-1.5 bg-black/50 text-xs text-white">
-            <TriangleAlert size={14} className="text-danger" /> Datei nicht gefunden
+            <TriangleAlert size={14} className="text-danger" /> {t('Datei nicht gefunden')}
           </div>
         )}
         {it.duration !== null && it.duration > 0 && (
@@ -393,7 +394,7 @@ function RecentCard({ it, index, intro, onOpen, active }: { active: boolean; it:
               type="button"
               data-action="recent-folder"
               className={iconBtn}
-              title="Im Ordner zeigen"
+              title={t('Im Ordner zeigen')}
               onClick={(e) => {
                 e.stopPropagation()
                 void window.veyra.showInFolder(it.file)
@@ -406,7 +407,7 @@ function RecentCard({ it, index, intro, onOpen, active }: { active: boolean; it:
             type="button"
             data-action="recent-remove"
             className={iconBtn}
-            title="Aus der Liste entfernen (die Datei bleibt)"
+            title={t('Aus der Liste entfernen (die Datei bleibt)')}
             onClick={(e) => {
               e.stopPropagation()
               void window.veyra.recentRemove(it.file)
@@ -420,7 +421,7 @@ function RecentCard({ it, index, intro, onOpen, active }: { active: boolean; it:
         <span className="truncate text-sm font-medium">{it.name}</span>
         <span className="truncate text-xs text-muted">
           {formatOpenedAt(it.openedAt)}
-          {it.clips > 0 && ` · ${it.clips} ${it.clips === 1 ? 'Clip' : 'Clips'}`}
+          {it.clips > 0 && ` · ${it.clips === 1 ? t('1 Clip') : t('{n} Clips', { n: it.clips })}`}
         </span>
         <span className="truncate text-[11px] text-dim">{folder}</span>
       </div>
@@ -432,20 +433,20 @@ function HelpPage({ version }: { version: string }): React.JSX.Element {
   return (
     <div className="flex max-w-[880px] flex-col gap-6">
       <div className="flex items-end justify-between gap-5">
-        <h1 className="text-[26px] font-semibold tracking-[-0.02em]">Hilfe & Tastenkürzel</h1>
+        <h1 className="text-[26px] font-semibold tracking-[-0.02em]">{t('Hilfe & Tastenkürzel')}</h1>
         <Button
           variant="secondary"
           data-action="help-logs"
           className="h-10 border border-white/12 px-[18px] text-sm"
           onClick={() => void window.veyra.openLogs()}
-          title="Bei Fehlern: die neueste Datei aus diesem Ordner mitschicken"
+          title={t('Bei Fehlern: die neueste Datei aus diesem Ordner mitschicken')}
         >
-          <FileText size={16} /> Logs öffnen
+          <FileText size={16} /> {t('Logs öffnen')}
         </Button>
       </div>
       <ShortcutsList />
       <p className="px-1 text-xs text-dim">
-        {APP_NAME} {version} · kostenlos, für den eigenen Gebrauch. Die Lizenzen der enthaltenen Programme liegen im Programmordner unter resources\licenses.
+        {APP_NAME} {version} · {t('kostenlos, für den eigenen Gebrauch. Die Lizenzen der enthaltenen Programme liegen im Programmordner unter resources\\licenses.')}
       </p>
     </div>
   )

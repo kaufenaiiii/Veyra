@@ -1,11 +1,12 @@
 import { DEFAULT_TRANSFORM, FORMAT_PRESETS, PROJECT_VERSION, type MediaClip, type MediaItem, type Project, type Track, type TrackKind } from './types'
+import { t } from '../i18n'
 
 export function newId(): string {
   return globalThis.crypto.randomUUID()
 }
 
 /** Leeres Projekt: 16:9, 60 fps, je zwei Video- und Tonspuren. */
-export function createEmptyProject(name = 'Unbenanntes Projekt'): Project {
+export function createEmptyProject(name = t('Unbenanntes Projekt')): Project {
   return {
     version: PROJECT_VERSION,
     id: newId(),

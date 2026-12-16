@@ -46,6 +46,7 @@ import { addTextFromPreset, useLibrary } from './text-library'
 import { useEditor } from './store'
 import { toast } from './toast'
 import { closeSearch } from './search-store'
+import { t, tx } from '../i18n'
 
 export { closeSearch, openSearch, useSearch } from './search-store'
 
@@ -90,49 +91,49 @@ function selectedMediaClip(): MediaClip | null {
 
 /** Andere Namen/Stichwörter für Befehle aus der Tastenkürzel-Liste */
 const LABELS: Record<string, string> = {
-  shortcuts: 'Alle Tastenkürzel anzeigen',
-  settings: 'Einstellungen öffnen',
-  export: 'Exportieren',
-  split: 'Clip teilen (am Abspielkopf)',
-  import: 'Videos importieren'
+  shortcuts: tx('Alle Tastenkürzel anzeigen'),
+  settings: tx('Einstellungen öffnen'),
+  export: tx('Exportieren'),
+  split: tx('Clip teilen (am Abspielkopf)'),
+  import: tx('Videos importieren')
 }
 /** Kurze Beschreibung statt des Gruppennamens */
 const HINTS: Record<string, string> = {
-  export: 'Fertiges Video speichern',
-  import: 'Videos, Musik und Bilder ins Projekt holen',
-  settings: 'Speicherplatz, KI-Modelle, Sicherung',
-  shortcuts: 'Übersicht aller Tasten',
-  new: 'Leeres Projekt anlegen',
-  open: 'Gespeichertes Projekt laden',
-  save: 'Projekt sichern',
-  split: 'Clip an der roten Linie in zwei Teile schneiden',
-  snap: 'Clips rasten an Kanten und Markern ein',
-  fit: 'Das ganze Projekt in die Timeline einpassen',
-  duplicate: 'Kopie direkt dahinter einfügen'
+  export: tx('Fertiges Video speichern'),
+  import: tx('Videos, Musik und Bilder ins Projekt holen'),
+  settings: tx('Speicherplatz, KI-Modelle, Sicherung'),
+  shortcuts: tx('Übersicht aller Tasten'),
+  new: tx('Leeres Projekt anlegen'),
+  open: tx('Gespeichertes Projekt laden'),
+  save: tx('Projekt sichern'),
+  split: tx('Clip an der roten Linie in zwei Teile schneiden'),
+  snap: tx('Clips rasten an Kanten und Markern ein'),
+  fit: tx('Das ganze Projekt in die Timeline einpassen'),
+  duplicate: tx('Kopie direkt dahinter einfügen')
 }
 const WORDS: Record<string, string> = {
-  playPause: 'play start stop wiedergabe',
-  split: 'schneiden cut klinge zerteilen trennen',
-  delete: 'entfernen weg wegmachen löschen',
-  copy: 'kopie',
-  paste: 'einsetzen',
-  duplicate: 'doppeln kopie verdoppeln',
-  undo: 'zurück fehler',
-  redo: 'nochmal',
-  marker: 'markierung merken',
-  snap: 'einrasten magnetisch',
-  fit: 'alles zeigen übersicht',
-  zoomIn: 'größer näher vergrößern',
-  zoomOut: 'kleiner weiter verkleinern',
-  new: 'anlegen leer',
-  open: 'laden datei',
-  save: 'sichern',
-  import: 'medien hinzufügen laden dateien musik bilder fotos',
-  export: 'video speichern rendern fertig mp4 hochladen youtube',
-  settings: 'optionen speicherplatz ki modelle sicherung',
-  shortcuts: 'tasten hilfe kürzel',
-  home: 'anfang start',
-  end: 'schluss ende'
+  playPause: tx('play start stop wiedergabe'),
+  split: tx('schneiden cut klinge zerteilen trennen'),
+  delete: tx('entfernen weg wegmachen löschen'),
+  copy: tx('kopie'),
+  paste: tx('einsetzen'),
+  duplicate: tx('doppeln kopie verdoppeln'),
+  undo: tx('zurück fehler'),
+  redo: tx('nochmal'),
+  marker: tx('markierung merken'),
+  snap: tx('einrasten magnetisch'),
+  fit: tx('alles zeigen übersicht'),
+  zoomIn: tx('größer näher vergrößern'),
+  zoomOut: tx('kleiner weiter verkleinern'),
+  new: tx('anlegen leer'),
+  open: tx('laden datei'),
+  save: tx('sichern'),
+  import: tx('medien hinzufügen laden dateien musik bilder fotos'),
+  export: tx('video speichern rendern fertig mp4 hochladen youtube'),
+  settings: tx('optionen speicherplatz ki modelle sicherung'),
+  shortcuts: tx('tasten hilfe kürzel'),
+  home: tx('anfang start'),
+  end: tx('schluss ende')
 }
 const GROUP_ICON: Record<ShortcutGroup, LucideIcon> = {
   Wiedergabe: Play,
@@ -154,57 +155,57 @@ export function buildSearchActions(): SearchAction[] {
   const ai: SearchAction[] = [
     {
       id: 'captions',
-      label: 'Untertitel erstellen',
-      hint: 'Gesprochenes automatisch als Text – öffnet den Bereich „Untertitel“',
-      words: 'untertitel text sprache transkription caption ki automatisch mitschreiben srt',
+      label: t('Untertitel erstellen'),
+      hint: t('Gesprochenes automatisch als Text – öffnet den Bereich „Untertitel“'),
+      words: t('untertitel text sprache transkription caption ki automatisch mitschreiben srt'),
       icon: Captions,
       suggest: 1,
       run: () => openLibrary('captions')
     },
     {
       id: 'silence',
-      label: 'Stille entfernen',
-      hint: 'Pausen ohne Ton finden und herausschneiden',
-      words: 'pause leise lücke ruhe ki automatisch',
+      label: t('Stille entfernen'),
+      hint: t('Pausen ohne Ton finden und herausschneiden'),
+      words: t('pause leise lücke ruhe ki automatisch'),
       icon: AudioWaveform,
       suggest: 2,
-      blocked: hasClips ? undefined : 'Erst ein Video in die Timeline legen',
+      blocked: hasClips ? undefined : t('Erst ein Video in die Timeline legen'),
       run: () => runCommand('silence')
     },
     {
       id: 'beatSync',
-      label: 'Auf den Beat schneiden',
-      hint: 'Schnitte und Clips im Takt der Musik',
-      words: 'beat musik rhythmus takt ki automatisch',
+      label: t('Auf den Beat schneiden'),
+      hint: t('Schnitte und Clips im Takt der Musik'),
+      words: t('beat musik rhythmus takt ki automatisch'),
       icon: Music2,
       suggest: 3,
-      blocked: hasClips ? undefined : 'Erst Musik und Videos in die Timeline legen',
+      blocked: hasClips ? undefined : t('Erst Musik und Videos in die Timeline legen'),
       run: () => runCommand('beatSync')
     },
     {
       id: 'beats',
-      label: 'Beats finden',
-      hint: 'Takt-Striche auf dem ausgewählten Clip anzeigen',
-      words: 'beat musik rhythmus takt bpm tempo ki',
+      label: t('Beats finden'),
+      hint: t('Takt-Striche auf dem ausgewählten Clip anzeigen'),
+      words: t('beat musik rhythmus takt bpm tempo ki'),
       icon: Music2,
-      blocked: one && getMedia(s.project, one.mediaId)?.hasAudio ? undefined : 'Erst einen Clip mit Ton (Musik) auswählen',
+      blocked: one && getMedia(s.project, one.mediaId)?.hasAudio ? undefined : t('Erst einen Clip mit Ton (Musik) auswählen'),
       run: () => openInspector('ton', '[data-beats-panel]', 'beats')
     },
     {
       id: 'cutout',
-      label: 'Hintergrund entfernen',
-      hint: 'Person freistellen, ohne Greenscreen – im ausgewählten Video-Clip',
-      words: 'hintergrund freistellen greenscreen person ki maske ausschneiden',
+      label: t('Hintergrund entfernen'),
+      hint: t('Person freistellen, ohne Greenscreen – im ausgewählten Video-Clip'),
+      words: t('hintergrund freistellen greenscreen person ki maske ausschneiden'),
       icon: UserRound,
       suggest: 5,
-      blocked: one && canCutout(s.project, one) ? undefined : 'Erst einen Video-Clip auswählen',
+      blocked: one && canCutout(s.project, one) ? undefined : t('Erst einen Video-Clip auswählen'),
       run: () => openInspector('bild', '[data-cutout-panel]', 'cutout')
     },
     {
       id: 'text',
-      label: 'Text hinzufügen',
-      hint: 'Titel oder Beschriftung am Abspielkopf',
-      words: 'text titel schrift beschriftung überschrift',
+      label: t('Text hinzufügen'),
+      hint: t('Titel oder Beschriftung am Abspielkopf'),
+      words: t('text titel schrift beschriftung überschrift'),
       icon: Type,
       suggest: 4,
       run: () => {
@@ -212,79 +213,84 @@ export function buildSearchActions(): SearchAction[] {
         openLibrary('text')
       }
     },
-    { id: 'effects', label: 'Effekte ansehen', hint: 'Farbe, Licht, Unschärfe … – öffnet den Bereich „Effekte“', words: 'effekt filter farbe look', icon: Sparkles, run: () => openLibrary('effects') },
-    { id: 'transitions', label: 'Übergänge ansehen', hint: 'Blenden zwischen zwei Clips', words: 'übergang blende überblenden wischen', icon: ArrowLeftRight, run: () => openLibrary('transitions') },
-    { id: 'textPresets', label: 'Text-Vorlagen ansehen', hint: 'Fertige Schrift-Stile', words: 'text vorlagen stile schrift', icon: Layers, run: () => openLibrary('text') }
+    { id: 'effects', label: t('Effekte ansehen'), hint: t('Farbe, Licht, Unschärfe … – öffnet den Bereich „Effekte“'), words: t('effekt filter farbe look'), icon: Sparkles, run: () => openLibrary('effects') },
+    { id: 'transitions', label: t('Übergänge ansehen'), hint: t('Blenden zwischen zwei Clips'), words: t('übergang blende überblenden wischen'), icon: ArrowLeftRight, run: () => openLibrary('transitions') },
+    { id: 'textPresets', label: t('Text-Vorlagen ansehen'), hint: t('Fertige Schrift-Stile'), words: t('text vorlagen stile schrift'), icon: Layers, run: () => openLibrary('text') }
   ]
 
   const formats: SearchAction[] = FORMATS.map((f) => ({
     id: `format:${f.id}`,
-    label: `Bildformat: ${f.name} ${f.id}`,
-    hint: `Für ${f.hint}`,
-    words: { '16:9': 'quer breit youtube fernseher 16 9', '9:16': 'hochkant vertikal handy tiktok shorts reels story 9 16', '1:1': 'quadrat quadratisch instagram 1 1' }[f.id],
+    label: `${t('Bildformat')}: ${t(f.name)} ${f.id}`,
+    hint: t('Für {what}', { what: t(f.hint) }),
+    words: t({ '16:9': tx('quer breit youtube fernseher 16 9'), '9:16': tx('hochkant vertikal handy tiktok shorts reels story 9 16'), '1:1': tx('quadrat quadratisch instagram 1 1') }[f.id]),
     icon: f.id === '16:9' ? RectangleHorizontal : f.id === '9:16' ? RectangleVertical : Square,
-    blocked: format === f.id ? 'Ist schon eingestellt' : undefined,
-    run: () => useEditor.getState().exec({ label: `Format ${f.id} (${f.name})`, run: (p) => setFormat(p, f.id as FormatId) })
+    blocked: format === f.id ? t('Ist schon eingestellt') : undefined,
+    run: () => useEditor.getState().exec({ label: t('Format {id} ({name})', { id: f.id, name: t(f.name) }), run: (p) => setFormat(p, f.id as FormatId) })
   }))
 
   const view: SearchAction[] = [
     ...LAYOUT_PRESETS.map((p) => ({
       id: `layout:${p.id}`,
-      label: `Layout: ${p.name}`,
-      hint: p.hint,
-      words: 'layout aufteilung bereiche ansicht anordnung',
+      label: `${t('Layout')}: ${t(p.name)}`,
+      hint: t(p.hint),
+      words: t('layout aufteilung bereiche ansicht anordnung'),
       icon: PanelsTopLeft,
       run: () => applyPreset(p.id)
     })),
     {
       id: 'glass',
-      label: glass ? 'Glas-Effekt ausschalten' : 'Glas-Effekt einschalten',
-      hint: 'Hintergrundbild schimmert leicht durch (Windows 11)',
-      words: 'glas durchsichtig transparent mica hintergrund',
+      label: glass ? t('Glas-Effekt ausschalten') : t('Glas-Effekt einschalten'),
+      hint: t('Hintergrundbild schimmert leicht durch (Windows 11)'),
+      words: t('glas durchsichtig transparent mica hintergrund'),
       icon: Blend,
       run: () => void setSetting({ glass: !glass })
     },
     {
       id: 'gaps',
-      label: s.project.settings.autoCloseGaps ? 'Lücken schließen ausschalten' : 'Lücken schließen einschalten',
-      hint: 'Beim Löschen rücken nachfolgende Clips nach',
-      words: 'lücke nachrücken ripple',
+      label: s.project.settings.autoCloseGaps ? t('Lücken schließen ausschalten') : t('Lücken schließen einschalten'),
+      hint: t('Beim Löschen rücken nachfolgende Clips nach'),
+      words: t('lücke nachrücken ripple'),
       icon: Wand2,
       run: () =>
-        useEditor.getState().exec({ label: 'Lücken schließen umschalten', run: (p) => ({ ...p, settings: { ...p.settings, autoCloseGaps: !p.settings.autoCloseGaps } }) })
+        useEditor.getState().exec({ label: t('Lücken schließen umschalten'), run: (p) => ({ ...p, settings: { ...p.settings, autoCloseGaps: !p.settings.autoCloseGaps } }) })
     },
-    { id: 'home', label: 'Zu den Projekten', hint: 'Startfenster mit allen Projekten', words: 'start übersicht launcher zurück projekte', icon: House, run: () => void goHome() },
-    { id: 'fullscreen', label: 'Vollbild an/aus', hint: 'F11', words: 'vollbild ganzer bildschirm', icon: Maximize, run: () => window.veyra.windowControl('fullscreen') },
-    { id: 'logs', label: 'Logs öffnen', hint: 'Fehlermeldungen nachlesen', words: 'log fehler protokoll hilfe problem', icon: ScrollText, run: () => void window.veyra.openLogs() },
-    { id: 'update', label: 'Nach Updates suchen', hint: 'Neue Veyra-Version installieren', words: 'update aktualisieren neue version installieren', icon: ArrowDownToLine, run: () => void checkForUpdates() },
-    { id: 'techtest', label: 'Technik-Test', hint: 'Prüft Grafikkarte und Video-Wiedergabe', words: 'test technik grafikkarte gpu', icon: Settings, run: () => showView('techtest') }
+    { id: 'home', label: t('Zu den Projekten'), hint: t('Startfenster mit allen Projekten'), words: t('start übersicht launcher zurück projekte'), icon: House, run: () => void goHome() },
+    { id: 'fullscreen', label: t('Vollbild an/aus'), hint: t('F11'), words: t('vollbild ganzer bildschirm'), icon: Maximize, run: () => window.veyra.windowControl('fullscreen') },
+    { id: 'logs', label: t('Logs öffnen'), hint: t('Fehlermeldungen nachlesen'), words: t('log fehler protokoll hilfe problem'), icon: ScrollText, run: () => void window.veyra.openLogs() },
+    { id: 'update', label: t('Nach Updates suchen'), hint: t('Neue Veyra-Version installieren'), words: t('update aktualisieren neue version installieren'), icon: ArrowDownToLine, run: () => void checkForUpdates() },
+    { id: 'techtest', label: t('Technik-Test'), hint: t('Prüft Grafikkarte und Video-Wiedergabe'), words: t('test technik grafikkarte gpu'), icon: Settings, run: () => showView('techtest') }
   ]
 
   const why = (command: string): string | undefined => {
     switch (command) {
       case 'delete':
-        return sel || s.transitionSel || s.keyframeSel ? undefined : 'Erst etwas in der Timeline auswählen'
+        return sel || s.transitionSel || s.keyframeSel ? undefined : t('Erst etwas in der Timeline auswählen')
       case 'copy':
       case 'cut':
       case 'duplicate':
-        return sel ? undefined : 'Erst einen Clip auswählen'
+        return sel ? undefined : t('Erst einen Clip auswählen')
       case 'paste':
-        return hasClipboard() ? undefined : 'Erst einen Clip kopieren'
+        return hasClipboard() ? undefined : t('Erst einen Clip kopieren')
       case 'undo':
-        return s.undoLabel ? undefined : 'Nichts rückgängig zu machen'
+        return s.undoLabel ? undefined : t('Nichts rückgängig zu machen')
       case 'redo':
-        return s.redoLabel ? undefined : 'Nichts zu wiederholen'
+        return s.redoLabel ? undefined : t('Nichts zu wiederholen')
       case 'split':
       case 'selectAll':
-        return hasClips ? undefined : 'Noch keine Clips in der Timeline'
+        return hasClips ? undefined : t('Noch keine Clips in der Timeline')
     }
     return undefined
   }
   const commands: SearchAction[] = SHORTCUTS.filter((k) => k.command !== 'search').map((k) => ({
     id: k.command,
-    label: LABELS[k.command] ?? k.label,
-    hint: k.command === 'undo' && s.undoLabel ? `Rückgängig: ${s.undoLabel}` : k.command === 'redo' && s.redoLabel ? `Wiederholen: ${s.redoLabel}` : (HINTS[k.command] ?? k.group),
-    words: WORDS[k.command],
+    label: t(LABELS[k.command] ?? k.label),
+    hint:
+      k.command === 'undo' && s.undoLabel
+        ? t('Rückgängig: {action}', { action: s.undoLabel })
+        : k.command === 'redo' && s.redoLabel
+          ? t('Wiederholen: {action}', { action: s.redoLabel })
+          : t(HINTS[k.command] ?? k.group),
+    words: WORDS[k.command] ? t(WORDS[k.command]!) : undefined,
     keys: comboText(k.keys[0]),
     icon: ICON[k.command] ?? GROUP_ICON[k.group],
     suggest: k.command === 'export' ? 6 : undefined,

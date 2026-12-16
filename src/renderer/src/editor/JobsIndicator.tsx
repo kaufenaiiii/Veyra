@@ -3,6 +3,7 @@ import { Loader2, TriangleAlert, X } from 'lucide-react'
 import type { JobInfo } from '@shared/ipc'
 import { remaining } from './job-time'
 import { useEditor } from './store'
+import { t } from '../i18n'
 
 /** Hintergrund-Aufgaben: Fortschritt, Restzeit, Abbrechen. */
 export function JobsIndicator(): React.JSX.Element | null {
@@ -31,7 +32,7 @@ export function JobsIndicator(): React.JSX.Element | null {
             {active.length > 1 && <span className="text-muted">+{active.length - 1}</span>}
           </>
         ) : (
-          <span>{errors.length} Fehler</span>
+          <span>{t('{n} Fehler', { n: errors.length })}</span>
         )}
       </button>
       {open && (
@@ -50,9 +51,9 @@ function JobRow({ job }: { job: JobInfo }): React.JSX.Element {
     <div className="text-xs">
       <div className="flex items-center gap-2">
         <span className="flex-1 truncate">{job.label}</span>
-        <span className="text-muted">{job.state === 'queued' ? 'wartet' : job.state === 'error' ? 'Fehler' : remaining(job)}</span>
+        <span className="text-muted">{job.state === 'queued' ? t('wartet') : job.state === 'error' ? t('Fehler') : remaining(job)}</span>
         {(job.state === 'running' || job.state === 'queued') && (
-          <button onClick={() => window.veyra.jobsCancel(job.id)} className="rounded p-0.5 hover:bg-border" title="Abbrechen">
+          <button onClick={() => window.veyra.jobsCancel(job.id)} className="rounded p-0.5 hover:bg-border" title={t('Abbrechen')}>
             <X size={13} />
           </button>
         )}

@@ -1,3 +1,4 @@
+import { tx } from './i18n'
 /**
  * Aufteilung des Editors: Breite der Bibliothek (links), der Eigenschaften (rechts) und Höhe der
  * Timeline. Bereiche lassen sich an unsichtbaren Griffen ziehen; zieht man einen Seitenbereich
@@ -12,10 +13,10 @@ export interface PanelSizes {
 export type LayoutPresetId = 'standard' | 'preview' | 'timeline' | 'focus'
 
 export const LAYOUT_PRESETS: readonly { id: LayoutPresetId; name: string; hint: string; sizes: PanelSizes }[] = [
-  { id: 'standard', name: 'Standard', hint: 'Alles gut sichtbar', sizes: { left: 300, right: 300, tl: 330 } },
-  { id: 'preview', name: 'Große Vorschau', hint: 'Mehr Platz fürs Bild', sizes: { left: 280, right: 270, tl: 220 } },
-  { id: 'timeline', name: 'Große Timeline', hint: 'Zum genauen Schneiden', sizes: { left: 280, right: 280, tl: 460 } },
-  { id: 'focus', name: 'Fokus', hint: 'Nur Vorschau und Timeline', sizes: { left: 0, right: 0, tl: 300 } }
+  { id: 'standard', name: tx('Standard'), hint: tx('Alles gut sichtbar'), sizes: { left: 300, right: 300, tl: 330 } },
+  { id: 'preview', name: tx('Große Vorschau'), hint: tx('Mehr Platz fürs Bild'), sizes: { left: 280, right: 270, tl: 220 } },
+  { id: 'timeline', name: tx('Große Timeline'), hint: tx('Zum genauen Schneiden'), sizes: { left: 280, right: 280, tl: 460 } },
+  { id: 'focus', name: tx('Fokus'), hint: tx('Nur Vorschau und Timeline'), sizes: { left: 0, right: 0, tl: 300 } }
 ]
 
 export const PANEL_LIMITS = {

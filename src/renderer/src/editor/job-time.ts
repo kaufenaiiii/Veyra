@@ -1,4 +1,5 @@
 import type { JobInfo } from '@shared/ipc'
+import { t } from '../i18n'
 
 /** „35 % · noch 2 min“ – Restzeit aus bisherigem Tempo (erst ab 3 %, vorher zu ungenau). */
 export function remaining(job: JobInfo): string {
@@ -7,5 +8,5 @@ export function remaining(job: JobInfo): string {
   const elapsed = (Date.now() - job.startedAt) / 1000
   const rest = (elapsed / job.progress) * (1 - job.progress)
   const m = Math.floor(rest / 60)
-  return `${pct} · noch ${m > 0 ? `${m} min` : `${Math.round(rest)} s`}`
+  return `${pct} · ${t('noch {time}', { time: m > 0 ? `${m} min` : `${Math.round(rest)} s` })}`
 }

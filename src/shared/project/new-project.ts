@@ -1,6 +1,7 @@
 import { createEmptyProject } from './factory'
 import { formatOf, type FormatId } from './format'
 import { FORMAT_PRESETS, type MediaItem, type Project } from './types'
+import { tx } from '../i18n'
 
 /**
  * Voreinstellungen für ein neues Projekt (Fenster „Neues Projekt“) und „Wie mein erstes Video“:
@@ -29,7 +30,7 @@ export interface NewProjectOptions {
 }
 
 export const DEFAULT_NEW_PROJECT: NewProjectOptions = {
-  name: 'Unbenanntes Projekt',
+  name: tx('Unbenanntes Projekt'),
   format: '16:9',
   matchFirstVideo: true,
   resolution: '1080p',

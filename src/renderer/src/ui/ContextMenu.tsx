@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { create } from 'zustand'
 import { Pencil, RotateCcw, type LucideIcon } from 'lucide-react'
 import { toast } from '../editor/toast'
+import { getLocale, t } from '../i18n'
 
 export interface Entry {
   label: string
@@ -39,15 +40,15 @@ export function numberDialog(title: string, value: number, min: number, max: num
   const parse = (s: string): number => Number(s.trim().replace(',', '.'))
   inputDialog({
     title,
-    value: String(Number(value.toFixed(5))).replace('.', ','),
+    value: Number(value.toFixed(5)).toLocaleString(getLocale(), { useGrouping: false, maximumFractionDigits: 5 }),
     validate: (v) => v.trim() && Number.isFinite(parse(v)) && parse(v) >= min && parse(v) <= max ? '' :
-      'Wert zwischen ' + min.toLocaleString('de-DE') + ' und ' + max.toLocaleString('de-DE') + ' eingeben.',
+      t('Wert zwischen {min} und {max} eingeben.', { min: min.toLocaleString(getLocale()), max: max.toLocaleString(getLocale()) }),
     submit: (v) => submit(Math.min(max, Math.max(min, Number((min + Math.round((parse(v) - min) / step) * step).toFixed(8)))))
   })
 }
 export function rangeMenu(e: React.MouseEvent, title: string, value: number, min: number, max: number, step: number, reset: number | undefined, change: (n: number) => void): void {
-  const entries: Entry[] = [{ label: 'Wert eingeben …', icon: Pencil, run: () => numberDialog(title, value, min, max, step, change) }]
-  if (reset !== undefined) entries.push({ label: 'Wert zurücksetzen', icon: RotateCcw, run: () => change(reset) })
+  const entries: Entry[] = [{ label: t('Wert eingeben …'), icon: Pencil, run: () => numberDialog(title, value, min, max, step, change) }]
+  if (reset !== undefined) entries.push({ label: t('Wert zurücksetzen'), icon: RotateCcw, run: () => change(reset) })
   contextMenu(e, entries)
 }
 
@@ -109,7 +110,7 @@ export function ContextMenu(): React.JSX.Element | null {
   </div>
   if (!menu) return null
   return (
-    <div ref={ref} tabIndex={-1} role="menu" aria-label="Kontextmenü" data-context-menu
+    <div ref={ref} tabIndex={-1} role="menu" aria-label={t('Kontextmenü')} data-context-menu
       className="glass fixed z-[999] max-h-[calc(100vh-12px)] min-w-56 max-w-[calc(100vw-12px)] overflow-y-auto rounded-panel border border-white/10 p-1.5 text-[13px] outline-none animate-[veyra-pop_130ms_var(--ease-veyra)] motion-reduce:animate-none"
       onContextMenu={(e) => e.preventDefault()}>
       {menu.entries.map(({ icon: Icon, ...entry }) => (
@@ -145,8 +146,8 @@ function ValueField({ field }: { field: Field }): React.JSX.Element {
     </label>
     {error && <p className="mt-2 text-xs text-danger">{error}</p>}
     <div className="mt-4 flex justify-end gap-3">
-      <button type="button" onClick={close}>Abbrechen</button>
-      <button type="submit" className="rounded-control bg-accent px-3 py-1.5 text-white disabled:opacity-40" disabled={!!error}>Übernehmen</button>
+      <button type="button" onClick={close}>{t('Abbrechen')}</button>
+      <button type="submit" className="rounded-control bg-accent px-3 py-1.5 text-white disabled:opacity-40" disabled={!!error}>{t('Übernehmen')}</button>
     </div>
   </form>
 }

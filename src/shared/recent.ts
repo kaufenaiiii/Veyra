@@ -3,6 +3,7 @@
  * Ein Eintrag entsteht beim Öffnen und beim Speichern eines Projekts; der neueste steht oben.
  */
 import type { FilmstripInfo } from './ipc'
+import { getLocale, t } from './i18n'
 
 export interface RecentEntry {
   /** Projektdatei (absoluter Pfad) */
@@ -71,12 +72,11 @@ export function formatOpenedAt(iso: string, now = new Date()): string {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return ''
   const time = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
-  if (sameDay(d, now)) return `Heute, ${time}`
+  if (sameDay(d, now)) return t('Heute, {time}', { time })
   const y = new Date(now)
   y.setDate(now.getDate() - 1)
-  if (sameDay(d, y)) return `Gestern, ${time}`
-  const months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
-  return `${d.getDate()}. ${months[d.getMonth()]} ${d.getFullYear()}`
+  if (sameDay(d, y)) return t('Gestern, {time}', { time })
+  return d.toLocaleDateString(getLocale(), { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 /** Länge kurz: „0:42“, „12:05“, „2:03:10“. */

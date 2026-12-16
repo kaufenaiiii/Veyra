@@ -16,6 +16,7 @@ import { askOpen } from '../ui/AskDialog'
 import { useLayout } from './layout-store'
 import { toast } from './toast'
 import { openSearch, useSearch } from './search-store'
+import { tr } from '../i18n'
 
 /**
  * Befehle des Editors (Tasten und Menü). Welche Taste zu welchem Befehl gehört,
@@ -55,7 +56,7 @@ function pasteAndSelect(label: string, run: (p: Project) => PasteResult): void {
 
 export function pasteAt(time: number, trackId?: string): void {
   const data = clipboard
-  if (data) pasteAndSelect(data.clips.length > 1 ? 'Clips einfügen' : 'Clip einfügen', (p) => pasteClips(p, data, time, trackId))
+  if (data) pasteAndSelect(data.clips.length > 1 ? tr('Clips einfügen') : tr('Clip einfügen'), (p) => pasteClips(p, data, time, trackId))
 }
 
 export function runCommand(command: string): void {
@@ -93,7 +94,7 @@ export function runCommand(command: string): void {
     case 'redo':
       return s.redo()
     case 'split':
-      return s.exec({ label: 'Clip teilen', run: (p) => splitAt(p, t, s.selection) })
+      return s.exec({ label: tr('Clip teilen'), run: (p) => splitAt(p, t, s.selection) })
     case 'delete':
       if (s.transitionSel) return deleteTransition(s.transitionSel)
       if (s.keyframeSel) return deleteSelectedKeyframe()
@@ -104,7 +105,7 @@ export function runCommand(command: string): void {
       const data = copyClips(s.project, s.selection)
       if (!data) return
       clipboard = data
-      if (command === 'cut') s.exec({ label: s.selection.length > 1 ? 'Clips ausschneiden' : 'Clip ausschneiden', run: (p) => deleteClips(p, s.selection) })
+      if (command === 'cut') s.exec({ label: s.selection.length > 1 ? tr('Clips ausschneiden') : tr('Clip ausschneiden'), run: (p) => deleteClips(p, s.selection) })
       return
     }
     case 'paste': {
@@ -113,7 +114,7 @@ export function runCommand(command: string): void {
     }
     case 'duplicate':
       if (!s.selection.length) return
-      return pasteAndSelect(s.selection.length > 1 ? 'Clips verdoppeln' : 'Clip verdoppeln', (p) => duplicateClips(p, s.selection))
+      return pasteAndSelect(s.selection.length > 1 ? tr('Clips verdoppeln') : tr('Clip verdoppeln'), (p) => duplicateClips(p, s.selection))
     case 'selectAll': {
       if (typingTarget(document.activeElement)) return void document.execCommand('selectAll')
       const locked = new Set(s.project.tracks.filter((tr) => tr.locked).map((tr) => tr.id))
@@ -121,7 +122,7 @@ export function runCommand(command: string): void {
     }
     case 'marker': {
       const has = s.project.markers.some((m) => Math.abs(m.time - t) < 0.5 / s.project.settings.fps)
-      return s.exec({ label: has ? 'Marker entfernen' : 'Marker setzen', run: (p) => toggleMarker(p, t) })
+      return s.exec({ label: has ? tr('Marker entfernen') : tr('Marker setzen'), run: (p) => toggleMarker(p, t) })
     }
     case 'prevPoint':
     case 'nextPoint': {
@@ -131,13 +132,13 @@ export function runCommand(command: string): void {
       return
     }
     case 'in':
-      return s.exec({ label: 'In-Punkt setzen', run: (p) => setInPoint(p, t) })
+      return s.exec({ label: tr('In-Punkt setzen'), run: (p) => setInPoint(p, t) })
     case 'out':
-      return s.exec({ label: 'Out-Punkt setzen', run: (p) => setOutPoint(p, t) })
+      return s.exec({ label: tr('Out-Punkt setzen'), run: (p) => setOutPoint(p, t) })
     case 'clearInOut':
-      return s.exec({ label: 'In/Out entfernen', run: (p) => setOutPoint(setInPoint(p, null), null) })
+      return s.exec({ label: tr('In/Out entfernen'), run: (p) => setOutPoint(setInPoint(p, null), null) })
     case 'snap':
-      return s.exec({ label: 'Magnet umschalten', run: (p) => ({ ...p, settings: { ...p.settings, snapping: !p.settings.snapping } }) })
+      return s.exec({ label: tr('Magnet umschalten'), run: (p) => ({ ...p, settings: { ...p.settings, snapping: !p.settings.snapping } }) })
     case 'fit':
       return fitView()
     case 'zoomIn':
@@ -200,9 +201,9 @@ export function deleteWithUndoHint(ids: readonly string[]): void {
   if (!ids.length) return
   const ed = useEditor.getState()
   const before = new Map(ed.project.clips.map((c) => [c.id, c.start]))
-  ed.exec({ label: ids.length > 1 ? 'Clips löschen' : 'Clip löschen', run: (p) => deleteClips(p, ids) })
+  ed.exec({ label: ids.length > 1 ? tr('Clips löschen') : tr('Clip löschen'), run: (p) => deleteClips(p, ids) })
   const after = useEditor.getState().project
   const ripple = after.clips.some((c) => before.has(c.id) && Math.abs(before.get(c.id)! - c.start) > 1e-6)
   if (ripple) useLayout.setState({ gapFlash: Date.now() })
-  toast(`${ids.length > 1 ? `${ids.length} Clips gelöscht` : 'Clip gelöscht'}${ripple ? ' · Lücke geschlossen' : ''}`, 'info', { label: 'Rückgängig', run: () => useEditor.getState().undo() }, 6000)
+  toast(`${ids.length > 1 ? tr('{n} Clips gelöscht', { n: ids.length }) : tr('Clip gelöscht')}${ripple ? ` · ${tr('Lücke geschlossen')}` : ''}`, 'info', { label: tr('Rückgängig'), run: () => useEditor.getState().undo() }, 6000)
 }

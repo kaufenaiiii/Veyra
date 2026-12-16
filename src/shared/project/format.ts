@@ -1,6 +1,7 @@
 import { fitSize } from './clip-transform'
 import { getMedia, getTrack } from './timeline'
 import { FORMAT_PRESETS, type MediaClip, type Project } from './types'
+import { tx } from '../i18n'
 
 /**
  * Bildformat des Projekts (16:9 quer, 9:16 hochkant, 1:1 quadratisch). Lage, Texte und Untertitel
@@ -10,9 +11,9 @@ import { FORMAT_PRESETS, type MediaClip, type Project } from './types'
 export type FormatId = keyof typeof FORMAT_PRESETS
 
 export const FORMATS: readonly { id: FormatId; name: string; hint: string }[] = [
-  { id: '16:9', name: 'Quer', hint: 'YouTube, Fernseher' },
-  { id: '9:16', name: 'Hochkant', hint: 'Shorts, TikTok, Reels' },
-  { id: '1:1', name: 'Quadrat', hint: 'Instagram-Beitrag' }
+  { id: '16:9', name: tx('Quer'), hint: tx('YouTube, Fernseher') },
+  { id: '9:16', name: tx('Hochkant'), hint: tx('Shorts, TikTok, Reels') },
+  { id: '1:1', name: tx('Quadrat'), hint: tx('Instagram-Beitrag') }
 ]
 
 /** Welches Format hat das Projekt? null = eigene Größe (gibt es bisher nicht). */

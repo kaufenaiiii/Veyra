@@ -5,6 +5,7 @@ import { DEFAULT_NEW_PROJECT, FRAME_RATES, RESOLUTIONS, shortSideOf, sizeFor, ty
 import { Button } from '../ui/Button'
 import { CheckTile } from '../ui/CheckTile'
 import { Segmented } from '../ui/Segmented'
+import { t } from '../i18n'
 
 export interface NewProjectChoice {
   options: NewProjectOptions
@@ -42,6 +43,7 @@ export function NewProjectDialog(props: {
 }): React.JSX.Element {
   const [o, setO] = useState<NewProjectOptions>({
     ...DEFAULT_NEW_PROJECT,
+    name: t(DEFAULT_NEW_PROJECT.name),
     format: props.format
   })
   const [dir, setDir] = useState<string | null>(null)
@@ -78,7 +80,7 @@ export function NewProjectDialog(props: {
     >
       <div className={row}>
         <label htmlFor="np-name" className={label}>
-          Name
+          {t('Name')}
         </label>
         <input
           id="np-name"
@@ -91,19 +93,19 @@ export function NewProjectDialog(props: {
         />
       </div>
       <div className="grid grid-cols-[120px_minmax(0,1fr)_auto] items-center gap-3">
-        <span className={label}>Speicherort</span>
+        <span className={label}>{t('Speicherort')}</span>
         <span data-np-dir={dir ?? ''} title={dir ?? ''} className="flex h-9 items-center truncate rounded-[9px] border border-white/6 px-3 text-[13px] text-[#a3aabb]">
           {dir ? niceFolder(dir) : '…'}
         </span>
-        <Button variant="secondary" type="button" className="rounded-[9px]" onClick={() => void window.veyra.pickFolder('Speicherort für das Projekt', dir ?? undefined).then((d) => d && setDir(d))}>
-          Ändern …
+        <Button variant="secondary" type="button" className="rounded-[9px]" onClick={() => void window.veyra.pickFolder(t('Speicherort für das Projekt'), dir ?? undefined).then((d) => d && setDir(d))}>
+          {t('Ändern …')}
         </Button>
       </div>
 
       <span aria-hidden className="my-1 h-px bg-white/6" />
 
       <div className={row}>
-        <span className={label}>Bildformat</span>
+        <span className={label}>{t('Bildformat')}</span>
         <div className="grid grid-cols-3 gap-1.5">
           {FORMATS.map((f) => (
             <button
@@ -118,7 +120,7 @@ export function NewProjectDialog(props: {
             >
               <FormatShape id={f.id} size={16} />
               <span>
-                {f.name} <span className="text-dim">{f.id}</span>
+                {t(f.name)} <span className="text-dim">{f.id}</span>
               </span>
             </button>
           ))}
@@ -126,17 +128,17 @@ export function NewProjectDialog(props: {
       </div>
       <div className={row}>
         <span />
-        <CheckTile data-np-match on={o.matchFirstVideo} onChange={(v) => set({ matchFirstVideo: v })} label="Wie mein erstes Video" hint="Auflösung und Bildrate werden vom ersten Video übernommen" />
+        <CheckTile data-np-match on={o.matchFirstVideo} onChange={(v) => set({ matchFirstVideo: v })} label={t('Wie mein erstes Video')} hint={t('Auflösung und Bildrate werden vom ersten Video übernommen')} />
       </div>
       <div className={`flex flex-col gap-2 transition-opacity duration-300 ${o.matchFirstVideo ? 'opacity-40' : ''}`} inert={o.matchFirstVideo}>
         <div className={row}>
           <span className={label}>
-            Auflösung
-            <span className="block text-[11px] text-dim">{o.matchFirstVideo ? 'Vom ersten Video' : `${px.width} × ${px.height}`}</span>
+            {t('Auflösung')}
+            <span className="block text-[11px] text-dim">{o.matchFirstVideo ? t('Vom ersten Video') : `${px.width} × ${px.height}`}</span>
           </span>
           <Segmented<ResolutionId>
             size="sm"
-            aria-label="Auflösung"
+            aria-label={t('Auflösung')}
             value={o.resolution}
             onChange={(v) => set({ resolution: v })}
             options={RESOLUTIONS.map((r) => ({
@@ -148,12 +150,12 @@ export function NewProjectDialog(props: {
         </div>
         <div className={row}>
           <span className={label}>
-            Bildrate
-            <span className="block text-[11px] text-dim">{o.matchFirstVideo ? 'Vom ersten Video' : `${o.fps} Bilder pro Sek.`}</span>
+            {t('Bildrate')}
+            <span className="block text-[11px] text-dim">{o.matchFirstVideo ? t('Vom ersten Video') : t('{n} Bilder pro Sek.', { n: o.fps })}</span>
           </span>
           <Segmented<number>
             size="sm"
-            aria-label="Bildrate"
+            aria-label={t('Bildrate')}
             value={o.fps}
             onChange={(v) => set({ fps: v })}
             options={FRAME_RATES.map((f) => ({
@@ -168,18 +170,18 @@ export function NewProjectDialog(props: {
       <span aria-hidden className="my-1 h-px bg-white/6" />
 
       <div className={row}>
-        <span className={label}>Schneiden</span>
-        <CheckTile data-np-proxies on={proxies} onChange={setProxies} label="Vorschau-Dateien erstellen" hint="Flüssiger bei 4K oder sehr langen Videos, braucht Platz" />
+        <span className={label}>{t('Schneiden')}</span>
+        <CheckTile data-np-proxies on={proxies} onChange={setProxies} label={t('Vorschau-Dateien erstellen')} hint={t('Flüssiger bei 4K oder sehr langen Videos, braucht Platz')} />
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-3">
-        <span className="text-xs text-dim">Alles lässt sich später ändern.</span>
+        <span className="text-xs text-dim">{t('Alles lässt sich später ändern.')}</span>
         <div className="flex gap-2">
           <Button variant="secondary" type="button" onClick={props.onCancel}>
-            Abbrechen
+            {t('Abbrechen')}
           </Button>
           <Button variant="primary" type="submit" data-np-create disabled={!dir || props.busy}>
-            {props.busy ? 'Wird erstellt …' : 'Projekt erstellen'}
+            {props.busy ? t('Wird erstellt …') : t('Projekt erstellen')}
           </Button>
         </div>
       </div>
@@ -189,7 +191,7 @@ export function NewProjectDialog(props: {
   // Im Startfenster: eine ganz normale Seite (kein Fenster, das aufpoppt) – „Zurück“ führt zur Startseite
   if (props.inline)
     return (
-      <div role="region" aria-label="Neues Projekt" data-new-project="page" className="flex max-w-[640px] flex-col gap-6">
+      <div role="region" aria-label={t('Neues Projekt')} data-new-project="page" className="flex max-w-[640px] flex-col gap-6">
         <div className="flex flex-col gap-1.5">
           <button
             type="button"
@@ -197,9 +199,9 @@ export function NewProjectDialog(props: {
             onClick={props.onCancel}
             className="-ml-1.5 flex w-fit items-center gap-1 rounded-full py-1 pr-2.5 pl-1.5 text-[13px] text-muted transition-colors duration-200 hover:bg-white/5 hover:text-text"
           >
-            <ChevronLeft size={16} /> Zurück
+            <ChevronLeft size={16} /> {t('Zurück')}
           </button>
-          <h1 className="text-[26px] font-semibold tracking-[-0.02em]">Neues Projekt</h1>
+          <h1 className="text-[26px] font-semibold tracking-[-0.02em]">{t('Neues Projekt')}</h1>
         </div>
         <div className="rounded-panel border border-white/8 bg-white/[0.035]">{form}</div>
       </div>
@@ -209,15 +211,15 @@ export function NewProjectDialog(props: {
     <div className="animate-fade fixed inset-0 z-40 flex items-center justify-center bg-black/40 backdrop-blur-[4px]" onMouseDown={(e) => e.target === e.currentTarget && props.onCancel()}>
       <div
         role="dialog"
-        aria-label="Neues Projekt"
+        aria-label={t('Neues Projekt')}
         data-new-project
         className="animate-pop flex w-[580px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-panel border border-white/10 bg-[#111624] shadow-dialog"
       >
         <div className="flex h-[46px] shrink-0 items-center justify-between pl-5 shadow-[inset_0_-1px_0_rgba(255,255,255,0.06)]">
-          <span className="text-[13px] font-semibold">Neues Projekt</span>
+          <span className="text-[13px] font-semibold">{t('Neues Projekt')}</span>
           <button
             type="button"
-            aria-label="Schließen"
+            aria-label={t('Schließen')}
             onClick={props.onCancel}
             className="mr-2 flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-danger hover:text-white"
           >

@@ -57,6 +57,9 @@ export function t(de: string, params?: Record<string, string | number>): string 
   return fill(DICTS[current][de] ?? de, params)
 }
 
+/** Dasselbe wie t – für Dateien, in denen „t“ schon eine Zeit (Sekunden) ist */
+export const tr = t
+
 /** Text in einer bestimmten Sprache */
 export function tIn(lang: Language, de: string, params?: Record<string, string | number>): string {
   return fill(DICTS[lang][de] ?? de, params)

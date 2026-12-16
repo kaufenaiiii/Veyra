@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { getLanguage, onLanguageChange, type Language } from '@shared/i18n'
 
-export { t, tx, getLanguage, getLocale } from '@shared/i18n'
+export { t, tr, tx, getLanguage, getLocale } from '@shared/i18n'
 
 /**
  * Aktuelle Sprache. Die Wurzeln der Oberfläche (App, LauncherApp) rufen das auf: Ändert sich die Sprache,

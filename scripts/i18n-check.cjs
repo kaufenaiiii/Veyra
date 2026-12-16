@@ -1,4 +1,4 @@
-// Findet alle zu übersetzenden Texte (t('…'), tx('…'), tIn(…, '…') im Code und Namen/Beschreibungen in den
+// Findet alle zu übersetzenden Texte (t('…') bzw. tr('…'), tx('…'), tIn(…, '…') im Code und Namen/Beschreibungen in den
 // Plugin-Dateien) und prüft, ob Englisch (en.json) und Spanisch (es.json) vollständig sind.
 // Aufruf: node scripts/i18n-check.cjs            → Bericht, Fehlercode 1 bei Lücken
 //         node scripts/i18n-check.cjs --missing  → fehlende Texte als JSON (zum Übersetzen)
@@ -33,7 +33,7 @@ function collect() {
     keys.get(text).add(where)
   }
   const files = walk(path.join(root, 'src')).filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\.ts$/.test(f) && !f.startsWith(I18N))
-  const call = /(?<![\w.$])(t|tx|tIn)\(\s*(?:[\w.]+\s*,\s*)?/g
+  const call = /(?<![\w.$])(t|tr|tx|tIn)\(\s*(?:[\w.]+\s*,\s*)?/g
   for (const f of files) {
     const src = fs.readFileSync(f, 'utf8')
     const rel = path.relative(root, f).replace(/\\/g, '/')

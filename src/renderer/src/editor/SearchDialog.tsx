@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
 import { searchEntries } from '@shared/search'
 import { buildSearchActions, closeSearch, runSearchAction, useSearch, type SearchAction } from './search-actions'
+import { t } from '../i18n'
 
 /**
  * Suche „Was möchtest du tun?“ (Strg+K oder Knopf „Suchen“ oben): Befehl eintippen, mit ↑/↓ wählen,
@@ -42,10 +43,10 @@ function Body(): React.JSX.Element {
 
   return (
     <div className="fixed inset-0 z-50" data-search>
-      <button type="button" aria-label="Suche schließen" tabIndex={-1} className="animate-fade absolute inset-0 cursor-default bg-[rgba(3,5,10,0.55)] backdrop-blur-[6px]" onClick={closeSearch} />
+      <button type="button" aria-label={t('Suche schließen')} tabIndex={-1} className="animate-fade absolute inset-0 cursor-default bg-[rgba(3,5,10,0.55)] backdrop-blur-[6px]" onClick={closeSearch} />
       <div
         role="dialog"
-        aria-label="Was möchtest du tun?"
+        aria-label={t('Was möchtest du tun?')}
         className="animate-sheet absolute top-[14%] left-1/2 w-[600px] max-w-[calc(100vw-40px)] -translate-x-1/2 overflow-hidden rounded-[20px] bg-[rgba(20,26,42,0.96)] shadow-[0_40px_120px_rgba(0,0,0,0.7)] backdrop-blur-[30px]"
       >
         <div className="flex h-[60px] items-center gap-3 border-b border-white/7 px-[18px]">
@@ -59,8 +60,8 @@ function Body(): React.JSX.Element {
             aria-expanded
             aria-controls="veyra-search-results"
             aria-activedescendant={found[active] ? `veyra-search-${found[active].id}` : undefined}
-            aria-label="Was möchtest du tun?"
-            placeholder="Was möchtest du tun? z. B. „Untertitel“, „Hochkant“, „Stille“"
+            aria-label={t('Was möchtest du tun?')}
+            placeholder={t('Was möchtest du tun? z. B. „Untertitel“, „Hochkant“, „Stille“')}
             className="h-10 min-w-0 flex-1 bg-transparent text-[17px] text-text outline-none placeholder:text-dim"
             // die Leiste selbst ist der Rahmen – kein zusätzlicher Fokus-Rahmen (die Regel in styles.css steht über den Klassen)
             style={{ outline: 'none' }}
@@ -69,11 +70,11 @@ function Body(): React.JSX.Element {
           <span className="shrink-0 rounded-[7px] bg-white/7 px-2 py-0.5 text-[11px] text-[#a3aabb]">Esc</span>
         </div>
         <div ref={list} id="veyra-search-results" role="listbox" className="flex max-h-[min(460px,60vh)] flex-col gap-0.5 overflow-y-auto p-2">
-          <span className="px-3 pt-1.5 pb-1 text-[11px] font-semibold text-muted">{q.trim() ? 'Ergebnisse' : 'Vorschläge'}</span>
+          <span className="px-3 pt-1.5 pb-1 text-[11px] font-semibold text-muted">{q.trim() ? t('Ergebnisse') : t('Vorschläge')}</span>
           {found.map((a, i) => (
             <Row key={a.id} a={a} index={i} active={i === active} onHover={() => setActive(i)} />
           ))}
-          {!found.length && <span className="px-3 py-[18px] text-[13px] text-muted">Nichts gefunden. Versuch es mit einem anderen Wort.</span>}
+          {!found.length && <span className="px-3 py-[18px] text-[13px] text-muted">{t('Nichts gefunden. Versuch es mit einem anderen Wort.')}</span>}
         </div>
       </div>
     </div>

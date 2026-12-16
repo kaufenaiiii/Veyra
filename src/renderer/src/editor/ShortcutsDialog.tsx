@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Keyboard, Search, X } from 'lucide-react'
 import { create } from 'zustand'
 import { comboText, MOUSE_HINTS, shortcutMatchesQuery, SHORTCUT_GROUPS, SHORTCUTS } from '@shared/shortcuts'
+import { t, tx } from '../i18n'
 
 /** Übersicht aller Tastenkürzel (Hilfe → Tastenkürzel, F1) – aus derselben Liste, mit der die Tasten erkannt werden. */
 export const useShortcutsDialog = create<{ open: boolean }>(() => ({
@@ -21,7 +22,7 @@ interface Row {
   combos: string[]
 }
 
-const MOUSE_GROUP = 'Maus und Sonstiges'
+const MOUSE_GROUP = tx('Maus und Sonstiges')
 
 /** Dieselbe Übersicht als Teil einer Seite (Startfenster → Hilfe & Tastenkürzel) */
 export function ShortcutsList(): React.JSX.Element {
@@ -44,19 +45,19 @@ function Body({ inline = false }: { inline?: boolean }): React.JSX.Element {
 
   const groups: { name: string; rows: Row[] }[] = [
     ...SHORTCUT_GROUPS.map((g) => ({
-      name: g as string,
+      name: t(g),
       rows: SHORTCUTS.filter((s) => s.group === g).map((s) => ({
         id: s.command,
-        label: s.label,
+        label: t(s.label),
         combos: s.keys.map(comboText)
       }))
     })),
     {
-      name: MOUSE_GROUP,
+      name: t(MOUSE_GROUP),
       rows: MOUSE_HINTS.map((h, i) => ({
         id: `mouse-${i}`,
-        label: h.label,
-        combos: [h.keys]
+        label: t(h.label),
+        combos: [t(h.keys)]
       }))
     }
   ]
@@ -74,7 +75,7 @@ function Body({ inline = false }: { inline?: boolean }): React.JSX.Element {
         data-shortcuts-search
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Suchen, z. B. „teilen“ oder „Strg+D“"
+        placeholder={t('Suchen, z. B. „teilen“ oder „Strg+D“')}
         className="flex-1 bg-transparent text-sm outline-none"
       />
     </label>
@@ -82,7 +83,7 @@ function Body({ inline = false }: { inline?: boolean }): React.JSX.Element {
   const list = (
     <div className={inline ? '' : 'min-h-0 overflow-y-auto pr-1'}>
       {groups.length === 0 ? (
-        <p className="text-sm text-muted">Nichts gefunden für „{q}“.</p>
+        <p className="text-sm text-muted">{t('Nichts gefunden für „{q}“.', { q })}</p>
       ) : (
         <div className="columns-2 gap-6">
           {groups.map((g) => (
@@ -94,7 +95,7 @@ function Body({ inline = false }: { inline?: boolean }): React.JSX.Element {
                   <span className="flex shrink-0 items-center gap-1">
                     {r.combos.map((c, i) => (
                       <span key={c} className="flex items-center gap-1">
-                        {i > 0 && <span className="text-xs text-muted">oder</span>}
+                        {i > 0 && <span className="text-xs text-muted">{t('oder')}</span>}
                         <kbd className="rounded border border-border bg-surface-2 px-1.5 py-0.5 text-xs font-medium whitespace-nowrap">{c}</kbd>
                       </span>
                     ))}
@@ -107,7 +108,7 @@ function Body({ inline = false }: { inline?: boolean }): React.JSX.Element {
       )}
     </div>
   )
-  const note = <p className="mt-2 text-xs text-muted">Die Kürzel stehen auch im Menü neben den Befehlen. Beim Tippen in ein Textfeld gelten sie nicht.</p>
+  const note = <p className="mt-2 text-xs text-muted">{t('Die Kürzel stehen auch im Menü neben den Befehlen. Beim Tippen in ein Textfeld gelten sie nicht.')}</p>
 
   if (inline)
     return (
@@ -123,8 +124,8 @@ function Body({ inline = false }: { inline?: boolean }): React.JSX.Element {
       <div data-shortcuts-dialog className="flex max-h-[85vh] w-[54rem] flex-col rounded-panel border border-border bg-surface p-5 shadow-dialog animate-pop">
         <div className="mb-3 flex items-center gap-2">
           <Keyboard size={18} className="text-accent" />
-          <h2 className="text-lg font-semibold">Tastenkürzel</h2>
-          <button type="button" data-action="shortcuts-close" className="ml-auto rounded-control p-1 text-muted hover:bg-border" onClick={close} title="Schließen (Esc)">
+          <h2 className="text-lg font-semibold">{t('Tastenkürzel')}</h2>
+          <button type="button" data-action="shortcuts-close" className="ml-auto rounded-control p-1 text-muted hover:bg-border" onClick={close} title={t('Schließen (Esc)')}>
             <X size={16} />
           </button>
         </div>

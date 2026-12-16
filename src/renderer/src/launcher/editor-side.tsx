@@ -8,6 +8,7 @@ import { useToasts } from '../editor/toast'
 import { setSetting, useSettings } from '../settings/settings-store'
 import { ask } from '../ui/AskDialog'
 import { NewProjectDialog } from './NewProjectDialog'
+import { t } from '../i18n'
 
 /**
  * Editor-Seite des Launchers: Aufträge aus dem Launcher ausführen, „Start“ (zurück zum Launcher)
@@ -42,10 +43,10 @@ export async function goHome(): Promise<void> {
   if (s.rate !== 0) setRate(0)
   const hasWork = !!s.filePath || s.project.clips.length > 0 || s.project.media.length > 0
   if (s.dirty && hasWork) {
-    const choice = await ask('Änderungen speichern?', `„${s.project.name}“ hat ungespeicherte Änderungen. Vor dem Wechsel zum Start speichern?`, [
-      { label: 'Speichern', variant: 'primary' },
-      { label: 'Nicht speichern', variant: 'danger' },
-      { label: 'Abbrechen' }
+    const choice = await ask(t('Änderungen speichern?'), t('„{name}“ hat ungespeicherte Änderungen. Vor dem Wechsel zum Start speichern?', { name: s.project.name }), [
+      { label: t('Speichern'), variant: 'primary' },
+      { label: t('Nicht speichern'), variant: 'danger' },
+      { label: t('Abbrechen') }
     ])
     if (choice === 2) return
     if (choice === 0 && !(await s.save())) return

@@ -1,10 +1,11 @@
 import { win32 } from 'node:path'
 import { PROJECT_FILE_EXTENSION } from './app-info'
+import { t } from './i18n'
 
 /** Name als Dateiname (ohne verbotene Zeichen); leer → „Unbenanntes Projekt“ */
 export function safeFileName(name: string): string {
   const clean = name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '').replace(/[. ]+$/, '').trim().slice(0, 80)
-  return /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(clean) || !clean ? 'Unbenanntes Projekt' : clean
+  return /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(clean) || !clean ? t('Unbenanntes Projekt') : clean
 }
 
 /** Freier Pfad „<Name>.veyra“, sonst „<Name> (2).veyra“ … */
