@@ -2,6 +2,7 @@ import { ease, isEasing, type Easing } from '../anim/easing'
 import { sourceAt, timelineAt } from './speed'
 import { sanitizeTransform } from './text'
 import { KEYFRAME_PROPS, type Clip, type ClipKeyframes, type KeyframeProp, type PlacedClip, type Project, type Transform, type TransformKeyframe } from './types'
+import { tx } from '../i18n'
 
 /**
  * Keyframes für die Lage von Clips (Position, Größe, Drehung, Deckkraft).
@@ -23,7 +24,7 @@ export const KEYFRAME_GROUPS = {
   opacity: ['opacity']
 } as const satisfies Record<string, readonly KeyframeProp[]>
 export type KeyframeGroup = keyof typeof KEYFRAME_GROUPS
-export const KEYFRAME_GROUP_NAMES: Record<KeyframeGroup, string> = { position: 'Position', scale: 'Größe', rotation: 'Drehung', opacity: 'Deckkraft' }
+export const KEYFRAME_GROUP_NAMES: Record<KeyframeGroup, string> = { position: tx('Position'), scale: tx('Größe'), rotation: tx('Drehung'), opacity: tx('Deckkraft') }
 
 /** Höchstzahl Keyframes je Wert und Clip. */
 export const MAX_KEYFRAMES = 200

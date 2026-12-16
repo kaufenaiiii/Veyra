@@ -1,6 +1,7 @@
 import type { Easing } from '../anim/easing'
 import { KEYFRAME_EPS, removeKeyframesBetween, setKeyframe, transformAt } from './keyframes'
 import type { KeyframeProp, MediaClip, Project, Transform } from './types'
+import { tx } from '../i18n'
 
 /**
  * Zoom-Vorlagen: ein Klick erzeugt passende Keyframes auf einem Video-/Bild-Clip.
@@ -46,8 +47,8 @@ const SHAKE: readonly KeyframeProp[] = ['scale', 'x', 'y', 'rotation']
 export const ZOOM_PRESETS: readonly ZoomPreset[] = [
   {
     id: 'punch-in',
-    name: 'Punch-in',
-    description: 'Schneller Zoom auf einen Moment und zurück (1,2 s ab dem Abspielkopf).',
+    name: tx('Punch-in'),
+    description: tx('Schneller Zoom auf einen Moment und zurück (1,2 s ab dem Abspielkopf).'),
     scope: 'playhead',
     duration: 1.2,
     props: ['scale'],
@@ -64,8 +65,8 @@ export const ZOOM_PRESETS: readonly ZoomPreset[] = [
   },
   {
     id: 'slow-in',
-    name: 'Langsam rein',
-    description: 'Zoomt über den ganzen Clip sanft heran.',
+    name: tx('Langsam rein'),
+    description: tx('Zoomt über den ganzen Clip sanft heran.'),
     scope: 'clip',
     duration: 0,
     props: ['scale'],
@@ -76,8 +77,8 @@ export const ZOOM_PRESETS: readonly ZoomPreset[] = [
   },
   {
     id: 'slow-out',
-    name: 'Langsam raus',
-    description: 'Startet herangezoomt und fährt über den ganzen Clip sanft zurück.',
+    name: tx('Langsam raus'),
+    description: tx('Startet herangezoomt und fährt über den ganzen Clip sanft zurück.'),
     scope: 'clip',
     duration: 0,
     props: ['scale'],
@@ -88,8 +89,8 @@ export const ZOOM_PRESETS: readonly ZoomPreset[] = [
   },
   {
     id: 'ken-burns',
-    name: 'Ken Burns',
-    description: 'Langsamer Zoom mit leichter Schwenkbewegung über den ganzen Clip – gut für Fotos.',
+    name: tx('Ken Burns'),
+    description: tx('Langsamer Zoom mit leichter Schwenkbewegung über den ganzen Clip – gut für Fotos.'),
     scope: 'clip',
     duration: 0,
     props: ['scale', 'x', 'y'],
@@ -106,8 +107,8 @@ export const ZOOM_PRESETS: readonly ZoomPreset[] = [
   },
   {
     id: 'zoom-shake',
-    name: 'Zoom-Shake',
-    description: 'Kurzer Zoom mit Wackeln, der schnell abklingt – für Treffer, Explosionen, Pointen (0,6 s ab dem Abspielkopf).',
+    name: tx('Zoom-Shake'),
+    description: tx('Kurzer Zoom mit Wackeln, der schnell abklingt – für Treffer, Explosionen, Pointen (0,6 s ab dem Abspielkopf).'),
     scope: 'playhead',
     duration: 0.6,
     props: SHAKE,

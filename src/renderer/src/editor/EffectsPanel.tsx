@@ -43,7 +43,7 @@ export function EffectPicker(props: { onPick: (id: string) => void; onClose: () 
         if (!list.length) return null
         return (
           <div key={cat} className="py-0.5">
-            <div className="px-2 py-1 text-[11px] uppercase tracking-wide text-muted">{EFFECT_CATEGORIES[cat]}</div>
+            <div className="px-2 py-1 text-[11px] uppercase tracking-wide text-muted">{t(EFFECT_CATEGORIES[cat])}</div>
             {list.map((m) => (
               <button
                 key={m.id}
@@ -278,7 +278,7 @@ export function EffectClipInspector({ clip }: { clip: EffectClip }): React.JSX.E
       <div>
         <div className="flex items-center gap-1.5 font-medium">
           <Sparkles size={14} className="text-accent" /> {m ? t(m.name) : `⚠ ${e.pluginId}`}
-          {m && <span className="text-xs font-normal text-muted">· {EFFECT_CATEGORIES[m.category]}</span>}
+          {m && <span className="text-xs font-normal text-muted">· {t(EFFECT_CATEGORIES[m.category])}</span>}
         </div>
         <div className="mt-1 grid grid-cols-2 gap-x-2 font-mono text-xs text-muted">
           <span>{t('Start')}</span>

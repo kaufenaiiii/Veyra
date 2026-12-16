@@ -15,13 +15,14 @@
  */
 import type { EffectParam } from './effect-plugin'
 import { paramUniforms, readParamList, SHADER_RAND } from './effect-plugin'
+import { tx } from '../i18n'
 
 export const TRANSITION_CATEGORIES = {
-  einfach: 'Einfach',
-  wischen: 'Wischen & Schieben',
-  zoom: 'Zoom & Drehen',
-  form: 'Formen',
-  effekt: 'Effekte'
+  einfach: tx('Einfach'),
+  wischen: tx('Wischen & Schieben'),
+  zoom: tx('Zoom & Drehen'),
+  form: tx('Formen'),
+  effekt: tx('Effekte')
 } as const
 export type TransitionCategory = keyof typeof TRANSITION_CATEGORIES
 export const TRANSITION_CATEGORY_ORDER = Object.keys(TRANSITION_CATEGORIES) as TransitionCategory[]

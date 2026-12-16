@@ -5,8 +5,9 @@ import type { TextClip } from '@shared/project/types'
 import { loadFonts } from '../render/fonts'
 import { rasterizeText } from '../render/text-raster'
 import { chooseCaptionPreset, useSpeech } from './speech-store'
+import { getLocale, t, tx } from '../i18n'
 
-const SAMPLE = 'Das ist dein Untertitel'
+const SAMPLE = tx('Das ist dein Untertitel')
 /** In der Vorschau hervorgehobenes Wort („dein“) */
 const SAMPLE_WORD = 2
 
@@ -18,23 +19,23 @@ export function CaptionStylePicker({ first }: { first: TextClip | undefined }): 
   const chosen = useSpeech((s) => s.captionPreset)
   const active = first ? presetOf(lookOf(first)) : chosen
   const [open, setOpen] = useState(!first)
-  const name = active ? CAPTION_PRESETS.find((p) => p.id === active)?.name : 'Eigener Stil'
+  const name = t((active ? CAPTION_PRESETS.find((p) => p.id === active)?.name : undefined) ?? 'Eigener Stil')
   return (
     <div className="rounded-control border border-border" data-caption-styles>
       <button className="flex w-full items-center gap-1 px-2 py-1.5 text-left text-xs" onClick={() => setOpen(!open)} data-caption-styles-toggle>
         {open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-        <span className="flex-1 font-medium">Stil</span>
+        <span className="flex-1 font-medium">{t('Stil')}</span>
         <span className="text-muted">{name}</span>
       </button>
       {open && (
         <div className="space-y-1.5 border-t border-border p-2">
           <div className="grid grid-cols-2 gap-1.5">
             {CAPTION_PRESETS.map((p) => (
-              <PresetTile key={p.id} id={p.id} name={p.name} active={active === p.id} />
+              <PresetTile key={p.id} id={p.id} name={t(p.name)} active={active === p.id} />
             ))}
           </div>
           <p className="text-xs text-muted">
-            {first ? 'Gilt sofort für alle Untertitel. Einzelne änderst du, indem du sie anklickst (rechts unter Eigenschaften).' : 'So sehen die Untertitel aus, wenn du sie erzeugst.'}
+            {first ? t('Gilt sofort für alle Untertitel. Einzelne änderst du, indem du sie anklickst (rechts unter Eigenschaften).') : t('So sehen die Untertitel aus, wenn du sie erzeugst.')}
           </p>
         </div>
       )}
@@ -56,7 +57,7 @@ function PresetTile({ id, name, active }: { id: string; name: string; active: bo
       cv.width = W
       cv.height = H
       const look = presetLook(id)
-      const text = look.style.uppercase ? SAMPLE.toLocaleUpperCase('de-DE') : SAMPLE
+      const text = look.style.uppercase ? t(SAMPLE).toLocaleUpperCase(getLocale()) : t(SAMPLE)
       const hl = look.highlight ? { ...look.highlight, index: SAMPLE_WORD } : null
       // erst messen, dann scharf in passender Größe zeichnen (ganzer Satz passt hinein)
       const probe = rasterizeText(text, look.style, 1, -1, null)

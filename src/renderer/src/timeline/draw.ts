@@ -13,6 +13,7 @@ import type { FilmstripInfo, MediaCacheInfo } from '@shared/ipc'
 import { BADGE_PX, cutBadges, KEYFRAME_PX, keyframeMarks, rulerLabel, tickStep, timeToX, xToTime, type CutBadge, type KeyframeMark, type TrackRow, type View } from './geometry'
 import type { BeatResult } from '@shared/audio/beats'
 import { clipBeats } from '@shared/project/beats'
+import { t } from '../i18n'
 
 /** Farben aus den Design-Tokens (CSS-Variablen) lesen, damit der Look zentral bleibt. */
 function token(name: string): string {
@@ -418,7 +419,7 @@ function drawEffectClip(ctx: CanvasRenderingContext2D, s: DrawState, clip: Effec
   ctx.fillStyle = 'rgba(255,255,255,0.94)'
   ctx.font = '500 11px ' + c().font
   ctx.textBaseline = 'middle'
-  const label = m ? `✦  ${m.name}${clip.effect.enabled ? '' : '  (aus)'}` : `⚠ Effekt fehlt: ${clip.effect.pluginId}`
+  const label = m ? `✦  ${t(m.name)}${clip.effect.enabled ? '' : `  (${t('aus')})`}` : `⚠ ${t('Effekt fehlt: {id}', { id: clip.effect.pluginId })}`
   if (w > 16) ctx.fillText(label, Math.max(x0, 0) + 6, y + h / 2)
   ctx.restore()
   strokeClip(ctx, x0, y, w, h, s.selection.includes(clip.id))

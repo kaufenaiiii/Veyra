@@ -6,6 +6,7 @@ import { formatTimecode } from '@shared/time'
 import { TRANSITIONS } from '../render/transitions'
 import { useEditor } from './store'
 import { toast } from './toast'
+import { tr } from '../i18n'
 
 /**
  * Übergangs-Aktionen der Oberfläche. Jede Änderung ist ein Befehl (Rückgängig/Wiederholen);
@@ -48,7 +49,7 @@ export function switchTransition(clipId: string, pluginId: string): void {
 }
 
 export function setTransitionDuration(clipId: string, seconds: number): void {
-  useEditor.getState().exec({ label: 'Übergangslänge ändern', mergeKey: `tr:${clipId}:duration`, run: (p) => updateTransition(p, clipId, { duration: seconds }) })
+  useEditor.getState().exec({ label: tr('Übergangslänge ändern'), mergeKey: `tr:${clipId}:duration`, run: (p) => updateTransition(p, clipId, { duration: seconds }) })
 }
 
 export function setTransitionParam(clipId: string, pluginId: string, paramId: string, value: EffectParamValue): void {
@@ -102,11 +103,11 @@ export function transitionTarget(p: Project, selection: readonly string[], trans
 export function transitionTargetHint(p: Project, selection: readonly string[], transitionSel: string | null, playhead: number): string {
   const t = transitionTarget(p, selection, transitionSel, playhead)
   if (!t) return ''
-  if (t.kind === 'replace') return 'replace|Klick ersetzt den ausgewählten Übergang.'
-  if (t.kind === 'cut') return `cut|Klick setzt den Übergang auf den Schnitt bei ${formatTimecode(t.time, p.settings.fps)}.`
+  if (t.kind === 'replace') return `replace|${tr('Klick ersetzt den ausgewählten Übergang.')}`
+  if (t.kind === 'cut') return `cut|${tr('Klick setzt den Übergang auf den Schnitt bei {time}.', { time: formatTimecode(t.time, p.settings.fps) })}`
   const clip = getClip(p, t.clipId)
-  const name = (clip?.type === 'media' && p.media.find((m) => m.id === clip.mediaId)?.name) || 'Clip'
-  return `clip|Klick setzt den Übergang ans Ende von ${name.length > 32 ? `${name.slice(0, 30)}…` : name}.`
+  const name = (clip?.type === 'media' && p.media.find((m) => m.id === clip.mediaId)?.name) || tr('Clip')
+  return `clip|${tr('Klick setzt den Übergang ans Ende von {name}.', { name: name.length > 32 ? `${name.slice(0, 30)}…` : name })}`
 }
 
 /** Klick auf eine Kachel im Reiter „Übergänge“. */
@@ -114,7 +115,7 @@ export function applyTransitionFromLibrary(pluginId: string): void {
   const s = useEditor.getState()
   const t = transitionTarget(s.project, s.selection, s.transitionSel, s.playhead)
   if (!t) {
-    toast('Erst einen Schnitt wählen: Übergang auf einen Schnitt ziehen oder den Abspielkopf auf einen Schnitt setzen.')
+    toast(tr('Erst einen Schnitt wählen: Übergang auf einen Schnitt ziehen oder den Abspielkopf auf einen Schnitt setzen.'))
     return
   }
   if (t.kind === 'replace') {

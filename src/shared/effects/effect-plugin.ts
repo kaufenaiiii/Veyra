@@ -20,14 +20,15 @@
  * uv (0,0) = links unten, wie bei Shadertoy und gl-transitions.
  */
 import type { EffectParamValue } from '../project/types'
+import { tx } from '../i18n'
 
 export const EFFECT_CATEGORIES = {
-  farbe: 'Farbe',
-  licht: 'Licht',
-  unschaerfe: 'Unschärfe',
-  stil: 'Stil',
-  bewegung: 'Bewegung',
-  verzerrung: 'Verzerrung'
+  farbe: tx('Farbe'),
+  licht: tx('Licht'),
+  unschaerfe: tx('Unschärfe'),
+  stil: tx('Stil'),
+  bewegung: tx('Bewegung'),
+  verzerrung: tx('Verzerrung')
 } as const
 export type EffectCategory = keyof typeof EFFECT_CATEGORIES
 export const CATEGORY_ORDER = Object.keys(EFFECT_CATEGORIES) as EffectCategory[]

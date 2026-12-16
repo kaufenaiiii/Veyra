@@ -6,6 +6,7 @@ import { LOOP_FRAMES, transitionLoop, transitionThumbs } from '../render/transit
 import { TRANSITION_LIST } from '../render/transitions'
 import { useEditor } from './store'
 import { applyTransitionFromLibrary, setDraggedTransition, TRANSITION_DRAG_TYPE, transitionTargetHint } from './transition-actions'
+import { tr } from '../i18n'
 
 /** Reiter „Übergänge“: alle Übergänge als Kacheln mit Vorschaubild, nach Kategorie. */
 export function TransitionLibrary(): React.JSX.Element {
@@ -24,14 +25,14 @@ export function TransitionLibrary(): React.JSX.Element {
     <div className="flex min-h-0 flex-1 flex-col" data-transition-library>
       <div className="min-h-0 flex-1 overflow-y-auto">
         <p className="mb-2 rounded-control bg-surface-2 px-2 py-1.5 text-xs text-muted" data-transition-target={kind}>
-          {text || 'Ziehe einen Übergang auf einen Schnitt zwischen zwei Videos – oder setze den Abspielkopf auf einen Schnitt und klicke.'}
+          {text || tr('Ziehe einen Übergang auf einen Schnitt zwischen zwei Videos – oder setze den Abspielkopf auf einen Schnitt und klicke.')}
         </p>
         {TRANSITION_CATEGORY_ORDER.map((cat) => {
           const list = TRANSITION_LIST.filter((m) => m.category === cat)
           if (!list.length) return null
           return (
             <div key={cat} className="mb-3">
-              <div className="mb-1 px-0.5 text-[11px] uppercase tracking-wide text-muted">{TRANSITION_CATEGORIES[cat]}</div>
+              <div className="mb-1 px-0.5 text-[11px] uppercase tracking-wide text-muted">{tr(TRANSITION_CATEGORIES[cat])}</div>
               <div className="grid grid-cols-2 gap-2">
                 {list.map((m) => (
                   <TransitionTile key={m.id} manifest={m} thumb={thumbs?.get(m.id) ?? null} />
@@ -40,7 +41,7 @@ export function TransitionLibrary(): React.JSX.Element {
             </div>
           )
         })}
-        <p className="mt-1 text-center text-xs text-muted">Ziehen: auf einen Schnitt zwischen zwei Videos · Drüberfahren: Vorschau</p>
+        <p className="mt-1 text-center text-xs text-muted">{tr('Ziehen: auf einen Schnitt zwischen zwei Videos · Drüberfahren: Vorschau')}</p>
       </div>
     </div>
   )
@@ -88,7 +89,7 @@ const TransitionTile = memo(function TransitionTile({ manifest: m, thumb }: { ma
       draggable
       data-transition-tile={m.id}
       onContextMenu={(e) => contextMenu(e, [
-        { label: 'Übergang anwenden', icon: ArrowLeftRight, run: () => applyTransitionFromLibrary(m.id) }
+        { label: tr('Übergang anwenden'), icon: ArrowLeftRight, run: () => applyTransitionFromLibrary(m.id) }
       ])}
       onDragStart={(e) => {
         e.dataTransfer.setData(TRANSITION_DRAG_TYPE, m.id)

@@ -8,6 +8,7 @@ import { effectThumbs } from '../render/effect-thumbs'
 import { addEffectClip, applyEffectFromLibrary, EFFECT_DRAG_TYPE, effectTargetClip, setDraggedEffect } from './effect-actions'
 import { useEditor } from './store'
 import { useLibrary } from './text-library'
+import { tr } from '../i18n'
 
 /** Reiter „Effekte“: alle Effekte als Kacheln mit Vorschaubild, nach Kategorie. */
 export function EffectLibrary(): React.JSX.Element {
@@ -24,7 +25,7 @@ export function EffectLibrary(): React.JSX.Element {
   const targetName = useEditor((s) => {
     const id = effectTargetClip()
     const c = id ? getClip(s.project, id) : undefined
-    return c?.type === 'media' ? (s.project.media.find((m) => m.id === c.mediaId)?.name ?? 'Clip') : null
+    return c?.type === 'media' ? (s.project.media.find((m) => m.id === c.mediaId)?.name ?? tr('Clip')) : null
   })
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-effect-library>
@@ -35,7 +36,7 @@ export function EffectLibrary(): React.JSX.Element {
               Klick legt den Effekt nur auf <span className="text-text">{targetName.length > 32 ? `${targetName.slice(0, 30)}…` : targetName}</span>.
             </>
           ) : (
-            <>Klick setzt einen Effekt-Clip an den Abspielkopf – er wirkt auf alle Videos darunter.</>
+            <>{tr('Klick setzt einen Effekt-Clip an den Abspielkopf – er wirkt auf alle Videos darunter.')}</>
           )}
         </p>
         {CATEGORY_ORDER.map((cat) => {
@@ -43,7 +44,7 @@ export function EffectLibrary(): React.JSX.Element {
           if (!list.length) return null
           return (
             <div key={cat} className="mb-3">
-              <div className="mb-1 px-0.5 text-[11px] uppercase tracking-wide text-muted">{EFFECT_CATEGORIES[cat]}</div>
+              <div className="mb-1 px-0.5 text-[11px] uppercase tracking-wide text-muted">{tr(EFFECT_CATEGORIES[cat])}</div>
               <div className="grid grid-cols-2 gap-2">
                 {list.map((m) => (
                   <EffectTile key={m.id} manifest={m} thumb={thumbs?.get(m.id) ?? null} />
@@ -52,7 +53,7 @@ export function EffectLibrary(): React.JSX.Element {
             </div>
           )
         })}
-        <p className="mt-1 text-center text-xs text-muted">Ziehen: auf einen Clip (nur dieser) oder auf freie Fläche (alle Videos darunter) · Drüberfahren: Vorschau</p>
+        <p className="mt-1 text-center text-xs text-muted">{tr('Ziehen: auf einen Clip (nur dieser) oder auf freie Fläche (alle Videos darunter) · Drüberfahren: Vorschau')}</p>
       </div>
     </div>
   )
@@ -72,8 +73,8 @@ function EffectTile({ manifest: m, thumb }: { manifest: EffectManifest; thumb: I
       draggable
       data-effect-tile={m.id}
       onContextMenu={(e) => contextMenu(e, [
-        { label: 'Effekt anwenden', icon: Sparkles, disabled: !effectTargetClip(), run: () => applyEffectFromLibrary(m.id) },
-        { label: 'Als Effekt-Clip einfügen', icon: Plus, run: () => addEffectClip(m.id) }
+        { label: tr('Effekt anwenden'), icon: Sparkles, disabled: !effectTargetClip(), run: () => applyEffectFromLibrary(m.id) },
+        { label: tr('Als Effekt-Clip einfügen'), icon: Plus, run: () => addEffectClip(m.id) }
       ])}
       onDragStart={(e) => {
         e.dataTransfer.setData(EFFECT_DRAG_TYPE, m.id)

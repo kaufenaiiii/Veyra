@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { clipEnd, projectDuration } from '@shared/project/timeline'
 import type { Project } from '@shared/project/types'
 import { useEditor } from '../editor/store'
+import { tr } from '../i18n'
 
 /** Farben der Striche je Clip-Art (aus den Design-Tokens) */
 function miniColors(): Record<string, string> {
@@ -108,12 +109,12 @@ export function Minimap({ headerWidth, timelineWidth }: { headerWidth: number; t
   return (
     <div className="flex h-[30px] shrink-0 gap-2.5">
       <span className="flex shrink-0 items-center pl-1 text-[11px] whitespace-nowrap text-dim" style={{ width: headerWidth - 10 }}>
-        Ganzes Projekt
+        {tr('Ganzes Projekt')}
       </span>
       <button
         type="button"
         data-minimap
-        aria-label="Übersicht des ganzen Projekts: Ausschnitt verschieben"
+        aria-label={tr('Übersicht des ganzen Projekts: Ausschnitt verschieben')}
         className={`relative min-w-0 flex-1 touch-none overflow-hidden rounded-lg bg-white/3 p-0 ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
         onContextMenu={(e) => timelineMenu(e, timeAt(e))}
         onPointerDown={(e) => {

@@ -1,3 +1,4 @@
+import { tx } from '../i18n'
 /**
  * Verlaufsformen (Easing): wie ein Wert zwischen zwei Keyframes vom alten zum neuen Wert läuft.
  * Benutzt von Text-Animationen (Plugins) und Clip-Keyframes (Lage im Bild).
@@ -52,15 +53,15 @@ export interface EasingPreset {
 }
 
 export const EASING_PRESETS: readonly EasingPreset[] = [
-  { id: 'linear', name: 'Gleichmäßig', description: 'Gleiches Tempo vom einen Keyframe bis zum nächsten.' },
-  { id: 'inOut', name: 'Sanft', description: 'Startet langsam, wird schneller und bremst weich ab.' },
-  { id: 'in', name: 'Beschleunigen', description: 'Startet langsam und wird immer schneller.' },
-  { id: 'out', name: 'Abbremsen', description: 'Startet schnell und kommt weich zum Stehen.' },
-  { id: 'backOut', name: 'Überschwingen', description: 'Schießt kurz übers Ziel hinaus und federt zurück.' },
-  { id: 'backIn', name: 'Ausholen', description: 'Holt kurz in die Gegenrichtung aus und startet dann.' },
-  { id: 'bounceOut', name: 'Hüpfen', description: 'Prallt am Ende ein paarmal ab wie ein Ball.' },
-  { id: 'elasticOut', name: 'Federn', description: 'Schwingt am Ende wie eine Feder nach.' },
-  { id: 'hold', name: 'Halten', description: 'Wert bleibt stehen und springt erst beim nächsten Keyframe um.' }
+  { id: 'linear', name: tx('Gleichmäßig'), description: tx('Gleiches Tempo vom einen Keyframe bis zum nächsten.') },
+  { id: 'inOut', name: tx('Sanft'), description: tx('Startet langsam, wird schneller und bremst weich ab.') },
+  { id: 'in', name: tx('Beschleunigen'), description: tx('Startet langsam und wird immer schneller.') },
+  { id: 'out', name: tx('Abbremsen'), description: tx('Startet schnell und kommt weich zum Stehen.') },
+  { id: 'backOut', name: tx('Überschwingen'), description: tx('Schießt kurz übers Ziel hinaus und federt zurück.') },
+  { id: 'backIn', name: tx('Ausholen'), description: tx('Holt kurz in die Gegenrichtung aus und startet dann.') },
+  { id: 'bounceOut', name: tx('Hüpfen'), description: tx('Prallt am Ende ein paarmal ab wie ein Ball.') },
+  { id: 'elasticOut', name: tx('Federn'), description: tx('Schwingt am Ende wie eine Feder nach.') },
+  { id: 'hold', name: tx('Halten'), description: tx('Wert bleibt stehen und springt erst beim nächsten Keyframe um.') }
 ]
 
 export const easingPreset = (id: Easing): EasingPreset => EASING_PRESETS.find((e) => e.id === id) ?? EASING_PRESETS[0]

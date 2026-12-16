@@ -5,6 +5,7 @@ import type { EffectParamValue } from '@shared/project/types'
 import { EFFECTS } from '../render/effects'
 import { useEditor } from './store'
 import { useLibrary } from './text-library'
+import { t } from '../i18n'
 
 /**
  * Effekt-Aktionen der Oberfläche. Jede Änderung ist ein Befehl (Rückgängig/Wiederholen);
@@ -48,7 +49,7 @@ export function addEffectToClip(clipId: string, pluginId: string): string | null
   const ref = createEffectRef(pluginId, defaultParams(m))
   const s = useEditor.getState()
   const before = s.project
-  s.exec({ label: `Effekt hinzufügen (${m.name})`, run: (p) => addClipEffect(p, clipId, ref) })
+  s.exec({ label: t('Effekt hinzufügen ({name})', { name: t(m.name) }), run: (p) => addClipEffect(p, clipId, ref) })
   return useEditor.getState().project !== before ? ref.id : null
 }
 
@@ -61,7 +62,7 @@ export function addEffectClip(pluginId: string, time?: number, trackId = ''): st
   if (!m) return null
   const s = useEditor.getState()
   const clip = createEffectClip(createEffectRef(pluginId, defaultParams(m)), trackId, time ?? s.playhead, m.duration)
-  s.exec({ label: `Effekt-Clip einfügen (${m.name})`, run: (p) => insertEffectClip(p, clip) })
+  s.exec({ label: t('Effekt-Clip einfügen ({name})', { name: t(m.name) }), run: (p) => insertEffectClip(p, clip) })
   if (!getClip(useEditor.getState().project, clip.id)) return null
   s.select([clip.id])
   return clip.id
@@ -91,16 +92,16 @@ export function setEffectEnabled(clipId: string, effectId: string, pluginId: str
 }
 
 export function removeEffect(clipId: string, effectId: string, pluginId: string): void {
-  useEditor.getState().exec({ label: `Effekt entfernen (${nameOf(pluginId)})`, run: (p) => removeClipEffect(p, clipId, effectId) })
+  useEditor.getState().exec({ label: t('Effekt entfernen ({name})', { name: t(nameOf(pluginId)) }), run: (p) => removeClipEffect(p, clipId, effectId) })
 }
 
 export function moveEffect(clipId: string, effectId: string, dir: -1 | 1): void {
-  useEditor.getState().exec({ label: 'Effekt-Reihenfolge ändern', run: (p) => moveClipEffect(p, clipId, effectId, dir) })
+  useEditor.getState().exec({ label: t('Effekt-Reihenfolge ändern'), run: (p) => moveClipEffect(p, clipId, effectId, dir) })
 }
 
 /** Anderen Effekt wählen (z. B. beim Effekt-Clip) – mit dessen Standardwerten. */
 export function switchEffect(clipId: string, effectId: string, pluginId: string): void {
   const m = EFFECTS.get(pluginId)
   if (!m) return
-  useEditor.getState().exec({ label: `Effekt austauschen (${m.name})`, run: (p) => updateEffect(p, clipId, effectId, { pluginId, params: defaultParams(m) }) })
+  useEditor.getState().exec({ label: t('Effekt austauschen ({name})', { name: t(m.name) }), run: (p) => updateEffect(p, clipId, effectId, { pluginId, params: defaultParams(m) }) })
 }

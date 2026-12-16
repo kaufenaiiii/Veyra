@@ -6,13 +6,14 @@ import { getPreset, TEXT_PRESETS, textFromPreset, type TextPreset } from '@share
 import { rasterizeText } from '../render/text-raster'
 import { addTextFromPreset, setDraggedTextPreset, TEXT_DRAG_TYPE, useLibrary } from './text-library'
 import { LibraryAction } from './LibraryAction'
+import { t } from '../i18n'
 
 /** Reiter „Text“: Vorlagen als Kacheln (mit dem echten Text-Zeichner gerendert). */
 export function TextLibrary(): React.JSX.Element {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3.5">
-      <LibraryAction onClick={() => addTextFromPreset(getPreset('standard'))} title="Standard-Text am Abspielkopf einfügen">
-        <Plus size={16} strokeWidth={2} /> Text einfügen
+      <LibraryAction onClick={() => addTextFromPreset(getPreset('standard'))} title={t('Standard-Text am Abspielkopf einfügen')}>
+        <Plus size={16} strokeWidth={2} /> {t('Text einfügen')}
       </LibraryAction>
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="grid grid-cols-2 gap-x-3 gap-y-4 pt-1 pb-1">
@@ -20,7 +21,7 @@ export function TextLibrary(): React.JSX.Element {
             <PresetTile key={p.id} preset={p} />
           ))}
         </div>
-        <p className="mt-4 text-center text-xs text-muted">Klicken: am Abspielkopf einfügen · Ziehen: auf die Timeline · Drüberfahren: Vorschau</p>
+        <p className="mt-4 text-center text-xs text-muted">{t('Klicken: am Abspielkopf einfügen · Ziehen: auf die Timeline · Drüberfahren: Vorschau')}</p>
       </div>
     </div>
   )
@@ -39,11 +40,11 @@ function PresetTile({ preset }: { preset: TextPreset }): React.JSX.Element {
         useLibrary.setState({ hoverPreset: null })
       }}
       onDragEnd={() => setDraggedTextPreset(null)}
-      onContextMenu={(e) => contextMenu(e, [{ label: 'Text einfügen', icon: Plus, run: () => addTextFromPreset(preset) }])}
+      onContextMenu={(e) => contextMenu(e, [{ label: t('Text einfügen'), icon: Plus, run: () => addTextFromPreset(preset) }])}
       onClick={() => addTextFromPreset(preset)}
       onMouseEnter={() => useLibrary.setState({ hoverPreset: preset })}
       onMouseLeave={() => useLibrary.setState({ hoverPreset: null })}
-      title={`${preset.name}\nKlicken: einfügen · Ziehen: auf die Timeline`}
+      title={`${t(preset.name)}\n${t('Klicken: einfügen · Ziehen: auf die Timeline')}`}
       className="group flex min-w-0 cursor-grab flex-col gap-[7px] text-left transition-transform duration-300 ease-veyra hover:-translate-y-0.5"
     >
       {/* Rahmen beim Drüberfahren liegt innen (sonst schneidet der Rand der Liste ihn ab) */}
@@ -51,7 +52,7 @@ function PresetTile({ preset }: { preset: TextPreset }): React.JSX.Element {
         <canvas ref={ref} className="block aspect-video w-full rounded-[10px] shadow-[0_8px_24px_rgba(0,0,0,0.35)]" />
         <span className="pointer-events-none absolute inset-0 rounded-[10px] opacity-0 ring-2 ring-accent ring-inset transition-opacity duration-150 group-hover:opacity-100" />
       </span>
-      <div className="truncate text-xs text-[#c9cfdc]">{preset.name}</div>
+      <div className="truncate text-xs text-[#c9cfdc]">{t(preset.name)}</div>
     </button>
   )
 }

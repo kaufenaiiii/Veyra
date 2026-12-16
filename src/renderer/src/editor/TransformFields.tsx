@@ -161,7 +161,7 @@ function KeyframeBar(props: { clip: PlacedClip; playhead: number; inside: boolea
           </span>
         </label>
       )}
-      {!inside && <p className="text-xs text-muted">{OFF_CLIP_HINT}</p>}
+      {!inside && <p className="text-xs text-muted">{t(OFF_CLIP_HINT)}</p>}
     </div>
   )
 }

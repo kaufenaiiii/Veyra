@@ -1,9 +1,10 @@
 import { srtCues, toSrt } from '@shared/srt'
 import { useEditor } from './store'
 import { toast } from './toast'
+import { t } from '../i18n'
 
 /** Projektname als Dateiname (verbotene Zeichen ersetzt). */
-export const safeFileName = (name: string, fallback = 'Video'): string => name.replace(/[\\/:*?"<>|]/g, '_').trim() || fallback
+export const safeFileName = (name: string, fallback = t('Video')): string => name.replace(/[\\/:*?"<>|]/g, '_').trim() || fallback
 
 /**
  * Alle sichtbaren Untertitel als SRT-Datei speichern. Ohne `path` fragt ein Speichern-Dialog.
@@ -13,7 +14,7 @@ export async function saveSrt(path?: string): Promise<string | null> {
   const p = useEditor.getState().project
   const cues = srtCues(p)
   if (!cues.length) {
-    toast('Keine sichtbaren Untertitel zum Speichern', 'error')
+    toast(t('Keine sichtbaren Untertitel zum Speichern'), 'error')
     return null
   }
   const target = path ?? (await window.veyra.srtPickPath(await window.veyra.defaultExportPath(`${safeFileName(p.name)}.srt`)))
@@ -26,6 +27,6 @@ export async function saveSrt(path?: string): Promise<string | null> {
     return null
   }
   const name = target.split(/[\\/]/).pop()
-  toast(`${cues.length} Untertitel gespeichert: ${name}`, 'info', { label: 'Im Ordner zeigen', run: () => void window.veyra.showInFolder(target) })
+  toast(t('{n} Untertitel gespeichert: {name}', { n: cues.length, name: name ?? '' }), 'info', { label: t('Im Ordner zeigen'), run: () => void window.veyra.showInFolder(target) })
   return target
 }

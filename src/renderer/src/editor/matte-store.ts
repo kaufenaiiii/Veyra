@@ -5,6 +5,7 @@ import { getMedia } from '@shared/project/timeline'
 import type { CutoutModel, MediaItem, Project } from '@shared/project/types'
 import { useEditor } from './store'
 import { toast } from './toast'
+import { t } from '../i18n'
 
 /**
  * Masken fürs Freistellen in der Oberfläche: je Datei und Modell das Verzeichnis der fertigen Masken.
@@ -114,7 +115,7 @@ export function setCutout(clipId: string, model: CutoutModel | null): void {
   const s = useEditor.getState()
   const clip = s.project.clips.find((c) => c.id === clipId)
   if (clip?.type !== 'media') return
-  const label = !model ? 'Hintergrund behalten' : clip.cutout ? 'Freistell-Modell ändern' : 'Hintergrund entfernen'
+  const label = !model ? t('Hintergrund behalten') : clip.cutout ? t('Freistell-Modell ändern') : t('Hintergrund entfernen')
   s.exec({ label, run: (p) => setClipCutout(p, clipId, model) })
   scheduleMatteSync(0)
 }
@@ -128,7 +129,7 @@ export function retryMatte(path: string, model: CutoutModel): void {
 }
 
 /** Hintergrund/weiche Kante ändern (Regler: gleiche mergeKey → ein Rückgängig-Schritt pro Zug). */
-export function setCutoutLook(clipId: string, patch: CutoutPatch, label = 'Hintergrund ändern', mergeKey?: string): void {
+export function setCutoutLook(clipId: string, patch: CutoutPatch, label = t('Hintergrund ändern'), mergeKey?: string): void {
   useEditor.getState().exec({ label, mergeKey, run: (p) => updateCutout(p, clipId, patch) })
 }
 
@@ -139,6 +140,6 @@ export async function pickCutoutImage(clipId: string): Promise<void> {
   await useEditor.getState().importPaths([path])
   const m = useEditor.getState().project.media.find((x) => x.path.toLowerCase() === path.toLowerCase())
   if (!m) return
-  if (m.kind !== 'image') return toast('Bitte ein Bild wählen (z. B. JPG oder PNG).', 'error')
-  setCutoutLook(clipId, { bg: 'image', imageId: m.id }, 'Hintergrund-Bild wählen')
+  if (m.kind !== 'image') return toast(t('Bitte ein Bild wählen (z. B. JPG oder PNG).'), 'error')
+  setCutoutLook(clipId, { bg: 'image', imageId: m.id }, t('Hintergrund-Bild wählen'))
 }

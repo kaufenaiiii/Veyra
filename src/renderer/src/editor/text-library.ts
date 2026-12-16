@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { insertTextClip } from '@shared/project/text'
 import { textFromPreset, type TextPreset } from '@shared/project/text-presets'
 import { useEditor } from './store'
+import { t } from '../i18n'
 
 /**
  * Zustand der linken Bibliothek: welcher Reiter, über welcher Text-Vorlage bzw. welchem Effekt
@@ -28,7 +29,7 @@ export function setDraggedTextPreset(p: TextPreset | null): void {
 export function addTextFromPreset(preset: TextPreset, trackId = '', time?: number): string {
   const s = useEditor.getState()
   const clip = textFromPreset(preset, trackId, time ?? s.playhead)
-  s.exec({ label: `Text einfügen (${preset.name})`, run: (p) => insertTextClip(p, clip) })
+  s.exec({ label: t('Text einfügen ({name})', { name: t(preset.name) }), run: (p) => insertTextClip(p, clip) })
   s.select([clip.id])
   useLibrary.setState({ hoverPreset: null })
   return clip.id

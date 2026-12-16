@@ -5,13 +5,14 @@ import { MediaLibrary } from './MediaLibrary'
 import { TextLibrary } from './TextLibrary'
 import { TransitionLibrary } from './TransitionLibrary'
 import { useLibrary } from './text-library'
+import { t, tx } from '../i18n'
 
 const TABS = [
-  ['media', 'Medien', Clapperboard],
-  ['text', 'Text', Type],
-  ['captions', 'Untertitel', Captions],
-  ['effects', 'Effekte', Sparkles],
-  ['transitions', 'Übergänge', ArrowLeftRight]
+  ['media', tx('Medien'), Clapperboard],
+  ['text', tx('Text'), Type],
+  ['captions', tx('Untertitel'), Captions],
+  ['effects', tx('Effekte'), Sparkles],
+  ['transitions', tx('Übergänge'), ArrowLeftRight]
 ] as const
 
 /** Linke Bibliothek: Reiter mit Symbol + Text (Medien | Text | Untertitel | Effekte | Übergänge). */
@@ -19,7 +20,7 @@ export function Library(): React.JSX.Element {
   const tab = useLibrary((s) => s.tab)
   return (
     <div className="flex h-full min-h-0 flex-col gap-3.5">
-      <div className="flex shrink-0 gap-0.5" role="tablist" aria-label="Bibliothek">
+      <div className="flex shrink-0 gap-0.5" role="tablist" aria-label={t('Bibliothek')}>
         {TABS.map(([id, label, Icon]) => (
           <button
             key={id}
@@ -33,7 +34,7 @@ export function Library(): React.JSX.Element {
             }`}
           >
             <Icon size={18} strokeWidth={1.8} />
-            <span className="max-w-full truncate px-0.5">{label}</span>
+            <span className="max-w-full truncate px-0.5">{t(label)}</span>
           </button>
         ))}
       </div>

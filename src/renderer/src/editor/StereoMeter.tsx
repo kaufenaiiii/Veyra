@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { connectMeter, meterLevel } from '../preview/meter'
 import { meterSource, useEditor } from './store'
+import { t } from '../i18n'
 
 export function StereoMeter(): React.JSX.Element {
   const playing = useEditor((s) => s.rate === 1)
@@ -42,7 +43,7 @@ export function StereoMeter(): React.JSX.Element {
   }, [playing])
 
   return (
-    <div ref={root} role="img" aria-label="Stereo-Pegel der gesamten Vorschau in dBFS" title="Gesamter Ton der Vorschau · Spitzenpegel in dBFS. Rot bei 0 dBFS oder darüber." className="flex shrink-0 gap-1 text-[10px] text-muted tabular-nums">
+    <div ref={root} role="img" aria-label={t('Stereo-Pegel der gesamten Vorschau in dBFS')} title={t('Gesamter Ton der Vorschau · Spitzenpegel in dBFS. Rot bei 0 dBFS oder darüber.')} className="flex shrink-0 gap-1 text-[10px] text-muted tabular-nums">
       {['L', 'R'].map((side) => (
         <div key={side} className="flex w-2.5 flex-col items-center gap-1">
           {side}

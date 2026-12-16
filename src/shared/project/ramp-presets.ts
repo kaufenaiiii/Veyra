@@ -1,6 +1,7 @@
 import { sourceLength } from './speed'
 import { setClipRamp } from './speed-change'
 import type { MediaClip, Project, SpeedPoint } from './types'
+import { tx } from '../i18n'
 
 /**
  * Vorlagen für Speed-Ramps (eigene Kurven). Punkte als [Anteil am Inhalt 0…1, Geschwindigkeit];
@@ -17,8 +18,8 @@ export interface RampPreset {
 export const RAMP_PRESETS: readonly RampPreset[] = [
   {
     id: 'zeitlupen-moment',
-    name: 'Zeitlupen-Moment',
-    description: 'Normal – in der Mitte kurz Zeitlupe – wieder normal. Für den einen besonderen Moment.',
+    name: tx('Zeitlupen-Moment'),
+    description: tx('Normal – in der Mitte kurz Zeitlupe – wieder normal. Für den einen besonderen Moment.'),
     points: [
       [0, 1],
       [0.35, 1],
@@ -29,8 +30,8 @@ export const RAMP_PRESETS: readonly RampPreset[] = [
   },
   {
     id: 'montage',
-    name: 'Montage',
-    description: 'Schnell rein, in der Mitte langsam, schnell raus. Gut für Zusammenschnitte.',
+    name: tx('Montage'),
+    description: tx('Schnell rein, in der Mitte langsam, schnell raus. Gut für Zusammenschnitte.'),
     points: [
       [0, 3],
       [0.4, 0.5],
@@ -40,8 +41,8 @@ export const RAMP_PRESETS: readonly RampPreset[] = [
   },
   {
     id: 'zeitraffer-moment',
-    name: 'Zeitraffer-Moment',
-    description: 'Normal – in der Mitte schnell vorspulen – wieder normal. Überspringt Langweiliges.',
+    name: tx('Zeitraffer-Moment'),
+    description: tx('Normal – in der Mitte schnell vorspulen – wieder normal. Überspringt Langweiliges.'),
     points: [
       [0, 1],
       [0.25, 1],
@@ -52,8 +53,8 @@ export const RAMP_PRESETS: readonly RampPreset[] = [
   },
   {
     id: 'welle',
-    name: 'Welle',
-    description: 'Langsam – schnell – langsam. Weicher, schwungvoller Übergang.',
+    name: tx('Welle'),
+    description: tx('Langsam – schnell – langsam. Weicher, schwungvoller Übergang.'),
     points: [
       [0, 0.5],
       [0.5, 3],
@@ -62,8 +63,8 @@ export const RAMP_PRESETS: readonly RampPreset[] = [
   },
   {
     id: 'beschleunigen',
-    name: 'Beschleunigen',
-    description: 'Wird immer schneller (1× → 4×).',
+    name: tx('Beschleunigen'),
+    description: tx('Wird immer schneller (1× → 4×).'),
     points: [
       [0, 1],
       [1, 4]
@@ -71,8 +72,8 @@ export const RAMP_PRESETS: readonly RampPreset[] = [
   },
   {
     id: 'abbremsen',
-    name: 'Abbremsen',
-    description: 'Wird immer langsamer (4× → 1×), endet ruhig.',
+    name: tx('Abbremsen'),
+    description: tx('Wird immer langsamer (4× → 1×), endet ruhig.'),
     points: [
       [0, 4],
       [1, 1]

@@ -5,6 +5,7 @@ import { getMedia } from '@shared/project/timeline'
 import type { MediaClip } from '@shared/project/types'
 import { findBeats, hideBeats, useBeats } from './beats-store'
 import { useEditor } from './store'
+import { t } from '../i18n'
 
 /** Abschnitt „Beats“ in den Eigenschaften eines Video-/Ton-Clips. */
 export function BeatsPanel({ clip }: { clip: MediaClip }): React.JSX.Element | null {
@@ -35,22 +36,22 @@ export function BeatsPanel({ clip }: { clip: MediaClip }): React.JSX.Element | n
               <span className="font-medium">{r.tempo ? `${Math.round(r.tempo)} BPM` : ''}</span> · {here.length} Beats auf diesem Clip
             </>
           ) : (
-            'Keine Beats gefunden – kein gleichmäßiger Takt erkannt.'
+            t('Keine Beats gefunden – kein gleichmäßiger Takt erkannt.')
           )}
         </p>
         {here.length > 0 && <p className="text-xs text-muted">Striche auf dem Clip, lange Striche = Taktanfang. Clips rasten an den Beats ein (Magnet), ↑/↓ springt von Beat zu Beat.</p>}
         <button type="button" data-action="beats-hide" className={btn} onClick={() => hideBeats(clip.id)}>
-          <EyeOff size={12} /> Ausblenden
+          <EyeOff size={12} /> {t('Ausblenden')}
         </button>
       </div>
     )
   } else {
     body = (
       <div className="space-y-1.5" data-beats-status={e?.status ?? 'none'}>
-        {e?.status === 'error' && <p className="text-xs text-danger">{e.error === 'abgebrochen' ? 'Abgebrochen.' : `Fehler: ${e.error}`}</p>}
+        {e?.status === 'error' && <p className="text-xs text-danger">{e.error === 'abgebrochen' ? t('Abgebrochen.') : t('Fehler: {error}', { error: e.error ?? '' })}</p>}
         <button type="button" data-action="beats-find" className={btn} onClick={() => findBeats(clip.id)}>
           {e?.status === 'error' ? <RotateCcw size={12} /> : <AudioLines size={12} />}
-          {r ? 'Beats zeigen' : e?.status === 'error' ? 'Nochmal versuchen' : 'Beats finden'}
+          {r ? t('Beats zeigen') : e?.status === 'error' ? t('Nochmal versuchen') : t('Beats finden')}
         </button>
       </div>
     )
@@ -58,9 +59,9 @@ export function BeatsPanel({ clip }: { clip: MediaClip }): React.JSX.Element | n
   return (
     <Section
       id="beats"
-      title="Beats"
+      title={t('Beats')}
       icon={<AudioLines size={15} />}
-      info="Findet den Takt der Musik. Danach rasten Clips an den Beats ein (Magnet), ↑/↓ springt von Beat zu Beat."
+      info={t('Findet den Takt der Musik. Danach rasten Clips an den Beats ein (Magnet), ↑/↓ springt von Beat zu Beat.')}
       data={{ 'data-beats-panel': '' }}
     >
       {body}

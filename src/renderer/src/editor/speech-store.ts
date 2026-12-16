@@ -5,6 +5,7 @@ import { allCaptions, CAPTION_LENGTHS, groupWords, placeCaptions, type CaptionLe
 import { audioSources, wordsOnTimeline, type Word } from '@shared/transcript'
 import { toast } from './toast'
 import { useEditor } from './store'
+import { t } from '../i18n'
 
 const MODEL_KEY = 'veyra.speechModel'
 const LANG_KEY = 'veyra.speechLanguage'
@@ -84,7 +85,7 @@ function requests(): TranscribeRequest[] {
 export async function startTranscription(): Promise<void> {
   const reqs = requests()
   if (!reqs.length) {
-    toast('Auf der Timeline ist kein Clip mit Ton', 'error')
+    toast(t('Auf der Timeline ist kein Clip mit Ton'), 'error')
     return
   }
   for (const r of reqs) await window.veyra.transcribe(r)
@@ -132,8 +133,8 @@ export function applyLookToAll(clipId: string): void {
   const s = useEditor.getState()
   const c = s.project.clips.find((x) => x.id === clipId)
   if (c?.type !== 'text') return
-  s.exec({ label: 'Aussehen auf alle Untertitel', run: (p) => applyCaptionLook(p, lookOf(c)) })
-  toast(`Aussehen auf ${allCaptions(useEditor.getState().project).length} Untertitel übertragen`)
+  s.exec({ label: t('Aussehen auf alle Untertitel'), run: (p) => applyCaptionLook(p, lookOf(c)) })
+  toast(t('Aussehen auf {n} Untertitel übertragen', { n: allCaptions(useEditor.getState().project).length }))
 }
 
 /** Erkannte Wörter als Untertitel auf die Timeline legen (ersetzt vorhandene; ein Rückgängig-Schritt). */
@@ -142,13 +143,13 @@ export function placeFromTranscript(): number {
   const { words, captionLength } = useSpeech.getState()
   const groups = groupWords(wordsOnTimeline(s.project, words), captionLength)
   if (!groups.length) {
-    toast('Keine Sprache erkannt – nichts eingefügt', 'error')
+    toast(t('Keine Sprache erkannt – nichts eingefügt'), 'error')
     return 0
   }
   let count = 0
   let trackId = ''
   s.exec({
-    label: 'Untertitel einfügen',
+    label: t('Untertitel einfügen'),
     run: (p) => {
       // „Neu erzeugen“ behält das Aussehen der vorhandenen Untertitel, sonst die gewählte Vorlage
       const old = allCaptions(p)[0]
@@ -159,7 +160,7 @@ export function placeFromTranscript(): number {
     }
   })
   s.select([])
-  toast(`${count} Untertitel eingefügt – Rückgängig mit Strg+Z`)
+  toast(t('{n} Untertitel eingefügt – Rückgängig mit Strg+Z', { n: count }))
   window.veyra.log('info', `Untertitel eingefügt: ${count} auf Spur ${trackId} (${captionLength})`)
   return count
 }
@@ -170,7 +171,7 @@ export function placeFromTranscript(): number {
  */
 export async function generateCaptions(): Promise<void> {
   if (!requests().length) {
-    toast('Auf der Timeline ist kein Clip mit Ton', 'error')
+    toast(t('Auf der Timeline ist kein Clip mit Ton'), 'error')
     return
   }
   while (!(await loadTranscripts()));

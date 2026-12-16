@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { FORMATS, formatOf, setFormat, type FormatId } from '@shared/project/format'
 import { useEditor } from '../editor/store'
+import { t } from '../i18n'
 
 /** Kleines Rechteck in der Form des Formats */
 function Shape({ id, w, active }: { id: FormatId | null; w: number; active?: boolean }): React.JSX.Element {
@@ -26,7 +27,7 @@ export function FormatChip({ left, top }: { left: number; top: number }): React.
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const cur = FORMATS.find((f) => f.id === current)
-  const label = cur ? `${cur.name} · ${cur.id}` : `${project.settings.width}×${project.settings.height}`
+  const label = cur ? `${t(cur.name)} · ${cur.id}` : `${project.settings.width}×${project.settings.height}`
 
   useEffect(() => {
     if (!open) return
@@ -41,7 +42,7 @@ export function FormatChip({ left, top }: { left: number; top: number }): React.
     setOpen(false)
     if (id === current) return
     const f = FORMATS.find((x) => x.id === id)!
-    useEditor.getState().exec({ label: `Format ${id} (${f.name})`, run: (p) => setFormat(p, id) })
+    useEditor.getState().exec({ label: t('Format {id} ({name})', { id, name: t(f.name) }), run: (p) => setFormat(p, id) })
   }
 
   return (
@@ -49,7 +50,7 @@ export function FormatChip({ left, top }: { left: number; top: number }): React.
       <button
         type="button"
         aria-expanded={open}
-        aria-label={`Bildformat wählen, jetzt ${label}`}
+        aria-label={t('Bildformat wählen, jetzt {format}', { format: label })}
         onClick={() => setOpen(!open)}
         className="group/trigger rounded-full"
       >
@@ -67,12 +68,12 @@ export function FormatChip({ left, top }: { left: number; top: number }): React.
       <div className={open ? 'pt-2' : 'pointer-events-none pt-2 group-hover/fmt:pointer-events-auto'}>
         <div
           role="menu"
-          aria-label="Bildformat des Projekts"
+          aria-label={t('Bildformat des Projekts')}
           className={`glass flex w-[286px] origin-top flex-col gap-0.5 rounded-[16px] p-1.5 transition-[opacity,transform] duration-200 ease-veyra motion-reduce:transition-none group-hover/fmt:transform-none group-hover/fmt:opacity-100 ${
             open ? 'transform-none opacity-100' : '[transform:translateY(-4px)_scale(0.98)] opacity-0'
           }`}
         >
-          <span className="px-2.5 pt-2 pb-1.5 text-[11px] font-semibold text-muted">Bildformat des Projekts</span>
+          <span className="px-2.5 pt-2 pb-1.5 text-[11px] font-semibold text-muted">{t('Bildformat des Projekts')}</span>
           {FORMATS.map((f) => {
             const on = f.id === current
             return (
@@ -90,10 +91,10 @@ export function FormatChip({ left, top }: { left: number; top: number }): React.
                 </span>
                 <span className="flex flex-1 flex-col gap-[3px]">
                   <span className="flex items-center gap-2 text-sm font-semibold">
-                    {f.name}
+                    {t(f.name)}
                     <span className="rounded-lg bg-white/8 px-[7px] py-px text-[11px] font-semibold text-[#c9cfdc]">{f.id}</span>
                   </span>
-                  <span className="text-muted">{f.hint}</span>
+                  <span className="text-muted">{t(f.hint)}</span>
                 </span>
                 <Check size={16} strokeWidth={2.6} className={`shrink-0 text-accent-hover transition-opacity ${on ? 'opacity-100' : 'opacity-0'}`} />
               </button>

@@ -46,7 +46,7 @@ export function TransitionPicker(props: { onPick: (id: string) => void; onClose:
         if (!list.length) return null
         return (
           <div key={cat} className="py-0.5">
-            <div className="px-2 py-1 text-[11px] uppercase tracking-wide text-muted">{TRANSITION_CATEGORIES[cat]}</div>
+            <div className="px-2 py-1 text-[11px] uppercase tracking-wide text-muted">{t(TRANSITION_CATEGORIES[cat])}</div>
             {list.map((m) => (
               <button
                 key={m.id}
@@ -86,7 +86,7 @@ export function TransitionInspector({ clipId }: { clipId: string }): React.JSX.E
       <div>
         <div className="flex items-center gap-1.5 font-medium">
           Übergang: {m ? m.name : `⚠ ${tr.ref.pluginId}`}
-          {m && <span className="text-xs font-normal text-muted">· {TRANSITION_CATEGORIES[m.category]}</span>}
+          {m && <span className="text-xs font-normal text-muted">· {t(TRANSITION_CATEGORIES[m.category])}</span>}
         </div>
         <div className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 text-xs text-muted">
           <span>{t('Von')}</span>
@@ -110,7 +110,7 @@ export function TransitionInspector({ clipId }: { clipId: string }): React.JSX.E
           {TRANSITION_CATEGORY_ORDER.map((cat) => {
             const list = TRANSITION_LIST.filter((x) => x.category === cat)
             return list.length ? (
-              <optgroup key={cat} label={TRANSITION_CATEGORIES[cat]}>
+              <optgroup key={cat} label={t(TRANSITION_CATEGORIES[cat])}>
                 {list.map((x) => (
                   <option key={x.id} value={x.id}>
                     {x.name}

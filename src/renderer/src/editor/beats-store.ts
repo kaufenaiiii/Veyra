@@ -4,6 +4,7 @@ import { beatMarks, beatPoints, setClipBeats, type BeatMark } from '@shared/proj
 import { getMedia } from '@shared/project/timeline'
 import type { Project } from '@shared/project/types'
 import { useEditor } from './store'
+import { t } from '../i18n'
 
 /**
  * Beats je Datei in der Oberfläche: aus dem Zwischenspeicher geladen oder per Hintergrund-Job erkannt.
@@ -54,7 +55,7 @@ export async function ensureBeats(path: string, duration: number, detect = true)
 
 window.veyra.onBeatsReady((path, error) => {
   if (error) return put(path, { status: 'error', error })
-  void window.veyra.beatsGet(path).then((r) => put(path, r ? { status: 'done', result: r } : { status: 'error', error: 'Ergebnis nicht lesbar' }))
+  void window.veyra.beatsGet(path).then((r) => put(path, r ? { status: 'done', result: r } : { status: 'error', error: t('Ergebnis nicht lesbar') }))
 })
 
 /** „Beats finden“: Beats auf dem Clip zeigen (ein Rückgängig-Schritt) und – falls nötig – erkennen. */
@@ -64,7 +65,7 @@ export function findBeats(clipId: string): void {
   if (clip?.type !== 'media') return
   const media = getMedia(s.project, clip.mediaId)
   if (!media?.hasAudio) return
-  if (!clip.beats) s.exec({ label: 'Beats anzeigen', run: (p) => setClipBeats(p, clipId, true) })
+  if (!clip.beats) s.exec({ label: t('Beats anzeigen'), run: (p) => setClipBeats(p, clipId, true) })
   const e = entry(media.path)
   // nach Fehler/Abbruch: neuer Versuch
   if (e?.status === 'error') start(media.path, media.duration)
@@ -72,7 +73,7 @@ export function findBeats(clipId: string): void {
 }
 
 export function hideBeats(clipId: string): void {
-  useEditor.getState().exec({ label: 'Beats ausblenden', run: (p) => setClipBeats(p, clipId, false) })
+  useEditor.getState().exec({ label: t('Beats ausblenden'), run: (p) => setClipBeats(p, clipId, false) })
 }
 
 /** Für alle Clips mit gezeigten Beats die Beats bereitstellen (z. B. nach dem Öffnen eines Projekts). */
