@@ -33,8 +33,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 4281,
-      "sha256": "cc1bca5edb5d1182ae74887c1f2d6bb0f1004d0e1252328d430db0aaebbc847f"
+      "bytes": 5207,
+      "sha256": "4690f51929da5e4194028d6e761b706d1219f78680d9ae8d32b58305c26e80fa"
     },
     {
       "file": "Veyra starten.cmd",
@@ -70,6 +70,26 @@
       "file": "docs/QUELLENANFRAGE-FFMPEG.txt",
       "bytes": 1258,
       "sha256": "36fe481ab5d029b00d56a4f04f799733f48696bddc5d8b2e2ef962daff13b2a1"
+    },
+    {
+      "file": "docs/assets/screenshots/README.md",
+      "bytes": 817,
+      "sha256": "2395c10178584f62807212600803d0be840925cd9c52d85111b1f47ac80300ac"
+    },
+    {
+      "file": "docs/assets/screenshots/veyra-editor.png",
+      "bytes": 120826,
+      "sha256": "19c53b34e9da47701f0fe5629db6a45ddcc0eb2269c02c3356909146d068544a"
+    },
+    {
+      "file": "docs/assets/screenshots/veyra-neues-projekt.png",
+      "bytes": 179954,
+      "sha256": "004cbb8c289340d955272c735cfe3e4c8ef44e003f5400afb9906a8fc9f9f6c6"
+    },
+    {
+      "file": "docs/assets/screenshots/veyra-start.png",
+      "bytes": 230688,
+      "sha256": "c4e5682b0def29f544e5ddbc8eab7e89ac9c5575f6534e3f809b7ae34f2376e7"
     },
     {
       "file": "docs/assets/veyra-banner.png",

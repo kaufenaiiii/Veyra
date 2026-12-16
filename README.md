@@ -3,6 +3,8 @@
 <p align="center">
   <a href="#was-veyra-kann">Funktionen</a>
   &nbsp;·&nbsp;
+  <a href="#so-sieht-veyra-aus">Screenshots</a>
+  &nbsp;·&nbsp;
   <a href="#aus-dem-quellcode-starten">Loslegen</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/kaufenaiiii/Veyra/issues/new/choose">Fehler melden</a>
@@ -18,6 +20,30 @@ Clips mit Effekten, Übergängen und Texten.
 >
 > Du kannst Veyra bereits selbst bauen. Ein fertiges Setup zum direkten
 > Installieren ist noch nicht veröffentlicht.
+
+## So sieht Veyra aus
+
+![Veyras Editor mit Medienbibliothek, Videovorschau, Projekteinstellungen und Timeline.](docs/assets/screenshots/veyra-editor.png)
+
+*Der Editor mit einem leeren Testprojekt – bereit für deine Videos, Musik und Bilder.*
+
+<table>
+  <tr>
+    <th>Startbildschirm</th>
+    <th>Neues Projekt</th>
+  </tr>
+  <tr>
+    <td width="56%" valign="top">
+      <img src="docs/assets/screenshots/veyra-start.png" alt="Veyras Startbildschirm mit Formatauswahl und zuletzt geöffneten Projekten." width="100%">
+    </td>
+    <td width="44%" valign="top">
+      <img src="docs/assets/screenshots/veyra-neues-projekt.png" alt="Neues Projekt mit Name, Speicherort, Bildformat, Auflösung und Bildrate anlegen." width="100%">
+    </td>
+  </tr>
+</table>
+
+Echte Aufnahmen aus Veyra **1.2.3**.
+[Hinweise zu den Screenshots](docs/assets/screenshots/README.md)
 
 ## Was Veyra kann
 
