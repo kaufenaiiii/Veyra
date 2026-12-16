@@ -1,5 +1,6 @@
 import { projectDuration } from './project/timeline'
 import type { Project } from './project/types'
+import { t, tx } from './i18n'
 
 /*
  * Export-Einstellungen (Fenster „Video exportieren“): Vorlagen, Auflösung, Bildrate, Dateiformat,
@@ -22,19 +23,19 @@ export const RESOLUTIONS: readonly { id: ResolutionId; label: string; shortSide:
 export type VideoCodecId = 'h264' | 'h265' | 'av1' | 'vp9'
 /** factor = Bitrate im Vergleich zu H.264 bei gleicher Schärfe; slow = Rechenaufwand im Vergleich zu H.264 */
 export const VIDEO_CODECS: readonly { id: VideoCodecId; label: string; hint: string; factor: number; slow: number }[] = [
-  { id: 'h264', label: 'H.264', hint: 'Spielt jedes Gerät ab', factor: 1, slow: 1 },
-  { id: 'h265', label: 'H.265', hint: 'Fast halb so groß, gleich scharf', factor: 0.6, slow: 1.2 },
-  { id: 'av1', label: 'AV1', hint: 'Am kleinsten, neuere Geräte', factor: 0.5, slow: 3 },
-  { id: 'vp9', label: 'VP9', hint: 'Für Webseiten', factor: 0.65, slow: 2.5 }
+  { id: 'h264', label: 'H.264', hint: tx('Spielt jedes Gerät ab'), factor: 1, slow: 1 },
+  { id: 'h265', label: 'H.265', hint: tx('Fast halb so groß, gleich scharf'), factor: 0.6, slow: 1.2 },
+  { id: 'av1', label: 'AV1', hint: tx('Am kleinsten, neuere Geräte'), factor: 0.5, slow: 3 },
+  { id: 'vp9', label: 'VP9', hint: tx('Für Webseiten'), factor: 0.65, slow: 2.5 }
 ]
 
 export type ContainerId = 'mp4' | 'mov' | 'mkv' | 'webm'
 export type AudioFormat = 'aac' | 'opus'
 export const CONTAINERS: readonly { id: ContainerId; label: string; hint: string; codecs: readonly VideoCodecId[]; audio: AudioFormat }[] = [
-  { id: 'mp4', label: 'MP4', hint: 'Läuft überall', codecs: ['h264', 'h265', 'av1'], audio: 'aac' },
-  { id: 'mov', label: 'MOV', hint: 'Gut für Apple-Geräte', codecs: ['h264', 'h265'], audio: 'aac' },
-  { id: 'mkv', label: 'MKV', hint: 'Bleibt lesbar, falls der PC abstürzt', codecs: ['h264', 'h265', 'av1', 'vp9'], audio: 'aac' },
-  { id: 'webm', label: 'WebM', hint: 'Für Webseiten', codecs: ['vp9', 'av1'], audio: 'opus' }
+  { id: 'mp4', label: 'MP4', hint: tx('Läuft überall'), codecs: ['h264', 'h265', 'av1'], audio: 'aac' },
+  { id: 'mov', label: 'MOV', hint: tx('Gut für Apple-Geräte'), codecs: ['h264', 'h265'], audio: 'aac' },
+  { id: 'mkv', label: 'MKV', hint: tx('Bleibt lesbar, falls der PC abstürzt'), codecs: ['h264', 'h265', 'av1', 'vp9'], audio: 'aac' },
+  { id: 'webm', label: 'WebM', hint: tx('Für Webseiten'), codecs: ['vp9', 'av1'], audio: 'opus' }
 ]
 
 export const FPS_CHOICES = [24, 25, 30, 50, 60] as const
@@ -104,25 +105,25 @@ export function blockedReason(
   switch (field) {
     case 'container': {
       const c = containerInfo(value as ContainerId)
-      if (!c.codecs.some((x) => canCodec(caps, x))) return `${c.label} geht auf diesem PC nicht (kein passender Codec)`
-      if (c.audio === 'opus' && !caps.opus) return `${c.label} braucht Opus-Ton, den dieser PC nicht kann`
+      if (!c.codecs.some((x) => canCodec(caps, x))) return t('{format} geht auf diesem PC nicht (kein passender Codec)', { format: c.label })
+      if (c.audio === 'opus' && !caps.opus) return t('{format} braucht Opus-Ton, den dieser PC nicht kann', { format: c.label })
       return null
     }
     case 'codec': {
       const id = value as VideoCodecId
-      if (!canCodec(caps, id)) return `${codecLabel(id)} kann dieser PC nicht erzeugen`
-      if (!containerInfo(s.container).codecs.includes(id)) return `${containerInfo(s.container).label} kann ${codecLabel(id)} nicht speichern`
+      if (!canCodec(caps, id)) return t('{codec} kann dieser PC nicht erzeugen', { codec: codecLabel(id) })
+      if (!containerInfo(s.container).codecs.includes(id)) return t('{format} kann {codec} nicht speichern', { format: containerInfo(s.container).label, codec: codecLabel(id) })
       return null
     }
     case 'encoder': {
       const v = caps.video[s.codec]
-      if (value === 'gpu' && !v.gpu) return `${codecLabel(s.codec)} kann hier nur der Prozessor`
-      if (value === 'cpu' && !v.cpu) return `${codecLabel(s.codec)} geht hier nur mit der Grafikkarte`
+      if (value === 'gpu' && !v.gpu) return t('{codec} kann hier nur der Prozessor', { codec: codecLabel(s.codec) })
+      if (value === 'cpu' && !v.cpu) return t('{codec} geht hier nur mit der Grafikkarte', { codec: codecLabel(s.codec) })
       return null
     }
     case 'audioKbps': {
       const f = audioFormatOf(s)
-      if (Number(value) > maxAudioKbps(caps, f)) return f === 'aac' ? `AAC-Ton geht unter Windows höchstens mit ${caps.aacMaxKbps} kbit/s` : 'Zu hoch'
+      if (Number(value) > maxAudioKbps(caps, f)) return f === 'aac' ? t('AAC-Ton geht unter Windows höchstens mit {n} kbit/s', { n: caps.aacMaxKbps }) : t('Zu hoch')
       return null
     }
   }
@@ -145,11 +146,11 @@ export function fixSettings(s: ExportSettings, caps: ExportCaps): ExportSettings
 export type ExportPresetId = 'youtube' | 'shorts' | 'instagram' | 'best' | 'small' | 'custom'
 export const EXPORT_PRESETS: readonly { id: ExportPresetId; name: string }[] = [
   { id: 'youtube', name: 'YouTube' },
-  { id: 'shorts', name: 'Shorts & TikTok' },
+  { id: 'shorts', name: tx('Shorts & TikTok') },
   { id: 'instagram', name: 'Instagram' },
-  { id: 'best', name: 'Beste Qualität' },
-  { id: 'small', name: 'Kleine Datei' },
-  { id: 'custom', name: 'Eigene' }
+  { id: 'best', name: tx('Beste Qualität') },
+  { id: 'small', name: tx('Kleine Datei') },
+  { id: 'custom', name: tx('Eigene') }
 ]
 
 /** Grundeinstellung (= Vorlage „YouTube“) */
@@ -204,7 +205,7 @@ export function applyExportPreset(s: ExportSettings, id: ExportPresetId, project
 
 /** Kurzbeschreibung unter dem Namen der Vorlage */
 export function presetHint(id: ExportPresetId, projectFps: number, caps: ExportCaps): string {
-  if (id === 'custom') return 'Selbst eingestellt'
+  if (id === 'custom') return t('Selbst eingestellt')
   const s = applyExportPreset(defaultExportSettings(projectFps), id, projectFps, caps)
   if (id === 'instagram') return `1080p · ${s.mbps} Mbit/s`
   if (id === 'best' || id === 'small') return `${resolutionInfo(s.res).label} · ${codecLabel(s.codec)}`

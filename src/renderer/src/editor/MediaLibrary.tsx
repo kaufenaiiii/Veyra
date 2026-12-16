@@ -11,6 +11,7 @@ import { LibraryAction } from './LibraryAction'
 import type { MediaItem } from '@shared/project/types'
 import { MEDIA_DRAG_TYPE, setDraggedMedia } from '../timeline/Timeline'
 import { useEditor } from './store'
+import { t } from '../i18n'
 
 /** Medienbibliothek: Import per Knopf oder Drag & Drop, Vorschaubilder, Ziehen auf die Timeline. */
 export function MediaLibrary(): React.JSX.Element {
@@ -41,11 +42,11 @@ export function MediaLibrary(): React.JSX.Element {
         }
       }}
       onDragLeave={() => setDropActive(false)}
-      onContextMenu={(e) => contextMenu(e, [{ label: 'Medien importieren …', icon: Import, hint: 'Strg+I', run: importDialog }])}
+      onContextMenu={(e) => contextMenu(e, [{ label: t('Medien importieren …'), icon: Import, hint: t('Strg+I'), run: importDialog }])}
       onDrop={onDrop}
     >
-      <LibraryAction onClick={() => void importDialog()} title="Videos, Musik oder Bilder hinzufügen (Strg+I)">
-        <Plus size={16} strokeWidth={2} /> Videos importieren
+      <LibraryAction onClick={() => void importDialog()} title={t('Videos, Musik oder Bilder hinzufügen (Strg+I)')}>
+        <Plus size={16} strokeWidth={2} /> {t('Videos importieren')}
       </LibraryAction>
       <div className="min-h-0 flex-1 overflow-y-auto">
         {media.length === 0 ? (
@@ -55,8 +56,8 @@ export function MediaLibrary(): React.JSX.Element {
             className="flex h-full min-h-40 w-full flex-col items-center justify-center gap-2 rounded-[14px] border-2 border-dashed border-white/10 text-sm text-muted transition-colors hover:border-accent hover:text-text"
           >
             <Import size={28} />
-            Videos, Musik oder Bilder hierher ziehen
-            <span className="text-xs">oder klicken zum Auswählen</span>
+            {t('Videos, Musik oder Bilder hierher ziehen')}
+            <span className="text-xs">{t('oder klicken zum Auswählen')}</span>
           </button>
         ) : (
           <div className="grid grid-cols-2 gap-x-3 gap-y-4 pt-1 pb-1">
@@ -91,14 +92,14 @@ function MediaTile(props: { m: MediaItem; info: MediaCacheInfo | undefined; prox
         const s = useEditor.getState()
         const used = s.project.clips.some((c) => c.type === 'media' && c.mediaId === m.id)
         contextMenu(e, [
-          { label: 'Zur Timeline hinzufügen', icon: Plus, run: () => s.addMediaToTimeline(m.id) },
-          { label: 'Dateipfad kopieren', icon: Copy, run: async () => {
+          { label: t('Zur Timeline hinzufügen'), icon: Plus, run: () => s.addMediaToTimeline(m.id) },
+          { label: t('Dateipfad kopieren'), icon: Copy, run: async () => {
             await navigator.clipboard.writeText(m.path)
-            toast('Dateipfad kopiert')
+            toast(t('Dateipfad kopiert'))
           } },
-          { label: 'Im Explorer anzeigen', icon: FolderOpen, run: () => window.veyra.showInFolder(m.path) },
-          { label: used ? 'In der Timeline verwendet' : 'Aus Bibliothek entfernen', disabled: used, divider: true, icon: Trash2, danger: true,
-            run: () => s.exec({ label: 'Medium entfernen', run: (p) => p.clips.some((c) => c.type === 'media' && c.mediaId === m.id)
+          { label: t('Im Explorer anzeigen'), icon: FolderOpen, run: () => window.veyra.showInFolder(m.path) },
+          { label: used ? t('In der Timeline verwendet') : t('Aus Bibliothek entfernen'), disabled: used, divider: true, icon: Trash2, danger: true,
+            run: () => s.exec({ label: t('Medium entfernen'), run: (p) => p.clips.some((c) => c.type === 'media' && c.mediaId === m.id)
               ? p : { ...p, media: p.media.filter((item) => item.id !== m.id) } }) }
         ])
       }}
@@ -109,7 +110,7 @@ function MediaTile(props: { m: MediaItem; info: MediaCacheInfo | undefined; prox
       }}
       onDragEnd={() => setDraggedMedia(null)}
       onDoubleClick={() => useEditor.getState().addMediaToTimeline(m.id)}
-      title={`${m.path}\nDoppelklick: ans Ende der Timeline\nOder auf die Timeline ziehen`}
+      title={`${m.path}\n${t('Doppelklick: ans Ende der Timeline')}\n${t('Oder auf die Timeline ziehen')}`}
       className="group flex min-w-0 cursor-grab flex-col gap-[7px] transition-transform duration-300 ease-veyra hover:-translate-y-0.5"
     >
       <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-[10px] bg-black/50 shadow-[0_8px_24px_rgba(0,0,0,0.35)]" {...handlers}>
@@ -122,12 +123,12 @@ function MediaTile(props: { m: MediaItem; info: MediaCacheInfo | undefined; prox
         )}
         {info?.missing && (
           <span className="absolute inset-0 flex items-center justify-center gap-1 bg-black/70 text-xs text-danger">
-            <TriangleAlert size={14} /> Datei fehlt
+            <TriangleAlert size={14} /> {t('Datei fehlt')}
           </span>
         )}
         {(proxy || props.proxyRunning) && (
           <span
-            title={proxy ? 'Proxy fertig – Vorschau springt schneller' : 'Proxy wird erzeugt …'}
+            title={proxy ? t('Proxy fertig – Vorschau springt schneller') : t('Proxy wird erzeugt …')}
             className={`absolute top-1.5 left-1.5 rounded-md bg-black/60 p-0.5 ${proxy ? 'text-success' : 'animate-pulse text-muted'}`}
           >
             <Zap size={11} />

@@ -4,6 +4,7 @@ import { keyframesPiece } from './keyframes'
 import { sourceAt, sourceLength, timelineAt } from './speed'
 import { createTrack, newId } from './factory'
 import type { Clip, MediaClip, MediaItem, Project, TextClip, Track, TrackKind } from './types'
+import { t, tx } from '../i18n'
 
 /**
  * Reine Timeline-Operationen: bekommen ein Projekt, geben ein NEUES Projekt zurück.
@@ -282,7 +283,13 @@ export function updateClipAudio(p: Project, clipId: string, patch: Partial<Pick<
 
 // ---------------------------------------------------------------- Spuren
 
-const TRACK_NAMES: Record<TrackKind, string> = { caption: 'Untertitel', text: 'Text', effect: 'Effekt', video: 'Video', audio: 'Ton' }
+const TRACK_NAMES: Record<TrackKind, string> = { caption: tx('Untertitel'), text: tx('Text'), effect: tx('Effekt'), video: tx('Video'), audio: tx('Ton') }
+
+/** Spurname zum Anzeigen: Gespeichert wird deutsch („Ton 2“), angezeigt in der eingestellten Sprache. Eigene Namen bleiben. */
+export function trackDisplayName(name: string): string {
+  const m = /^(Untertitel|Text|Effekt|Video|Ton)( \d+)?$/.exec(name)
+  return m ? t(m[1]!) + (m[2] ?? '') : name
+}
 /** Reihenfolge der Spurgruppen von oben nach unten. */
 const TRACK_ORDER: Record<TrackKind, number> = { caption: 0, text: 1, effect: 2, video: 3, audio: 4 }
 

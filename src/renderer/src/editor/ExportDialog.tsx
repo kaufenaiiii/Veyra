@@ -45,6 +45,7 @@ import { Segmented, type SegmentOption } from '../ui/Segmented'
 import { safeFileName } from './srt-save'
 import { useEditor } from './store'
 import { toast } from './toast'
+import { getLocale, tr } from '../i18n'
 
 /**
  * Fenster „Video exportieren“ (7.8): Vorlagen, Einstellungen in drei Reitern (Video / Ton / Mehr),
@@ -113,7 +114,7 @@ export async function startExport(set: ExportSettings, onlyRange: boolean, outPa
   const p = useEditor.getState().project
   const range = exportRange(p, onlyRange)
   if (!range) {
-    toast('Nichts zu exportieren – die Timeline ist leer.', 'error')
+    toast(tr('Nichts zu exportieren – die Timeline ist leer.'), 'error')
     return false
   }
   const { width, height } = exportSize(p, set.res)
@@ -146,14 +147,14 @@ export async function startExport(set: ExportSettings, onlyRange: boolean, outPa
 }
 
 function formatBytes(b: number): string {
-  return b >= 1e9 ? `${(b / 1e9).toFixed(1).replace('.', ',')} GB` : `${Math.max(1, Math.round(b / 1e6))} MB`
+  return b >= 1e9 ? `${(b / 1e9).toLocaleString(getLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })} GB` : `${Math.max(1, Math.round(b / 1e6))} MB`
 }
 
 /** „ca. 3 Min.“, „ca. 1 Std. 20 Min.“, „unter 1 Min.“ */
 function minutesText(sec: number): string {
   const m = Math.round(sec / 60)
-  if (m < 1) return 'unter 1 Min.'
-  return m >= 60 ? `${Math.floor(m / 60)} Std. ${m % 60} Min.` : `${m} Min.`
+  if (m < 1) return tr('unter 1 Min.')
+  return m >= 60 ? tr('{h} Std. {m} Min.', { h: Math.floor(m / 60), m: m % 60 }) : tr('{m} Min.', { m })
 }
 
 /** Meldet fertige/fehlgeschlagene Exporte – im offenen Export-Fenster als Fertig-Ansicht, sonst unten als Hinweis. */
@@ -172,9 +173,9 @@ export function useExportFinishedToasts(): void {
         const mine = d.run?.outPath === info.outPath
         if (mine && info.ok && d.open) return useExportDialog.setState({ run: { ...d.run!, finished: info } })
         if (mine) useExportDialog.setState({ run: null })
-        if (info.ok) toast(`Export fertig: ${name}${info.srtPath ? ' + Untertitel-Datei' : ''}`, 'info', { label: 'Im Ordner zeigen', run: () => void window.veyra.showInFolder(info.outPath) })
-        else if (info.cancelled) toast(`Export abgebrochen: ${name}`)
-        else toast(`Export fehlgeschlagen: ${info.message ?? ''} (Details: Menü ☰ → Logs öffnen)`, 'error')
+        if (info.ok) toast(info.srtPath ? tr('Export fertig: {name} + Untertitel-Datei', { name: name ?? '' }) : tr('Export fertig: {name}', { name: name ?? '' }), 'info', { label: tr('Im Ordner zeigen'), run: () => void window.veyra.showInFolder(info.outPath) })
+        else if (info.cancelled) toast(tr('Export abgebrochen: {name}', { name: name ?? '' }))
+        else toast(tr('Export fehlgeschlagen: {error} (Details: Menü ☰ → Logs öffnen)', { error: info.message ?? '' }), 'error')
       }),
     []
   )
@@ -194,10 +195,10 @@ export function ExportDialog(): React.JSX.Element | null {
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50" data-export-dialog>
-      <button type="button" aria-label="Export-Fenster schließen" tabIndex={-1} className="animate-fade absolute inset-0 cursor-default bg-[rgba(3,5,10,0.6)] backdrop-blur-[6px]" onClick={closeExportDialog} />
+      <button type="button" aria-label={tr('Export-Fenster schließen')} tabIndex={-1} className="animate-fade absolute inset-0 cursor-default bg-[rgba(3,5,10,0.6)] backdrop-blur-[6px]" onClick={closeExportDialog} />
       <div
         role="dialog"
-        aria-label="Video exportieren"
+        aria-label={tr('Video exportieren')}
         className={`animate-pop absolute top-1/2 left-1/2 flex max-h-[calc(100%-40px)] max-w-[calc(100%-40px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[24px] bg-[rgba(20,26,42,0.97)] shadow-[0_40px_120px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-[30px] transition-[width] duration-[450ms] ease-veyra ${
           run ? 'w-[460px]' : 'w-[900px]'
         }`}
@@ -307,7 +308,7 @@ function Setup(): React.JSX.Element {
     const outPath = `${dir}\\${file}`
     setBusy(true)
     try {
-      if ((await window.veyra.exportPathExists(outPath)) && (await ask(`„${file}“ gibt es schon`, 'Soll die vorhandene Datei ersetzt werden?', [{ label: 'Ersetzen', variant: 'danger' }, { label: 'Abbrechen' }])) !== 0) return
+      if ((await window.veyra.exportPathExists(outPath)) && (await ask(tr('„{file}“ gibt es schon', { file }), tr('Soll die vorhandene Datei ersetzt werden?'), [{ label: tr('Ersetzen'), variant: 'danger' }, { label: tr('Abbrechen') }])) !== 0) return
       if (!(await startExport(s, onlyRange, outPath, true))) return
       useExportDialog.setState({
         run: { outPath, file, started: Date.now(), estimate: secs, spec: `${resolutionInfo(s.res).label} · ${s.fps} fps · ${codecLabel(s.codec)} · ${mbps(vbr)} Mbit/s` }
@@ -319,30 +320,32 @@ function Setup(): React.JSX.Element {
 
   const tabNote =
     tab === 'video' && bytes > 20e9
-      ? `Die Datei wird sehr groß. ${s.codec === 'h264' && caps.video.h265.gpu ? 'Mit H.265 oder einer niedrigeren Bitrate' : 'Mit einer niedrigeren Bitrate'} wird sie deutlich kleiner.`
+      ? s.codec === 'h264' && caps.video.h265.gpu
+        ? tr('Die Datei wird sehr groß. Mit H.265 oder einer niedrigeren Bitrate wird sie deutlich kleiner.')
+        : tr('Die Datei wird sehr groß. Mit einer niedrigeren Bitrate wird sie deutlich kleiner.')
       : tab === 'ton'
-        ? 'Das Tonformat stellt Veyra passend zum Dateiformat ein (MP4, MOV, MKV: AAC · WebM: Opus).'
+        ? tr('Das Tonformat stellt Veyra passend zum Dateiformat ein (MP4, MOV, MKV: AAC · WebM: Opus).')
         : tab === 'mehr'
-          ? 'Mit der Grafikkarte geht der Export meist deutlich schneller. Klappt es mit ihr nicht, nimmt Veyra automatisch den Prozessor.'
+          ? tr('Mit der Grafikkarte geht der Export meist deutlich schneller. Klappt es mit ihr nicht, nimmt Veyra automatisch den Prozessor.')
           : ''
 
   return (
     <>
       <div className="flex items-start justify-between gap-4 px-[26px] pt-[22px]">
         <div className="flex flex-col gap-1">
-          <h2 className="text-xl font-semibold">Video exportieren</h2>
+          <h2 className="text-xl font-semibold">{tr('Video exportieren')}</h2>
           <span className="text-[13px] text-muted">
-            {fmtName ? `${fmtName} ${fmt}` : `${project.settings.width}×${project.settings.height}`} · {range ? formatTimecode(length, fps) : 'Timeline ist leer'} lang
+            {fmtName ? `${fmtName} ${fmt}` : `${project.settings.width}×${project.settings.height}`} · {range ? tr('{time} lang', { time: formatTimecode(length, fps) }) : tr('Timeline ist leer')}
           </span>
         </div>
-        <button type="button" onClick={closeExportDialog} aria-label="Schließen" className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/6 text-[#a3aabb] hover:bg-white/10 hover:text-white">
+        <button type="button" onClick={closeExportDialog} aria-label={tr('Schließen')} className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/6 text-[#a3aabb] hover:bg-white/10 hover:text-white">
           <X size={14} />
         </button>
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-[26px] pt-[18px] pb-5">
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-semibold text-muted">Vorlage</span>
+          <span className="text-xs font-semibold text-muted">{tr('Vorlage')}</span>
           <div className="grid grid-cols-6 gap-2">
             {EXPORT_PRESETS.map((p) => {
               const on = s.preset === p.id
@@ -360,7 +363,7 @@ function Setup(): React.JSX.Element {
                     on ? 'bg-accent/16 shadow-[inset_0_0_0_1.5px_var(--color-accent)]' : 'bg-white/5 hover:bg-white/8'
                   }`}
                 >
-                  <span className="truncate text-[13px] font-semibold">{p.name}</span>
+                  <span className="truncate text-[13px] font-semibold">{tr(p.name)}</span>
                   <span className="truncate text-[11px] text-muted">{presetHint(p.id, fps, caps)}</span>
                 </button>
               )
@@ -377,7 +380,7 @@ function Setup(): React.JSX.Element {
               </div>
             </div>
             <label className="flex flex-col gap-[7px] text-xs font-semibold text-muted">
-              Dateiname
+              {tr('Dateiname')}
               <span className="flex h-10 items-center gap-1.5 rounded-[11px] bg-white/6 pr-1.5 pl-3">
                 <input
                   data-export-name
@@ -392,12 +395,12 @@ function Setup(): React.JSX.Element {
               </span>
             </label>
             <div className="flex flex-col rounded-[14px] bg-white/[0.035] px-3.5 py-1" data-export-summary>
-              <SummaryRow k="Größe ca." v={range ? formatBytes(bytes) : '–'} warn={bytes > 20e9} />
-              <SummaryRow k="Dauer" v={range ? formatTimecode(length, fps) : '–'} />
-              <SummaryRow k="Exportzeit ca." v={range ? minutesText(secs) : '–'} />
+              <SummaryRow k={tr('Größe ca.')} v={range ? formatBytes(bytes) : '–'} warn={bytes > 20e9} />
+              <SummaryRow k={tr('Dauer')} v={range ? formatTimecode(length, fps) : '–'} />
+              <SummaryRow k={tr('Exportzeit ca.')} v={range ? minutesText(secs) : '–'} />
               <div className="flex h-[34px] items-center justify-between gap-2.5 text-xs">
-                <span className="text-muted">Speicherort</span>
-                <button type="button" data-action="export-place" onClick={() => void choosePlace()} title={`${dir}\nKlicken zum Ändern`} className="min-w-0 truncate font-semibold text-accent-hover hover:underline">
+                <span className="text-muted">{tr('Speicherort')}</span>
+                <button type="button" data-action="export-place" onClick={() => void choosePlace()} title={`${dir}\n${tr('Klicken zum Ändern')}`} className="min-w-0 truncate font-semibold text-accent-hover hover:underline">
                   {folderName}
                 </button>
               </div>
@@ -408,23 +411,23 @@ function Setup(): React.JSX.Element {
             <Segmented<Tab>
               value={tab}
               onChange={setTab}
-              aria-label="Bereich der Einstellungen"
+              aria-label={tr('Bereich der Einstellungen')}
               options={[
-                { value: 'video', label: 'Video', data: { 'data-export-tab': 'video' } },
-                { value: 'ton', label: 'Ton', data: { 'data-export-tab': 'ton' } },
-                { value: 'mehr', label: 'Mehr', data: { 'data-export-tab': 'mehr' } }
+                { value: 'video', label: tr('Video'), data: { 'data-export-tab': 'video' } },
+                { value: 'ton', label: tr('Ton'), data: { 'data-export-tab': 'ton' } },
+                { value: 'mehr', label: tr('Mehr'), data: { 'data-export-tab': 'mehr' } }
               ]}
             />
 
             {tab === 'video' && (
               <>
-                <Row label="Auflösung" hint={`${size.width} × ${size.height} Pixel`}>
+                <Row label={tr('Auflösung')} hint={tr('{w} × {h} Pixel', { w: size.width, h: size.height })}>
                   <Segmented value={s.res} onChange={(v) => update({ res: v })} options={RESOLUTIONS.map((r) => opt(r.id, r.label, null, { 'data-export-res': r.id }))} />
                 </Row>
-                <Row label="Bildrate" hint={s.fps > fps ? 'Mehr als das Projekt: Bilder doppelt' : `Projekt: ${fps} fps`}>
+                <Row label={tr('Bildrate')} hint={s.fps > fps ? tr('Mehr als das Projekt: Bilder doppelt') : tr('Projekt: {fps} fps', { fps })}>
                   <Segmented value={s.fps} onChange={(v) => update({ fps: v })} options={fpsChoices(fps).map((f) => opt(f, String(f), null, { 'data-export-fps': String(f) }))} />
                 </Row>
-                <Row label="Dateiformat" hint={containerInfo(s.container).hint}>
+                <Row label={tr('Dateiformat')} hint={tr(containerInfo(s.container).hint)}>
                   <Segmented
                     value={s.container}
                     onChange={pick(
@@ -434,7 +437,7 @@ function Setup(): React.JSX.Element {
                     options={CONTAINERS.map((c) => opt(c.id, c.label, blockedReason('container', c.id, s, caps), { 'data-export-container': c.id }))}
                   />
                 </Row>
-                <Row label="Codec" hint={VIDEO_CODECS.find((c) => c.id === s.codec)?.hint}>
+                <Row label={tr('Codec')} hint={tr(VIDEO_CODECS.find((c) => c.id === s.codec)?.hint ?? '')}>
                   <Segmented
                     value={s.codec}
                     onChange={pick(
@@ -444,24 +447,24 @@ function Setup(): React.JSX.Element {
                     options={VIDEO_CODECS.map((c) => opt(c.id, c.label, blockedReason('codec', c.id, s, caps), { 'data-export-codec': c.id }))}
                   />
                 </Row>
-                <Row label="Bitrate" hint={s.bitrateMode === 'auto' ? `Veyra wählt ${mbps(autoBitrate(s))} Mbit/s` : 'Höher = schärfer, aber größer'}>
+                <Row label={tr('Bitrate')} hint={s.bitrateMode === 'auto' ? tr('Veyra wählt {n} Mbit/s', { n: mbps(autoBitrate(s)) }) : tr('Höher = schärfer, aber größer')}>
                   <Segmented
                     value={s.bitrateMode}
                     onChange={(v) => update({ bitrateMode: v, mbps: v === 'custom' ? Math.round(autoBitrate(s) / 1e6) : s.mbps })}
-                    options={[opt('auto', 'Automatisch', null, { 'data-export-bitrate': 'auto' }), opt('custom', 'Eigene', null, { 'data-export-bitrate': 'custom' })]}
+                    options={[opt('auto', tr('Automatisch'), null, { 'data-export-bitrate': 'auto' }), opt('custom', tr('Eigene'), null, { 'data-export-bitrate': 'custom' })]}
                   />
                 </Row>
                 {s.bitrateMode === 'custom' && (
                   <div className="animate-fade grid min-h-10 grid-cols-[124px_minmax(0,1fr)_82px] items-center gap-3">
-                    <span className="text-[13px] text-[#e6e9f2]">Eigene Bitrate</span>
+                    <span className="text-[13px] text-[#e6e9f2]">{tr('Eigene Bitrate')}</span>
                     <Range
                       min={1}
                       max={100}
                       step={0.5}
                       value={s.mbps}
                       onChange={(e) => update({ mbps: Number(e.target.value) })}
-                      aria-label="Bitrate in Megabit pro Sekunde"
-                      onContextMenu={(e) => rangeMenu(e, 'Bitrate (Mbit/s)', s.mbps, 1, 100, 0.5, undefined, (mbps) => update({ mbps }))}
+                      aria-label={tr('Bitrate in Megabit pro Sekunde')}
+                      onContextMenu={(e) => rangeMenu(e, tr('Bitrate (Mbit/s)'), s.mbps, 1, 100, 0.5, undefined, (mbps) => update({ mbps }))}
                       data-export-mbps
                       className="accent-[var(--color-accent)]"
                     />
@@ -473,14 +476,14 @@ function Setup(): React.JSX.Element {
 
             {tab === 'ton' && (
               <>
-                <Row label="Tonformat" hint={`Passend zu ${containerInfo(s.container).label}`}>
+                <Row label={tr('Tonformat')} hint={tr('Passend zu {format}', { format: containerInfo(s.container).label })}>
                   <Segmented
                     value={audioFormatOf(s)}
-                    onChange={() => setNote('Das Tonformat stellt Veyra automatisch passend zum Dateiformat ein.')}
-                    options={[opt('aac', 'AAC', audioFormatOf(s) === 'aac' ? null : 'passt nicht zum Dateiformat'), opt('opus', 'Opus', audioFormatOf(s) === 'opus' ? null : 'passt nicht zum Dateiformat')]}
+                    onChange={() => setNote(tr('Das Tonformat stellt Veyra automatisch passend zum Dateiformat ein.'))}
+                    options={[opt('aac', 'AAC', audioFormatOf(s) === 'aac' ? null : tr('passt nicht zum Dateiformat')), opt('opus', 'Opus', audioFormatOf(s) === 'opus' ? null : tr('passt nicht zum Dateiformat'))]}
                   />
                 </Row>
-                <Row label="Bitrate" hint="Für Musik 192 oder mehr">
+                <Row label={tr('Bitrate')} hint={tr('Für Musik 192 oder mehr')}>
                   <Segmented
                     value={s.audioKbps}
                     onChange={pick(
@@ -490,19 +493,19 @@ function Setup(): React.JSX.Element {
                     options={AUDIO_KBPS.map((k) => opt(k as number, `${k}`, blockedReason('audioKbps', k, s, caps), { 'data-export-akbps': String(k) }))}
                   />
                 </Row>
-                <Row label="Abtastrate" hint="48 kHz ist bei Video üblich">
-                  <Segmented value={s.sampleRate} onChange={(v) => update({ sampleRate: v })} options={[opt(44100, '44,1 kHz', null), opt(48000, '48 kHz', null)]} />
+                <Row label={tr('Abtastrate')} hint={tr('48 kHz ist bei Video üblich')}>
+                  <Segmented value={s.sampleRate} onChange={(v) => update({ sampleRate: v })} options={[opt(44100, tr('44,1 kHz'), null), opt(48000, tr('48 kHz'), null)]} />
                 </Row>
-                <Row label="Kanäle" hint="Mono nur für reine Sprache">
-                  <Segmented value={s.channels} onChange={(v) => update({ channels: v })} options={[opt<1 | 2>(2, 'Stereo', null, { 'data-export-channels': '2' }), opt<1 | 2>(1, 'Mono', null, { 'data-export-channels': '1' })]} />
+                <Row label={tr('Kanäle')} hint={tr('Mono nur für reine Sprache')}>
+                  <Segmented value={s.channels} onChange={(v) => update({ channels: v })} options={[opt<1 | 2>(2, tr('Stereo'), null, { 'data-export-channels': '2' }), opt<1 | 2>(1, tr('Mono'), null, { 'data-export-channels': '1' })]} />
                 </Row>
-                <CheckTile data-export-normalize on={s.normalize} onChange={(v) => update({ normalize: v }, true)} label="Lautstärke angleichen" hint="Auf YouTube-Norm (−14 LUFS), nichts übersteuert. Dauert etwas länger." />
+                <CheckTile data-export-normalize on={s.normalize} onChange={(v) => update({ normalize: v }, true)} label={tr('Lautstärke angleichen')} hint={tr('Auf YouTube-Norm (−14 LUFS), nichts übersteuert. Dauert etwas länger.')} />
               </>
             )}
 
             {tab === 'mehr' && (
               <>
-                <Row label="Kodieren mit" hint={s.encoder === 'gpu' ? 'Schnell, nutzt die Grafikkarte' : 'Langsamer, ohne Grafikkarte'}>
+                <Row label={tr('Kodieren mit')} hint={s.encoder === 'gpu' ? tr('Schnell, nutzt die Grafikkarte') : tr('Langsamer, ohne Grafikkarte')}>
                   <Segmented
                     value={s.encoder}
                     onChange={pick(
@@ -510,41 +513,41 @@ function Setup(): React.JSX.Element {
                       (v) => update({ encoder: v }, true)
                     )}
                     options={[
-                      opt('gpu', 'Grafikkarte', blockedReason('encoder', 'gpu', s, caps), { 'data-export-encoder': 'gpu' }),
-                      opt('cpu', 'Prozessor', blockedReason('encoder', 'cpu', s, caps), { 'data-export-encoder': 'cpu' })
+                      opt('gpu', tr('Grafikkarte'), blockedReason('encoder', 'gpu', s, caps), { 'data-export-encoder': 'gpu' }),
+                      opt('cpu', tr('Prozessor'), blockedReason('encoder', 'cpu', s, caps), { 'data-export-encoder': 'cpu' })
                     ]}
                   />
                 </Row>
-                <Row label="Bereich" hint={onlyRange ? 'Nur zwischen In- und Out-Punkt' : 'Vom Anfang bis zum Ende'}>
+                <Row label={tr('Bereich')} hint={onlyRange ? tr('Nur zwischen In- und Out-Punkt') : tr('Vom Anfang bis zum Ende')}>
                   <Segmented
                     value={onlyRange ? 'part' : 'all'}
                     onChange={pick(
-                      (v) => (v === 'part' && (!hasRange || !exportRange(project, true)) ? 'Erst in der Timeline mit I und O einen Bereich festlegen' : null),
+                      (v) => (v === 'part' && (!hasRange || !exportRange(project, true)) ? tr('Erst in der Timeline mit I und O einen Bereich festlegen') : null),
                       (v) => setOnlyRange(v === 'part')
                     )}
                     options={[
-                      opt('all', 'Ganzes Projekt', null, { 'data-export-range': 'all' }),
-                      opt('part', 'Markierter Bereich', hasRange && exportRange(project, true) ? null : 'Erst mit I und O einen Bereich festlegen', { 'data-export-range': 'part' })
+                      opt('all', tr('Ganzes Projekt'), null, { 'data-export-range': 'all' }),
+                      opt('part', tr('Markierter Bereich'), hasRange && exportRange(project, true) ? null : tr('Erst mit I und O einen Bereich festlegen'), { 'data-export-range': 'part' })
                     ]}
                   />
                 </Row>
-                <Row label="Farbtiefe" hint="10 Bit: feinere Farbverläufe">
+                <Row label={tr('Farbtiefe')} hint={tr('10 Bit: feinere Farbverläufe')}>
                   <Segmented
                     value={8}
                     onChange={pick(
-                      () => '10 Bit geht noch nicht: Vorschau und Export rechnen mit 8 Bit, und die Grafikkarte kann hier kein 10-Bit-H.265. Mehr Bits würden also nichts verbessern.',
+                      () => tr('10 Bit geht noch nicht: Vorschau und Export rechnen mit 8 Bit, und die Grafikkarte kann hier kein 10-Bit-H.265. Mehr Bits würden also nichts verbessern.'),
                       () => undefined
                     )}
-                    options={[opt(8, '8 Bit', null), opt(10, '10 Bit', 'geht noch nicht')]}
+                    options={[opt(8, tr('8 Bit'), null), opt(10, tr('10 Bit'), tr('geht noch nicht'))]}
                   />
                 </Row>
                 {hasCaptions && (
                   <>
-                    <CheckTile data-export-burn on={s.burn} onChange={(v) => update({ burn: v }, true)} label="Untertitel ins Video einbrennen" hint="Immer sichtbar, so wie in der Vorschau" />
-                    <CheckTile data-export-srt on={s.srt} onChange={(v) => update({ srt: v }, true)} label="Untertitel als .srt-Datei dazu" hint="Zum Hochladen bei YouTube und Co." />
+                    <CheckTile data-export-burn on={s.burn} onChange={(v) => update({ burn: v }, true)} label={tr('Untertitel ins Video einbrennen')} hint={tr('Immer sichtbar, so wie in der Vorschau')} />
+                    <CheckTile data-export-srt on={s.srt} onChange={(v) => update({ srt: v }, true)} label={tr('Untertitel als .srt-Datei dazu')} hint={tr('Zum Hochladen bei YouTube und Co.')} />
                   </>
                 )}
-                <CheckTile data-export-open-folder on={s.openFolder} onChange={(v) => update({ openFolder: v }, true)} label="Ordner danach öffnen" hint="Zeigt dir die fertige Datei" />
+                <CheckTile data-export-open-folder on={s.openFolder} onChange={(v) => update({ openFolder: v }, true)} label={tr('Ordner danach öffnen')} hint={tr('Zeigt dir die fertige Datei')} />
               </>
             )}
 
@@ -563,7 +566,7 @@ function Setup(): React.JSX.Element {
         </span>
         <div className="flex shrink-0 gap-2">
           <button type="button" onClick={closeExportDialog} className="h-10 rounded-full bg-white/6 px-[18px] text-sm font-medium text-[#d4d9e4] hover:bg-white/10">
-            Abbrechen
+            {tr('Abbrechen')}
           </button>
           <button
             type="button"
@@ -572,7 +575,7 @@ function Setup(): React.JSX.Element {
             disabled={!range || !dir || !name.trim() || busy}
             className="h-10 rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-[0_6px_22px_rgba(10,132,255,0.35)] hover:bg-accent-hover disabled:opacity-40"
           >
-            Exportieren
+            {tr('Exportieren')}
           </button>
         </div>
       </div>
@@ -643,14 +646,14 @@ function Running({ run }: { run: RunState }): React.JSX.Element {
         </span>
       </div>
       <div className="flex flex-col items-center gap-[5px] text-center">
-        <span className="text-base font-semibold">{waiting ? 'Wartet, bis der andere Export fertig ist …' : 'Video wird exportiert …'}</span>
-        {!waiting && <span className="text-[13px] text-muted">{progress >= 0.99 ? 'Gleich fertig' : left < 60 ? 'Noch weniger als eine Minute' : `Noch etwa ${minutesText(left)}`}</span>}
+        <span className="text-base font-semibold">{waiting ? tr('Wartet, bis der andere Export fertig ist …') : tr('Video wird exportiert …')}</span>
+        {!waiting && <span className="text-[13px] text-muted">{progress >= 0.99 ? tr('Gleich fertig') : left < 60 ? tr('Noch weniger als eine Minute') : tr('Noch etwa {time}', { time: minutesText(left) })}</span>}
         <span className="rounded-[9px] bg-white/6 px-2.5 py-[3px] text-[11px] text-[#c9cfdc]">{run.spec}</span>
-        <span className="text-[11px] text-dim">Der Fortschritt steht auch unten in der Windows-Taskleiste. Du kannst weiterarbeiten.</span>
+        <span className="text-[11px] text-dim">{tr('Der Fortschritt steht auch unten in der Windows-Taskleiste. Du kannst weiterarbeiten.')}</span>
       </div>
       <div className="flex gap-2">
         <button type="button" onClick={closeExportDialog} className="h-[38px] rounded-full bg-white/6 px-[18px] text-[13px] font-medium text-[#d4d9e4] hover:bg-white/10">
-          Im Hintergrund weiter
+          {tr('Im Hintergrund weiter')}
         </button>
         <button
           type="button"
@@ -659,7 +662,7 @@ function Running({ run }: { run: RunState }): React.JSX.Element {
           onClick={() => job && void window.veyra.jobsCancel(job.id)}
           className="h-[38px] rounded-full bg-white/6 px-[18px] text-[13px] font-medium text-[#ff8a9b] hover:bg-white/10"
         >
-          Abbrechen
+          {tr('Abbrechen')}
         </button>
       </div>
     </div>
@@ -677,16 +680,15 @@ function Done({ run }: { run: RunState }): React.JSX.Element {
         <path d="M25 43l11 11 23-25" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="60" className="animate-[veyra-draw_0.5s_0.25s_ease-out_both]" />
       </svg>
       <div className="flex flex-col items-center gap-1 text-center">
-        <span className="text-xl font-semibold">Fertig!</span>
+        <span className="text-xl font-semibold">{tr('Fertig!')}</span>
         <span className="text-[13px] text-muted">
           {run.file}
           {info.bytes !== undefined && ` · ${formatBytes(info.bytes)}`}
-          {info.srtPath && ' · mit Untertitel-Datei'}
+          {info.srtPath && ` · ${tr('mit Untertitel-Datei')}`}
         </span>
         {loud && Number.isFinite(loud.lufs) && (
           <span className="text-[11px] text-dim">
-            Lautstärke angeglichen ({loud.gainDb >= 0 ? '+' : '−'}
-            {Math.abs(loud.gainDb).toFixed(1).replace('.', ',')} dB)
+            {tr('Lautstärke angeglichen ({db} dB)', { db: `${loud.gainDb >= 0 ? '+' : '−'}${Math.abs(loud.gainDb).toLocaleString(getLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}` })}
           </span>
         )}
       </div>
@@ -697,13 +699,13 @@ function Done({ run }: { run: RunState }): React.JSX.Element {
           onClick={() => void window.veyra.openExported(info.outPath)}
           className="h-10 rounded-full bg-accent px-5 text-sm font-semibold text-white hover:bg-accent-hover"
         >
-          Video abspielen
+          {tr('Video abspielen')}
         </button>
         <button type="button" data-action="export-show" onClick={() => void window.veyra.showInFolder(info.outPath)} className="h-10 rounded-full bg-white/6 px-[18px] text-sm font-medium text-[#d4d9e4] hover:bg-white/10">
-          Im Ordner zeigen
+          {tr('Im Ordner zeigen')}
         </button>
         <button type="button" onClick={closeExportDialog} className="h-10 rounded-full px-[18px] text-sm font-medium text-[#a3aabb] hover:bg-white/6">
-          Schließen
+          {tr('Schließen')}
         </button>
       </div>
     </div>

@@ -9,13 +9,14 @@ import { remaining } from './job-time'
 import { matteKey, matteMissing, pickCutoutImage, refreshNets, retryMatte, setCutout, setCutoutLook, useMatte } from './matte-store'
 import { ColorField, Slider } from './Slider'
 import { useEditor } from './store'
+import { t, tx } from '../i18n'
 
-const CHOICES: { id: CutoutModel | null; label: string }[] = [{ id: null, label: 'Aus' }, ...MATTE_MODELS.map((m) => ({ id: m.id, label: m.name }))]
+const CHOICES: { id: CutoutModel | null; label: string }[] = [{ id: null, label: tx('Aus') }, ...MATTE_MODELS.map((m) => ({ id: m.id, label: m.name }))]
 const BGS: { id: CutoutBg; label: string }[] = [
-  { id: 'none', label: 'Durchsichtig' },
-  { id: 'color', label: 'Farbe' },
-  { id: 'blur', label: 'Unschärfe' },
-  { id: 'image', label: 'Bild' }
+  { id: 'none', label: tx('Durchsichtig') },
+  { id: 'color', label: tx('Farbe') },
+  { id: 'blur', label: tx('Unschärfe') },
+  { id: 'image', label: tx('Bild') }
 ]
 
 /** Abschnitt „Hintergrund entfernen“ in den Eigenschaften eines Video-/Bild-Clips. */
@@ -42,7 +43,7 @@ export function CutoutPanel({ clip }: { clip: MediaClip }): React.JSX.Element | 
   const btn = 'flex items-center gap-1.5 rounded-control border border-border px-2 py-1 text-xs hover:bg-border'
   const cancel = (id: number): React.JSX.Element => (
     <button type="button" data-action="cutout-cancel" className={btn} onClick={() => void window.veyra.jobsCancel(id)}>
-      <X size={12} /> Abbrechen
+      <X size={12} /> {t('Abbrechen')}
     </button>
   )
   const missing = model ? matteMissing(project, media, model, e) : 0
@@ -63,7 +64,7 @@ export function CutoutPanel({ clip }: { clip: MediaClip }): React.JSX.Element | 
   } else if (job) {
     status = (
       <div className="space-y-1.5" data-cutout-status="running">
-        <p className="text-xs">{job.state === 'queued' ? 'Wartet auf eine andere KI-Aufgabe …' : `Wird freigestellt … ${remaining(job)}`}</p>
+        <p className="text-xs">{job.state === 'queued' ? t('Wartet auf eine andere KI-Aufgabe …') : `${t('Wird freigestellt …')} ${remaining(job)}`}</p>
         <div className="h-1.5 overflow-hidden rounded bg-border">
           <div className="h-full bg-accent transition-all" style={{ width: `${job.progress * 100}%` }} />
         </div>
@@ -73,9 +74,9 @@ export function CutoutPanel({ clip }: { clip: MediaClip }): React.JSX.Element | 
   } else if (e?.status === 'error') {
     status = (
       <div className="space-y-1.5" data-cutout-status="error">
-        <p className="text-xs text-danger">{e.error === 'abgebrochen' ? 'Abgebrochen – das schon Berechnete bleibt gespeichert.' : `Fehler: ${e.error}`}</p>
+        <p className="text-xs text-danger">{e.error === 'abgebrochen' ? t('Abgebrochen – das schon Berechnete bleibt gespeichert.') : t('Fehler: {error}', { error: e.error ?? '' })}</p>
         <button type="button" data-action="cutout-retry" className={btn} onClick={() => retryMatte(media.path, model)}>
-          <RotateCcw size={12} /> {e.error === 'abgebrochen' ? 'Weiter berechnen' : 'Nochmal versuchen'}
+          <RotateCcw size={12} /> {e.error === 'abgebrochen' ? t('Weiter berechnen') : t('Nochmal versuchen')}
         </button>
       </div>
     )
@@ -83,11 +84,11 @@ export function CutoutPanel({ clip }: { clip: MediaClip }): React.JSX.Element | 
     status = (
       <div className="space-y-1.5" data-cutout-status="done">
         <p className="flex items-center gap-1.5 text-xs">
-          <Check size={12} className="text-accent" /> Maske fertig (gespeichert, beim nächsten Mal sofort da).
+          <Check size={12} className="text-accent" /> {t('Maske fertig (gespeichert, beim nächsten Mal sofort da).')}
         </p>
         {first && e.files && (
           <button type="button" data-action="cutout-show" className={btn} onClick={() => void window.veyra.showInFolder(`${e.files!.dir}\\${first.file}`)}>
-            <FolderOpen size={12} /> Masken-Datei zeigen
+            <FolderOpen size={12} /> {t('Masken-Datei zeigen')}
           </button>
         )}
       </div>
@@ -95,7 +96,7 @@ export function CutoutPanel({ clip }: { clip: MediaClip }): React.JSX.Element | 
   } else {
     status = (
       <p className="text-xs text-muted" data-cutout-status="waiting">
-        Wird vorbereitet …
+        {t('Wird vorbereitet …')}
       </p>
     )
   }
@@ -104,23 +105,23 @@ export function CutoutPanel({ clip }: { clip: MediaClip }): React.JSX.Element | 
   return (
     <Section
       id="cutout"
-      title="Hintergrund entfernen"
+      title={t('Hintergrund entfernen')}
       icon={<ScissorsLineDashed size={15} />}
       defaultOpen={!!clip.cutout}
-      info="Die KI stellt Personen oder Gegenstände frei. Danach kannst du den Hintergrund durchsichtig machen oder ersetzen. Läuft im Hintergrund – du kannst weiterarbeiten."
+      info={t('Die KI stellt Personen oder Gegenstände frei. Danach kannst du den Hintergrund durchsichtig machen oder ersetzen. Läuft im Hintergrund – du kannst weiterarbeiten.')}
       data={{ 'data-cutout-panel': '' }}
     >
       <Segmented
         size="sm"
-        aria-label="Hintergrund entfernen"
+        aria-label={t('Hintergrund entfernen')}
         value={model ?? 'off'}
         onChange={(v) => setCutout(clip.id, CHOICES.find((c) => (c.id ?? 'off') === v)?.id ?? null)}
-        options={CHOICES.map((c) => ({ value: c.id ?? 'off', label: c.label, data: { 'data-cutout': c.id ?? 'off' } }))}
+        options={CHOICES.map((c) => ({ value: c.id ?? 'off', label: t(c.label), data: { 'data-cutout': c.id ?? 'off' } }))}
       />
       {m && (
         <p className="text-xs text-muted">
-          {m.detail} {media.kind === 'image' ? '' : `Tempo: ${m.speed}.`}
-          {net && nets[net.file] === false && !dl ? ` Beim ersten Mal wird das KI-Modell geladen (${formatMB(net.size)}).` : ''}
+          {t(m.detail)} {media.kind === 'image' ? '' : t('Tempo: {speed}.', { speed: t(m.speed) })}
+          {net && nets[net.file] === false && !dl ? ` ${t('Beim ersten Mal wird das KI-Modell geladen ({size}).', { size: formatMB(net.size) })}` : ''}
         </p>
       )}
       {status}
@@ -137,20 +138,20 @@ function CutoutLook({ clip }: { clip: MediaClip }): React.JSX.Element {
   const id = clip.id
   return (
     <div className="space-y-2 pt-1" data-cutout-look>
-      <div className="text-xs">Hintergrund</div>
-      <Segmented size="sm" aria-label="Hintergrund" value={look.bg} onChange={(bg) => setCutoutLook(id, { bg })} options={BGS.map((b) => ({ value: b.id, label: b.label, data: { 'data-cutout-bg': b.id } }))} />
-      {look.bg === 'none' && <p className="text-xs text-muted">Spuren darunter scheinen durch (ohne sie: schwarz).</p>}
-      {look.bg === 'color' && <ColorField label="Farbe" value={look.color} onChange={(c) => setCutoutLook(id, { color: c }, 'Hintergrund-Farbe ändern', `cutc:${id}`)} />}
+      <div className="text-xs">{t('Hintergrund')}</div>
+      <Segmented size="sm" aria-label={t('Hintergrund')} value={look.bg} onChange={(bg) => setCutoutLook(id, { bg })} options={BGS.map((b) => ({ value: b.id, label: t(b.label), data: { 'data-cutout-bg': b.id } }))} />
+      {look.bg === 'none' && <p className="text-xs text-muted">{t('Spuren darunter scheinen durch (ohne sie: schwarz).')}</p>}
+      {look.bg === 'color' && <ColorField label={t('Farbe')} value={look.color} onChange={(c) => setCutoutLook(id, { color: c }, t('Hintergrund-Farbe ändern'), `cutc:${id}`)} />}
       {look.bg === 'blur' && (
         <Slider
-          label="Stärke"
+          label={t('Stärke')}
           value={look.blur}
           min={0}
           max={100}
           step={1}
           unit="%"
           resetTo={CUTOUT_DEFAULTS.blur}
-          onChange={(v) => setCutoutLook(id, { blur: v }, 'Unschärfe ändern', `cutb:${id}`)}
+          onChange={(v) => setCutoutLook(id, { blur: v }, t('Unschärfe ändern'), `cutb:${id}`)}
         />
       )}
       {look.bg === 'image' && (
@@ -158,10 +159,10 @@ function CutoutLook({ clip }: { clip: MediaClip }): React.JSX.Element {
           <select
             data-cutout-image
             value={look.imageId ?? ''}
-            onChange={(e) => setCutoutLook(id, { imageId: e.target.value || undefined }, 'Hintergrund-Bild wählen')}
+            onChange={(e) => setCutoutLook(id, { imageId: e.target.value || undefined }, t('Hintergrund-Bild wählen'))}
             className="w-full rounded-control border border-border bg-surface-2 px-2 py-1 text-xs"
           >
-            <option value="">– Bild aus der Bibliothek –</option>
+            <option value="">{t('– Bild aus der Bibliothek –')}</option>
             {images.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.name}
@@ -169,20 +170,20 @@ function CutoutLook({ clip }: { clip: MediaClip }): React.JSX.Element {
             ))}
           </select>
           <button type="button" data-action="cutout-pick-image" className="flex items-center gap-1.5 rounded-control border border-border px-2 py-1 text-xs hover:bg-border" onClick={() => void pickCutoutImage(id)}>
-            <ImagePlus size={12} /> Bild laden …
+            <ImagePlus size={12} /> {t('Bild laden …')}
           </button>
         </div>
       )}
       <Slider
-        label="Weiche Kante"
+        label={t('Weiche Kante')}
         value={look.edge}
         min={0}
         max={100}
         step={1}
         unit="%"
         resetTo={CUTOUT_DEFAULTS.edge}
-        hint="Macht den Rand der Person weicher. Doppelklick: zurücksetzen"
-        onChange={(v) => setCutoutLook(id, { edge: v }, 'Weiche Kante ändern', `cute:${id}`)}
+        hint={t('Macht den Rand der Person weicher. Doppelklick: zurücksetzen')}
+        onChange={(v) => setCutoutLook(id, { edge: v }, t('Weiche Kante ändern'), `cute:${id}`)}
       />
     </div>
   )

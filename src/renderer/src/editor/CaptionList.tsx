@@ -8,6 +8,7 @@ import type { Project, TextClip } from '@shared/project/types'
 import { formatClock, parseClock } from '@shared/time'
 import { toast } from './toast'
 import { setRate, useEditor } from './store'
+import { tr, useLanguage } from '../i18n'
 
 /** Index des Untertitels unter dem Abspielkopf (−1 = keiner). Untertitel sind nach Start sortiert. */
 function activeIndex(caps: readonly TextClip[], t: number): number {
@@ -70,6 +71,7 @@ export function CaptionList(props: { captions: TextClip[] }): React.JSX.Element 
 const exec = (label: string, run: (p: Project) => Project): void => useEditor.getState().exec({ label, run })
 
 const CaptionRow = memo(function CaptionRow(props: { clip: TextClip; index: number; active: boolean; selected: boolean; last: boolean }): React.JSX.Element {
+  useLanguage()
   const { clip } = props
   const [draft, setDraft] = useState(clip.text)
   const [editing, setEditing] = useState(false)
@@ -85,8 +87,8 @@ const CaptionRow = memo(function CaptionRow(props: { clip: TextClip; index: numb
   const withDraft = (p: Project): Project => (text && text !== clip.text ? updateTextClip(p, clip.id, { text }) : p)
   const commit = (): void => {
     if (text === clip.text) return
-    if (!text) exec('Untertitel löschen', (p) => deleteClips(p, [clip.id], false))
-    else exec('Untertitel ändern', (p) => updateTextClip(p, clip.id, { text }))
+    if (!text) exec(tr('Untertitel löschen'), (p) => deleteClips(p, [clip.id], false))
+    else exec(tr('Untertitel ändern'), (p) => updateTextClip(p, clip.id, { text }))
   }
   /** Textfeld verlassen, ohne den Entwurf extra zu speichern (der Befehl danach nimmt ihn mit oder verwirft ihn) */
   const leave = (): void => {
@@ -101,10 +103,10 @@ const CaptionRow = memo(function CaptionRow(props: { clip: TextClip; index: numb
   }
   const split = (): void => {
     const n = tokenize(text).length
-    if (n < 2) return toast('Zum Teilen braucht der Untertitel mindestens zwei Wörter', 'error')
+    if (n < 2) return toast(tr('Zum Teilen braucht der Untertitel mindestens zwei Wörter'), 'error')
     const at = caret.current === null ? -1 : wordIndexAtCaret(draft, caret.current)
     const k = at > 0 && at < n ? at : Math.floor(n / 2)
-    act('Untertitel teilen', (p) => splitCaption(withDraft(p), clip.id, k))
+    act(tr('Untertitel teilen'), (p) => splitCaption(withDraft(p), clip.id, k))
   }
   const focusClip = (): void => {
     const s = useEditor.getState()
@@ -121,27 +123,27 @@ const CaptionRow = memo(function CaptionRow(props: { clip: TextClip; index: numb
       className={`group rounded-control border px-1.5 py-1 ${props.active ? 'border-accent/50 bg-accent/15' : props.selected ? 'border-accent/40' : 'border-transparent hover:bg-surface-2'}`}
     >
       <div className="flex items-center gap-0.5 text-muted">
-        <button onMouseDown={keepFocus} onClick={() => (focusClip(), setRate(1))} title="Ab hier abspielen" className="rounded p-0.5 hover:bg-border hover:text-text">
+        <button onMouseDown={keepFocus} onClick={() => (focusClip(), setRate(1))} title={tr('Ab hier abspielen')} className="rounded p-0.5 hover:bg-border hover:text-text">
           <Play size={10} />
         </button>
-        <TimeField value={clip.start} label="Anfang" onCommit={(v) => exec('Untertitel-Zeit ändern', (p) => setCaptionTimes(p, clip.id, v, clipEnd(clip)))} />
+        <TimeField value={clip.start} label={tr('Anfang')} onCommit={(v) => exec(tr('Untertitel-Zeit ändern'), (p) => setCaptionTimes(p, clip.id, v, clipEnd(clip)))} />
         <span className="text-[10px]">–</span>
-        <TimeField value={clipEnd(clip)} label="Ende" onCommit={(v) => exec('Untertitel-Zeit ändern', (p) => setCaptionTimes(p, clip.id, clip.start, v))} />
+        <TimeField value={clipEnd(clip)} label={tr('Ende')} onCommit={(v) => exec(tr('Untertitel-Zeit ändern'), (p) => setCaptionTimes(p, clip.id, clip.start, v))} />
         <span className="ml-auto flex opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
-          <button onMouseDown={keepFocus} onClick={split} title="Am Cursor teilen (Strg+Enter)" data-action="split" className="rounded p-1 hover:bg-border hover:text-text">
+          <button onMouseDown={keepFocus} onClick={split} title={tr('Am Cursor teilen (Strg+Enter)')} data-action="split" className="rounded p-1 hover:bg-border hover:text-text">
             <Scissors size={11} />
           </button>
           <button
             onMouseDown={keepFocus}
-            onClick={() => act('Untertitel zusammenfügen', (p) => mergeCaptionWithNext(withDraft(p), clip.id))}
+            onClick={() => act(tr('Untertitel zusammenfügen'), (p) => mergeCaptionWithNext(withDraft(p), clip.id))}
             disabled={props.last}
-            title="Mit dem nächsten zusammenfügen"
+            title={tr('Mit dem nächsten zusammenfügen')}
             data-action="merge"
             className="rounded p-1 hover:bg-border hover:text-text disabled:opacity-30"
           >
             <Merge size={11} />
           </button>
-          <button onMouseDown={keepFocus} onClick={() => act('Untertitel löschen', (p) => deleteClips(p, [clip.id], false))} title="Löschen" data-action="delete" className="rounded p-1 hover:bg-border hover:text-danger">
+          <button onMouseDown={keepFocus} onClick={() => act(tr('Untertitel löschen'), (p) => deleteClips(p, [clip.id], false))} title={tr('Löschen')} data-action="delete" className="rounded p-1 hover:bg-border hover:text-danger">
             <Trash2 size={11} />
           </button>
         </span>
@@ -152,7 +154,7 @@ const CaptionRow = memo(function CaptionRow(props: { clip: TextClip; index: numb
         rows={1}
         spellCheck
         lang="de"
-        aria-label="Untertitel-Text"
+        aria-label={tr('Untertitel-Text')}
         onChange={(e) => setDraft(e.target.value)}
         onFocus={() => {
           setEditing(true)

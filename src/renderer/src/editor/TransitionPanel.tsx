@@ -13,6 +13,7 @@ import { ParamFields } from './EffectsPanel'
 import { Slider } from './Slider'
 import { useEditor } from './store'
 import { addTransition, deleteTransition, resetTransitionParams, setTransitionDuration, setTransitionParam, switchTransition } from './transition-actions'
+import { getLocale, t } from '../i18n'
 
 /** Auswahlliste aller Übergänge, nach Kategorie gruppiert (klappt am Schnitt oder unter dem Knopf auf). */
 export function TransitionPicker(props: { onPick: (id: string) => void; onClose: () => void; className?: string; style?: React.CSSProperties }): React.JSX.Element {
@@ -39,7 +40,7 @@ export function TransitionPicker(props: { onPick: (id: string) => void; onClose:
       style={props.style}
       className={`z-30 max-h-72 w-52 overflow-y-auto rounded-control border border-border bg-surface-2 p-1 text-xs text-text shadow-lg ${props.className ?? ''}`}
     >
-      <div className="px-2 py-1 font-medium">Übergang einfügen</div>
+      <div className="px-2 py-1 font-medium">{t('Übergang einfügen')}</div>
       {TRANSITION_CATEGORY_ORDER.map((cat) => {
         const list = TRANSITION_LIST.filter((m) => m.category === cat)
         if (!list.length) return null
@@ -67,7 +68,7 @@ export function TransitionPicker(props: { onPick: (id: string) => void; onClose:
   )
 }
 
-const seconds = (s: number): string => `${s.toFixed(1).replace('.', ',')} s`
+const seconds = (s: number): string => `${s.toLocaleString(getLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`
 
 /** Eigenschaften eines ausgewählten Übergangs (Klick auf den Knopf am Schnitt). */
 export function TransitionInspector({ clipId }: { clipId: string }): React.JSX.Element | null {
@@ -88,17 +89,17 @@ export function TransitionInspector({ clipId }: { clipId: string }): React.JSX.E
           {m && <span className="text-xs font-normal text-muted">· {TRANSITION_CATEGORIES[m.category]}</span>}
         </div>
         <div className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 text-xs text-muted">
-          <span>Von</span>
+          <span>{t('Von')}</span>
           <span className="truncate" title={nameA}>{nameA}</span>
-          <span>Nach</span>
+          <span>{t('Nach')}</span>
           <span className="truncate" title={nameB}>{nameB}</span>
-          <span>Schnitt bei</span>
+          <span>{t('Schnitt bei')}</span>
           <span className="font-mono">{formatTimecode(tr.cut, fps)}</span>
         </div>
-        <p className="mt-2 text-xs text-muted">Liegt mittig auf dem Schnitt. Die Länge des Videos ändert sich nicht – Ton und andere Spuren bleiben, wo sie sind.</p>
+        <p className="mt-2 text-xs text-muted">{t('Liegt mittig auf dem Schnitt. Die Länge des Videos ändert sich nicht – Ton und andere Spuren bleiben, wo sie sind.')}</p>
       </div>
       <label className="block text-xs">
-        <span className="mb-1 block">Art</span>
+        <span className="mb-1 block">{t('Art')}</span>
         <select
           data-transition-switch
           value={tr.ref.pluginId}
@@ -122,7 +123,7 @@ export function TransitionInspector({ clipId }: { clipId: string }): React.JSX.E
       </label>
       <div data-transition-duration>
         <Slider
-          label="Länge"
+          label={t('Länge')}
           value={tr.ref.duration}
           min={MIN_TRANSITION_DURATION}
           max={max}
@@ -130,14 +131,16 @@ export function TransitionInspector({ clipId }: { clipId: string }): React.JSX.E
           digits={2}
           unit="s"
           resetTo={m?.duration}
-          hint="Doppelklick: Standard"
+          hint={t('Doppelklick: Standard')}
           onChange={(v) => setTransitionDuration(clipId, v)}
         />
-        {tr.ref.duration > max + 1e-6 && <p className="mt-1 text-xs text-muted">Wirkt nur {seconds(max)} lang – länger geht es mit diesen Clips nicht.</p>}
+        {tr.ref.duration > max + 1e-6 && <p className="mt-1 text-xs text-muted">{t('Wirkt nur {time} lang – länger geht es mit diesen Clips nicht.', { time: seconds(max) })}</p>}
       </div>
       {(frozen.from > 0.05 || frozen.to > 0.05) && (
         <p className="text-xs text-muted" data-transition-frozen>
-          Hinweis: {frozen.from > 0.05 ? `Das alte Video ist ${seconds(frozen.from)} vor dem Übergangsende zu Ende` : `Das neue Video fängt erst ${seconds(frozen.to)} nach Übergangsbeginn an`} – so lange bleibt sein Bild stehen. Kürzer machen oder die Clips etwas trimmen, dann ist es flüssig.
+          {frozen.from > 0.05
+            ? t('Hinweis: Das alte Video ist {time} vor dem Übergangsende zu Ende – so lange bleibt sein Bild stehen. Kürzer machen oder die Clips etwas trimmen, dann ist es flüssig.', { time: seconds(frozen.from) })
+            : t('Hinweis: Das neue Video fängt erst {time} nach Übergangsbeginn an – so lange bleibt sein Bild stehen. Kürzer machen oder die Clips etwas trimmen, dann ist es flüssig.', { time: seconds(frozen.to) })}
         </p>
       )}
       {m ? (
@@ -152,14 +155,14 @@ export function TransitionInspector({ clipId }: { clipId: string }): React.JSX.E
           />
         </div>
       ) : (
-        <p className="text-xs text-danger">Diesen Übergang gibt es in dieser Version nicht – an seiner Stelle ist ein harter Schnitt. Wähle oben einen anderen.</p>
+        <p className="text-xs text-danger">{t('Diesen Übergang gibt es in dieser Version nicht – an seiner Stelle ist ein harter Schnitt. Wähle oben einen anderen.')}</p>
       )}
       <button
         data-action="remove-transition"
         onClick={() => deleteTransition(clipId)}
         className="flex items-center gap-1.5 rounded-control px-2 py-1 text-xs text-muted hover:bg-border hover:text-danger"
       >
-        <Trash2 size={13} /> Übergang entfernen (Entf)
+        <Trash2 size={13} /> {t('Übergang entfernen (Entf)')}
       </button>
     </div>
   )
@@ -175,15 +178,15 @@ export function ClipTransition({ clip }: { clip: MediaClip }): React.JSX.Element
   return (
     <Section
       id="transition"
-      title="Übergang zum nächsten Clip"
+      title={t('Übergang zum nächsten Clip')}
       icon={<ArrowLeftRight size={15} />}
-      info="Weicher Wechsel zwischen diesem und dem nächsten Clip. Geht auch direkt in der Timeline: mit der Maus auf den Schnitt fahren und auf „+“ klicken."
+      info={t('Weicher Wechsel zwischen diesem und dem nächsten Clip. Geht auch direkt in der Timeline: mit der Maus auf den Schnitt fahren und auf „+“ klicken.')}
       data={{ 'data-clip-transition': '' }}
       action={
         !tr ? (
           <span className="relative">
             <SectionButton data-action="add-transition" onClick={() => setPicking(!picking)}>
-              <Plus size={13} /> Hinzufügen
+              <Plus size={13} /> {t('Hinzufügen')}
             </SectionButton>
             {picking && <TransitionPicker className="absolute right-0 top-8" onPick={(id) => addTransition(clip.id, id)} onClose={() => setPicking(false)} />}
           </span>
@@ -200,7 +203,7 @@ export function ClipTransition({ clip }: { clip: MediaClip }): React.JSX.Element
           {m ? m.name : `⚠ ${tr.ref.pluginId}`} · {seconds(tr.ref.duration)} – bearbeiten
         </button>
       ) : (
-        <p className="text-xs text-muted">Noch kein Übergang – harter Schnitt.</p>
+        <p className="text-xs text-muted">{t('Noch kein Übergang – harter Schnitt.')}</p>
       )}
     </Section>
   )

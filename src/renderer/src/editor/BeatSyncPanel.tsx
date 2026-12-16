@@ -7,9 +7,10 @@ import { closeBeatTool, useBeatTool } from './beat-tool'
 import { shownBeatMarks, useBeats } from './beats-store'
 import { useEditor } from './store'
 import { toast } from './toast'
+import { t, tn } from '../i18n'
 
 const PER: BeatsPer[] = [1, 2, 4]
-const beatsWord = (n: number): string => (n === 1 ? '1 Beat' : `${n} Beats`)
+const beatsWord = (n: number): string => (n === 1 ? t('1 Beat') : t('{n} Beats', { n }))
 
 /**
  * Werkzeug „Auf den Beat“: Schnitte auf den nächsten Beat schieben und ausgewählte Clips im Takt
@@ -44,17 +45,19 @@ export function BeatSyncPanel(): React.JSX.Element {
   function applyCuts(): void {
     const ids = picked.length ? picked : null
     let r = cuts
-    useEditor.getState().exec({ label: 'Schnitte auf den Beat', run: (p) => (r = cutsToBeats(p, marks, ids)).project })
+    useEditor.getState().exec({ label: t('Schnitte auf den Beat'), run: (p) => (r = cutsToBeats(p, marks, ids)).project })
     const rest = r.noBeat + r.blocked
-    toast(`${r.moved} ${r.moved === 1 ? 'Schnitt' : 'Schnitte'} auf den Beat geschoben${rest ? `, ${rest} ${rest === 1 ? 'blieb' : 'blieben'} unverändert` : ''}. Rückgängig mit Strg+Z.`)
+    const moved = r.moved === 1 ? t('1 Schnitt auf den Beat geschoben') : t('{n} Schnitte auf den Beat geschoben', { n: r.moved })
+    const kept = rest ? (rest === 1 ? t(', 1 blieb unverändert') : t(', {n} blieben unverändert', { n: rest })) : ''
+    toast(`${moved}${kept}. ${t('Rückgängig mit Strg+Z.')}`)
   }
 
   function applyArrange(): void {
     let r = arranged
-    useEditor.getState().exec({ label: `Clips im Takt (je ${beatsWord(per)})`, run: (p) => (r = arrangeOnBeats(p, marks, picked, per)).project })
+    useEditor.getState().exec({ label: t('Clips im Takt (je {beats})', { beats: beatsWord(per) }), run: (p) => (r = arrangeOnBeats(p, marks, picked, per)).project })
     const n = r.full + r.fewer + r.own
-    const notes = [r.fewer ? `${r.fewer} mit weniger Beats` : '', r.own ? `${r.own} mit eigener Länge` : ''].filter(Boolean).join(', ')
-    toast(`${n} Clips im Takt angeordnet (je ${beatsWord(per)})${notes ? ` – ${notes}` : ''}. Rückgängig mit Strg+Z.`)
+    const notes = [r.fewer ? t('{n} mit weniger Beats', { n: r.fewer }) : '', r.own ? t('{n} mit eigener Länge', { n: r.own }) : ''].filter(Boolean).join(', ')
+    toast(`${t('{n} Clips im Takt angeordnet (je {beats})', { n, beats: beatsWord(per) })}${notes ? ` – ${notes}` : ''}. ${t('Rückgängig mit Strg+Z.')}`)
   }
 
   const btn = 'flex w-full items-center justify-center gap-1.5 rounded-control bg-accent px-3 py-1.5 text-sm text-white hover:bg-accent-hover disabled:opacity-40'
@@ -64,8 +67,8 @@ export function BeatSyncPanel(): React.JSX.Element {
   return (
     <div className="space-y-4" data-beat-tool>
       <div className="flex items-center gap-2 font-medium">
-        <Music2 size={16} className="text-accent" /> Auf den Beat
-        <button className="ml-auto rounded-control p-1 text-muted hover:bg-border" onClick={closeBeatTool} title="Schließen">
+        <Music2 size={16} className="text-accent" /> {t('Auf den Beat')}
+        <button className="ml-auto rounded-control p-1 text-muted hover:bg-border" onClick={closeBeatTool} title={t('Schließen')}>
           <X size={16} />
         </button>
       </div>
@@ -73,53 +76,53 @@ export function BeatSyncPanel(): React.JSX.Element {
       {marks.length === 0 ? (
         <p className="rounded-control bg-surface-2 p-2 text-xs" data-beat-tool-empty>
           {searching && sources.length
-            ? 'Beats werden noch gesucht …'
-            : 'Noch keine Beats: Musik-Clip anklicken → rechts bei „Beats“ auf „Beats finden“ klicken. Dann hierher zurück.'}
+            ? t('Beats werden noch gesucht …')
+            : t('Noch keine Beats: Musik-Clip anklicken → rechts bei „Beats“ auf „Beats finden“ klicken. Dann hierher zurück.')}
         </p>
       ) : (
         <p className="text-xs text-muted">
-          {marks.length} Beats aus {sources.length === 1 ? 'dem Musik-Clip' : `${sources.length} Musik-Clips`}. Die Musik selbst bleibt immer, wo sie ist.
+          {sources.length === 1 ? t('{n} Beats aus dem Musik-Clip.', { n: marks.length }) : t('{n} Beats aus {m} Musik-Clips.', { n: marks.length, m: sources.length })}{' '}
+          {t('Die Musik selbst bleibt immer, wo sie ist.')}
         </p>
       )}
 
       <div className="space-y-2 border-t border-border pt-3">
         <div className="flex items-center gap-1.5 font-medium">
-          <Scissors size={14} /> Schnitte auf den Beat
+          <Scissors size={14} /> {t('Schnitte auf den Beat')}
         </div>
         <p className="text-xs text-muted">
-          Jeder Schnitt rutscht auf den nächsten Beat: Der Clip davor wird etwas länger oder kürzer, der danach genauso – alles andere bleibt, wo es ist.
+          {t('Jeder Schnitt rutscht auf den nächsten Beat: Der Clip davor wird etwas länger oder kürzer, der danach genauso – alles andere bleibt, wo es ist.')}
         </p>
         <p className="text-xs">
-          {picked.length ? `Gilt für die Schnitte an ${picked.length} ausgewählten Clips.` : 'Gilt für alle Schnitte auf den Videospuren (oder vorher Clips auswählen).'}
+          {picked.length ? t('Gilt für die Schnitte an {n} ausgewählten Clips.', { n: picked.length }) : t('Gilt für alle Schnitte auf den Videospuren (oder vorher Clips auswählen).')}
         </p>
         {marks.length > 0 && (
           <p className="rounded-control bg-surface-2 p-2 text-xs" data-beat-cuts-info>
             {cutTotal === 0 ? (
-              'Keine Schnitte gefunden – Clips müssen direkt aneinanderstoßen.'
+              t('Keine Schnitte gefunden – Clips müssen direkt aneinanderstoßen.')
             ) : (
               <>
-                <b>{cuts.moved}</b> werden verschoben · {cuts.onBeat} liegen schon auf dem Beat
-                {cuts.noBeat > 0 && <> · {cuts.noBeat} ohne Beat in der Nähe</>}
-                {cuts.blocked > 0 && <> · {cuts.blocked} gehen nicht (zu wenig Material)</>}
+                {tn('{moved} werden verschoben · {n} liegen schon auf dem Beat', { moved: <b>{cuts.moved}</b>, n: cuts.onBeat })}
+                {cuts.noBeat > 0 && ` · ${t('{n} ohne Beat in der Nähe', { n: cuts.noBeat })}`}
+                {cuts.blocked > 0 && ` · ${t('{n} gehen nicht (zu wenig Material)', { n: cuts.blocked })}`}
               </>
             )}
           </p>
         )}
         <button type="button" data-action="beat-cuts" className={btn} disabled={!cuts.moved} onClick={applyCuts}>
-          <Scissors size={14} /> Schnitte verschieben
+          <Scissors size={14} /> {t('Schnitte verschieben')}
         </button>
       </div>
 
       <div className="space-y-2 border-t border-border pt-3">
         <div className="flex items-center gap-1.5 font-medium">
-          <Rows3 size={14} /> Clips im Takt aneinanderreihen
+          <Rows3 size={14} /> {t('Clips im Takt aneinanderreihen')}
         </div>
         <p className="text-xs text-muted">
-          Die ausgewählten Clips werden ab dem Beat beim ersten Clip lückenlos hintereinandergelegt, jeder so viele Beats lang. Bei 2 und 4 Beats beginnt
-          die Reihe auf einem Taktanfang. Jeder Clip zeigt weiter seinen Anfang.
+          {t('Die ausgewählten Clips werden ab dem Beat beim ersten Clip lückenlos hintereinandergelegt, jeder so viele Beats lang. Bei 2 und 4 Beats beginnt die Reihe auf einem Taktanfang. Jeder Clip zeigt weiter seinen Anfang.')}
         </p>
         <div className="flex items-center justify-between gap-2 text-xs">
-          <span>Jeder Clip</span>
+          <span>{t('Jeder Clip')}</span>
           <div className="flex overflow-hidden rounded-control border border-border text-[11px]">
             {PER.map((n) => (
               <button
@@ -136,25 +139,28 @@ export function BeatSyncPanel(): React.JSX.Element {
           </div>
         </div>
         {!picked.length ? (
-          <p className="text-xs text-muted">Zuerst Clips auswählen: Strg+Klick auf mehrere Clips oder einen Rahmen um sie ziehen.</p>
+          <p className="text-xs text-muted">{t('Zuerst Clips auswählen: Strg+Klick auf mehrere Clips oder einen Rahmen um sie ziehen.')}</p>
         ) : (
           marks.length > 0 && (
             <p className="rounded-control bg-surface-2 p-2 text-xs" data-beat-arrange-info>
               {arrangedCount === 0 ? (
-                'Für diese Clips gibt es keinen passenden Beat (oder sie liegen auf gesperrten Spuren).'
+                t('Für diese Clips gibt es keinen passenden Beat (oder sie liegen auf gesperrten Spuren).')
               ) : (
                 <>
-                  <b>{arrangedCount}</b> Clips, von <span className="font-mono">{formatClock(arranged.from)}</span> bis{' '}
-                  <span className="font-mono">{formatClock(arranged.to)}</span>
-                  {arranged.fewer > 0 && <> · {arranged.fewer} mit weniger Beats (zu wenig Material oder Musik zu Ende)</>}
-                  {arranged.own > 0 && <> · {arranged.own} behalten ihre Länge (kürzer als ein Beat oder nach der Musik)</>}
+                  {tn('{n} Clips, von {from} bis {to}', {
+                    n: <b>{arrangedCount}</b>,
+                    from: <span className="font-mono">{formatClock(arranged.from)}</span>,
+                    to: <span className="font-mono">{formatClock(arranged.to)}</span>
+                  })}
+                  {arranged.fewer > 0 && ` · ${t('{n} mit weniger Beats (zu wenig Material oder Musik zu Ende)', { n: arranged.fewer })}`}
+                  {arranged.own > 0 && ` · ${t('{n} behalten ihre Länge (kürzer als ein Beat oder nach der Musik)', { n: arranged.own })}`}
                 </>
               )}
             </p>
           )
         )}
         <button type="button" data-action="beat-arrange" className={btn} disabled={!picked.length || arranged.project === project} onClick={applyArrange}>
-          <Rows3 size={14} /> Im Takt anordnen
+          <Rows3 size={14} /> {t('Im Takt anordnen')}
         </button>
       </div>
     </div>

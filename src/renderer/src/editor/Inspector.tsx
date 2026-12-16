@@ -23,6 +23,7 @@ import { useLayout, type InspectorTab } from './layout-store'
 import { CheckTile } from '../ui/CheckTile'
 import { InfoTip, Section } from '../ui/Section'
 import { Move, Volume2 } from 'lucide-react'
+import { tr, tx } from '../i18n'
 
 /** Kopf der Eigenschaften: Vorschaubild + Name + Art – oder ein Titel */
 function Head(props: { title: string; sub?: string; thumb?: string | null; tip?: string }): React.JSX.Element {
@@ -41,8 +42,8 @@ function Head(props: { title: string; sub?: string; thumb?: string | null; tip?:
   )
 }
 
-const KIND: Record<string, string> = { video: 'Video', audio: 'Ton', image: 'Bild' }
-const TAB_LABEL: Record<InspectorTab, string> = { bild: 'Bild', effekte: 'Effekte', ton: 'Ton', tempo: 'Tempo' }
+const KIND: Record<string, string> = { video: tx('Video'), audio: tx('Ton'), image: tx('Bild') }
+const TAB_LABEL: Record<InspectorTab, string> = { bild: tx('Bild'), effekte: tx('Effekte'), ton: tx('Ton'), tempo: tx('Tempo') }
 
 /** Eigenschaften des gewählten Clips (oder des Projekts, wenn nichts gewählt ist). */
 export function Inspector(): React.JSX.Element {
@@ -74,24 +75,24 @@ export function Inspector(): React.JSX.Element {
   let head: React.ReactNode
   let body: React.ReactNode
   if (silenceOpen || beatToolOpen) {
-    head = <Head title="Werkzeug" sub={silenceOpen ? 'Stille entfernen' : 'Auf den Beat'} />
+    head = <Head title={tr('Werkzeug')} sub={silenceOpen ? tr('Stille entfernen') : tr('Auf den Beat')} />
     body = silenceOpen ? <SilencePanel /> : <BeatSyncPanel />
   } else if (transitionSel) {
-    head = <Head title="Übergang" sub="zwischen zwei Clips" />
+    head = <Head title={tr('Übergang')} sub={tr('zwischen zwei Clips')} />
     body = <TransitionInspector key={transitionSel} clipId={transitionSel} />
   } else if (textClip) {
-    head = <Head title="Text" sub={`${formatLength(textClip.duration)} lang`} />
+    head = <Head title={tr('Text')} sub={tr('{time} lang', { time: formatLength(textClip.duration) })} />
     body = <TextInspector key={textClip.id} clip={textClip} />
   } else if (effectClip) {
-    head = <Head title="Effekt-Clip" sub="wirkt auf alle Videos darunter" />
+    head = <Head title={tr('Effekt-Clip')} sub={tr('wirkt auf alle Videos darunter')} />
     body = <EffectClipInspector key={effectClip.id} clip={effectClip} />
   } else if (clip && media) {
     head = (
       <Head
         title={media.name}
-        sub={`${KIND[media.kind] ?? 'Clip'} · ${formatLength(clip.duration)} lang`}
+        sub={`${tr(KIND[media.kind] ?? 'Clip')} · ${tr('{time} lang', { time: formatLength(clip.duration) })}`}
         thumb={cache[media.path]?.poster ?? null}
-        tip={`${media.path}\nStart ${formatTimecode(clip.start, fps)} · Länge ${formatTimecode(clip.duration, fps)} · Quelle ab ${formatTimecode(clip.sourceIn, fps)}`}
+        tip={`${media.path}\n${tr('Start {start} · Länge {length} · Quelle ab {source}', { start: formatTimecode(clip.start, fps), length: formatTimecode(clip.duration, fps), source: formatTimecode(clip.sourceIn, fps) })}`}
       />
     )
     body = (
@@ -100,9 +101,9 @@ export function Inspector(): React.JSX.Element {
           <>
             <Section
               id="transform"
-              title="Lage & Größe"
+              title={tr('Lage & Größe')}
               icon={<Move size={15} />}
-              info="Clip im Vorschaubild mit der Maus verschieben, an den Ecken größer/kleiner ziehen. Die Raute ◇ neben einem Regler setzt einen Keyframe am Abspielkopf – zwei Keyframes mit verschiedenen Werten ergeben eine Bewegung (z. B. langsamer Zoom)."
+              info={tr('Clip im Vorschaubild mit der Maus verschieben, an den Ecken größer/kleiner ziehen. Die Raute ◇ neben einem Regler setzt einen Keyframe am Abspielkopf – zwei Keyframes mit verschiedenen Werten ergeben eine Bewegung (z. B. langsamer Zoom).')}
             >
               <TransformFields key={clip.id} clip={clip} hints={false} />
             </Section>
@@ -120,41 +121,41 @@ export function Inspector(): React.JSX.Element {
           <>
             <Section
               id="volume"
-              title="Lautstärke & Blenden"
+              title={tr('Lautstärke & Blenden')}
               icon={<Volume2 size={15} />}
-              info="Doppelklick auf einen Regler setzt ihn zurück. Ein-/Ausblenden: der Ton wird am Anfang/Ende weich lauter bzw. leiser."
+              info={tr('Doppelklick auf einen Regler setzt ihn zurück. Ein-/Ausblenden: der Ton wird am Anfang/Ende weich lauter bzw. leiser.')}
             >
               <div className="flex items-stretch gap-3">
                 <div className="min-w-0 flex-1 space-y-3">
                   <Slider
-                    label="Lautstärke"
+                    label={tr('Lautstärke')}
                     value={clip.volume * 100}
                     min={0}
                     max={200}
                     step={1}
                     unit="%"
                     resetTo={100}
-                    onChange={(v) => exec({ label: 'Lautstärke ändern', mergeKey: `vol:${clip.id}`, run: (p) => updateClipAudio(p, clip.id, { volume: v / 100 }) })}
+                    onChange={(v) => exec({ label: tr('Lautstärke ändern'), mergeKey: `vol:${clip.id}`, run: (p) => updateClipAudio(p, clip.id, { volume: v / 100 }) })}
                   />
                   <Slider
-                    label="Einblenden"
+                    label={tr('Einblenden')}
                     value={clip.fadeIn}
                     min={0}
                     max={Math.min(10, clip.duration)}
                     step={0.1}
                     unit="s"
                     resetTo={0}
-                    onChange={(v) => exec({ label: 'Einblenden ändern', mergeKey: `fin:${clip.id}`, run: (p) => updateClipAudio(p, clip.id, { fadeIn: v }) })}
+                    onChange={(v) => exec({ label: tr('Einblenden ändern'), mergeKey: `fin:${clip.id}`, run: (p) => updateClipAudio(p, clip.id, { fadeIn: v }) })}
                   />
                   <Slider
-                    label="Ausblenden"
+                    label={tr('Ausblenden')}
                     value={clip.fadeOut}
                     min={0}
                     max={Math.min(10, clip.duration)}
                     step={0.1}
                     unit="s"
                     resetTo={0}
-                    onChange={(v) => exec({ label: 'Ausblenden ändern', mergeKey: `fout:${clip.id}`, run: (p) => updateClipAudio(p, clip.id, { fadeOut: v }) })}
+                    onChange={(v) => exec({ label: tr('Ausblenden ändern'), mergeKey: `fout:${clip.id}`, run: (p) => updateClipAudio(p, clip.id, { fadeOut: v }) })}
                   />
                 </div>
                 <StereoMeter />
@@ -167,32 +168,32 @@ export function Inspector(): React.JSX.Element {
       </>
     )
   } else if (selection.length > 1) {
-    head = <Head title={`${selection.length} Clips ausgewählt`} sub="Entf löscht alle, Strg+C kopiert sie" />
+    head = <Head title={tr('{n} Clips ausgewählt', { n: selection.length })} sub={tr('Entf löscht alle, Strg+C kopiert sie')} />
     body = null
   } else {
-    head = <Head title="Kein Clip ausgewählt" sub="Klick in der Timeline auf einen Clip." />
+    head = <Head title={tr('Kein Clip ausgewählt')} sub={tr('Klick in der Timeline auf einen Clip.')} />
     body = (
       <>
         <div className="space-y-2 rounded-tile border border-white/6 bg-white/[0.03] p-3">
           <div className="flex items-center gap-1">
             <div className="min-w-0 flex-1 truncate font-semibold">{project.name}</div>
-            <InfoTip text="Das Bildformat (Quer, Hochkant, Quadrat) stellst du oben über dem Video ein. Wähle einen Clip in der Timeline, um Lage, Effekte, Ton und Tempo einzustellen – oder einen Text, um ihn zu gestalten. Übergänge: mit der Maus auf einen Schnitt zwischen zwei Videos fahren und auf „+“ klicken." />
+            <InfoTip text={tr('Das Bildformat (Quer, Hochkant, Quadrat) stellst du oben über dem Video ein. Wähle einen Clip in der Timeline, um Lage, Effekte, Ton und Tempo einzustellen – oder einen Text, um ihn zu gestalten. Übergänge: mit der Maus auf einen Schnitt zwischen zwei Videos fahren und auf „+“ klicken.')} />
           </div>
           <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-xs text-muted">
-            <span>Größe</span>
+            <span>{tr('Größe')}</span>
             <span className="text-[#c9cfdc] tabular-nums">
               {project.settings.width}×{project.settings.height}
             </span>
-            <span>Bildrate</span>
+            <span>{tr('Bildrate')}</span>
             <span className="text-[#c9cfdc] tabular-nums">{project.settings.fps} fps</span>
-            <span>Medien</span>
+            <span>{tr('Medien')}</span>
             <span className="text-[#c9cfdc] tabular-nums">{project.media.length}</span>
-            <span>Clips</span>
+            <span>{tr('Clips')}</span>
             <span className="text-[#c9cfdc] tabular-nums">{project.clips.length}</span>
           </div>
         </div>
         <FillAllButton />
-        <CheckTile on={useProxies} onChange={(on) => useEditor.getState().setUseProxies(on)} label="Proxys für die Vorschau benutzen" hint="Lange Videos laufen damit flüssiger" />
+        <CheckTile on={useProxies} onChange={(on) => useEditor.getState().setUseProxies(on)} label={tr('Proxys für die Vorschau benutzen')} hint={tr('Lange Videos laufen damit flüssiger')} />
       </>
     )
   }
@@ -202,10 +203,10 @@ export function Inspector(): React.JSX.Element {
       {head}
       {tabs.length > 1 && !allTabs && (
         <Segmented
-          aria-label="Eigenschaften"
+          aria-label={tr('Eigenschaften')}
           value={tab}
           onChange={(t) => useLayout.setState({ inspectorTab: t })}
-          options={tabs.map((t) => ({ value: t, label: TAB_LABEL[t], data: { 'data-inspector-tab': t } }))}
+          options={tabs.map((t) => ({ value: t, label: tr(TAB_LABEL[t]), data: { 'data-inspector-tab': t } }))}
         />
       )}
       <div key={clip ? `${clip.id}:${tab}` : undefined} className="min-h-0 flex-1 space-y-2.5 overflow-y-auto pr-1 pb-2 text-sm">

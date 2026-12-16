@@ -33,7 +33,8 @@ import {
   setTrackFlag,
   trackAccepts,
   trimClipEnd,
-  trimClipStart
+  trimClipStart,
+  trackDisplayName
 } from '@shared/project/timeline'
 import type { Clip, Project } from '@shared/project/types'
 import { closeBeatTool, openBeatTool, useBeatTool } from '../editor/beat-tool'
@@ -46,6 +47,7 @@ import { drawRuler, drawTracks, setImageLoadedCallback, type DrawState } from '.
 import { BADGE_PX, badgeAt, cutBadges, cutNear, hitTest, keyframeMarkAt, keyframeMarks, layoutTracks, RULER_HEIGHT, rowAtY, timeToX, totalTracksHeight, xToTime, zoomAround, type CutBadge } from './geometry'
 import { keyframeTimes, moveKeyframes } from '@shared/project/keyframes'
 import { snapToFrame } from '@shared/time'
+import { tr } from '../i18n'
 
 const HEADER_WIDTH = 124
 /** Dauer der Timeline-Animationen (gleiten/aufblitzen) und des Ausblendens gelöschter Clips */
@@ -242,7 +244,7 @@ export function Timeline(): React.JSX.Element {
     const key = keyframeMarkAt(keyframeMarks(project, rows, view, width), x, y)
     if (key) {
       ed().selectKeyframe(key.clipId, key.time)
-      return contextMenu(e, [{ label: 'Keyframe entfernen', icon: Trash2, danger: true, disabled: key.locked, run: () => runCommand('delete') }])
+      return contextMenu(e, [{ label: tr('Keyframe entfernen'), icon: Trash2, danger: true, disabled: key.locked, run: () => runCommand('delete') }])
     }
     const badge = clickableBadge(x, y)
     if (badge?.has && !badge.locked) return transitionMenu(e, badge.clipId)
@@ -379,7 +381,7 @@ export function Timeline(): React.JSX.Element {
     if (d?.kind === 'keyframe') {
       if (d.moved && Math.abs(d.to - d.time) > 1e-9) {
         const { clipId, time, to } = d
-        ed().exec({ label: 'Keyframe verschieben', run: (p) => moveKeyframes(p, clipId, time, to) })
+        ed().exec({ label: tr('Keyframe verschieben'), run: (p) => moveKeyframes(p, clipId, time, to) })
         ed().selectKeyframe(clipId, to)
       }
       setPreview(null)
@@ -391,11 +393,11 @@ export function Timeline(): React.JSX.Element {
       if (after) {
         const id = d.clip.id
         if (d.kind === 'move') {
-          ed().exec({ label: 'Clip verschieben', run: (p) => moveClip(p, id, after.start, after.trackId) })
+          ed().exec({ label: tr('Clip verschieben'), run: (p) => moveClip(p, id, after.start, after.trackId) })
         } else if (d.edge === 'start') {
-          ed().exec({ label: 'Clip trimmen', run: (p) => trimClipStart(p, id, after.start) })
+          ed().exec({ label: tr('Clip trimmen'), run: (p) => trimClipStart(p, id, after.start) })
         } else {
-          ed().exec({ label: 'Clip trimmen', run: (p) => trimClipEnd(p, id, clipEnd(after)) })
+          ed().exec({ label: tr('Clip trimmen'), run: (p) => trimClipEnd(p, id, clipEnd(after)) })
         }
       }
     }
@@ -543,9 +545,9 @@ export function Timeline(): React.JSX.Element {
 
   // ------------------------------------------------------------ Darstellung
   const toggleSetting = (key: 'snapping' | 'autoCloseGaps'): void =>
-    ed().exec({ label: key === 'snapping' ? 'Magnet umschalten' : 'Lücken schließen umschalten', run: (p) => ({ ...p, settings: { ...p.settings, [key]: !p.settings[key] } }) })
+    ed().exec({ label: key === 'snapping' ? tr('Magnet umschalten') : tr('Lücken schließen umschalten'), run: (p) => ({ ...p, settings: { ...p.settings, [key]: !p.settings[key] } }) })
   const flag = (trackId: string, f: 'muted' | 'locked' | 'hidden', v: boolean): void =>
-    ed().exec({ label: 'Spur ändern', run: (p) => setTrackFlag(p, trackId, f, v) })
+    ed().exec({ label: tr('Spur ändern'), run: (p) => setTrackFlag(p, trackId, f, v) })
 
   // Werkzeugleiste: Knöpfe mit Text (keine Rätsel-Symbole); Schalter zeigen ihren Zustand im Namen
   const tool =
@@ -561,35 +563,35 @@ export function Timeline(): React.JSX.Element {
   return (
     <div ref={timelineRef} className="flex h-full min-h-0 flex-col gap-[var(--timeline-gap)]">
       <div data-timeline-toolbar className="no-scrollbar flex h-11 shrink-0 items-center gap-1.5 overflow-x-auto">
-        <button className={tool} onClick={() => runCommand('split')} title="Clip am Abspielkopf teilen (S)" data-action="split">
-          Teilen
+        <button className={tool} onClick={() => runCommand('split')} title={tr('Clip am Abspielkopf teilen (S)')} data-action="split">
+          {tr('Teilen')}
         </button>
-        <button disabled={!canDelete} className={`${tool} text-[#ff8a9b] hover:text-[#ffb0bc] disabled:pointer-events-none disabled:text-dim`} onClick={() => runCommand('delete')} title="Auswahl löschen (Entf)" data-action="delete-selection">
-          Löschen
+        <button disabled={!canDelete} className={`${tool} text-[#ff8a9b] hover:text-[#ffb0bc] disabled:pointer-events-none disabled:text-dim`} onClick={() => runCommand('delete')} title={tr('Auswahl löschen (Entf)')} data-action="delete-selection">
+          {tr('Löschen')}
         </button>
         {sep}
         <button
           className={sw(project.settings.snapping)}
           aria-pressed={project.settings.snapping}
           onClick={() => toggleSetting('snapping')}
-          title="Magnet: Clips rasten an Kanten, Abspielkopf und Markern ein (N). Alt gedrückt halten = aus"
+          title={tr('Magnet: Clips rasten an Kanten, Abspielkopf und Markern ein (N). Alt gedrückt halten = aus')}
         >
-          {project.settings.snapping ? 'Magnet an' : 'Magnet aus'}
+          {project.settings.snapping ? tr('Magnet an') : tr('Magnet aus')}
         </button>
         <button
           key={gapFlash}
           className={`${sw(project.settings.autoCloseGaps)} ${gapFlash ? 'animate-[veyra-glow_0.8s_var(--ease-veyra)]' : ''}`}
           aria-pressed={project.settings.autoCloseGaps}
           onClick={() => toggleSetting('autoCloseGaps')}
-          title="Beim Löschen rücken nachfolgende Clips nach"
+          title={tr('Beim Löschen rücken nachfolgende Clips nach')}
           data-action="auto-close-gaps"
         >
-          {project.settings.autoCloseGaps ? 'Lücken schließen an' : 'Lücken schließen aus'}
+          {project.settings.autoCloseGaps ? tr('Lücken schließen an') : tr('Lücken schließen aus')}
         </button>
         {sep}
         <div className="relative shrink-0">
-          <button data-action="add-effect-clip" className={`${tool} ${pickEffect ? 'bg-accent/16 text-accent-hover' : ''}`} onClick={() => setPickEffect(!pickEffect)} title="Effekt-Clip am Abspielkopf einfügen: wirkt auf alle Videos darunter">
-            + Effekt
+          <button data-action="add-effect-clip" className={`${tool} ${pickEffect ? 'bg-accent/16 text-accent-hover' : ''}`} onClick={() => setPickEffect(!pickEffect)} title={tr('Effekt-Clip am Abspielkopf einfügen: wirkt auf alle Videos darunter')}>
+            {tr('+ Effekt')}
           </button>
           {pickEffect && <EffectPicker className="fixed z-40 mt-1" onPick={(id) => addEffectClip(id)} onClose={() => setPickEffect(false)} />}
         </div>
@@ -616,36 +618,36 @@ export function Timeline(): React.JSX.Element {
               closeBeatTool()
               openSilenceTool()
             }}
-            title="Pausen finden und herausschneiden"
+            title={tr('Pausen finden und herausschneiden')}
           >
-            Stille entfernen
+            {tr('Stille entfernen')}
           </button>
           <button
             data-action="beat-tool"
             className={`${moreItem} ${beatToolOpen ? 'bg-accent/16 text-accent-hover' : ''}`}
             onClick={() => (beatToolOpen ? closeBeatTool() : openBeatTool())}
-            title="Schnitte und Clips automatisch auf die Beats der Musik legen"
+            title={tr('Schnitte und Clips automatisch auf die Beats der Musik legen')}
           >
-            Auf den Beat schneiden
+            {tr('Auf den Beat schneiden')}
           </button>
           <div className="my-1 border-t border-white/10" />
-          <button className={moreItem} onClick={() => ed().exec({ label: 'Videospur hinzufügen', run: (p) => addTrack(p, 'video') })} title="Videospur hinzufügen">
-            Videospur hinzufügen
+          <button className={moreItem} onClick={() => ed().exec({ label: tr('Videospur hinzufügen'), run: (p) => addTrack(p, 'video') })} title={tr('Videospur hinzufügen')}>
+            {tr('Videospur hinzufügen')}
           </button>
-          <button className={moreItem} onClick={() => ed().exec({ label: 'Tonspur hinzufügen', run: (p) => addTrack(p, 'audio') })} title="Tonspur hinzufügen">
-            Tonspur hinzufügen
+          <button className={moreItem} onClick={() => ed().exec({ label: tr('Tonspur hinzufügen'), run: (p) => addTrack(p, 'audio') })} title={tr('Tonspur hinzufügen')}>
+            {tr('Tonspur hinzufügen')}
           </button>
         </div>
         <div className="min-w-4 flex-1" />
-        <label className="flex shrink-0 items-center gap-2.5 text-xs text-muted" title="Zoom (Strg + Mausrad, + und -)">
-          Zoom
+        <label className="flex shrink-0 items-center gap-2.5 text-xs text-muted" title={tr('Zoom (Strg + Mausrad, + und -)')}>
+          {tr('Zoom')}
           <Range
             className="w-[140px]"
             min={Math.log(MIN_PX_PER_SEC)}
             max={Math.log(MAX_PX_PER_SEC)}
             step={0.01}
             value={Math.log(pxPerSec)}
-            onContextMenu={(e) => rangeMenu(e, 'Zoom (Pixel pro Sekunde)', pxPerSec, MIN_PX_PER_SEC, MAX_PX_PER_SEC, 0.01, 100, (v) => {
+            onContextMenu={(e) => rangeMenu(e, tr('Zoom (Pixel pro Sekunde)'), pxPerSec, MIN_PX_PER_SEC, MAX_PX_PER_SEC, 0.01, 100, (v) => {
               const next = zoomAround(view, timeToX(ed().playhead, view), v / pxPerSec, MIN_PX_PER_SEC, MAX_PX_PER_SEC)
               ed().setView(next.pxPerSec, next.scrollTime)
             })}
@@ -655,8 +657,8 @@ export function Timeline(): React.JSX.Element {
             }}
           />
         </label>
-        <button className={tool} onClick={() => fitView()} title="Ganzes Projekt zeigen (Z)">
-          Alles zeigen
+        <button className={tool} onClick={() => fitView()} title={tr('Ganzes Projekt zeigen (Z)')}>
+          {tr('Alles zeigen')}
         </button>
       </div>
 
@@ -684,14 +686,14 @@ export function Timeline(): React.JSX.Element {
         <div style={{ width: HEADER_WIDTH }} className="relative shrink-0">
           {rows.map((r) => (
             <div key={r.track.id} onContextMenu={(e) => trackMenu(e, r.track)} style={{ top: r.y, height: r.height }} className="group absolute inset-x-0 flex items-center gap-0.5 pr-2.5 pl-1 text-xs">
-              <span className="flex-1 truncate text-muted group-hover:text-text">{r.track.name}</span>
+              <span className="flex-1 truncate text-muted group-hover:text-text">{trackDisplayName(r.track.name)}</span>
               {r.track.kind !== 'audio' && (
-                <IconToggle active={r.track.hidden} onClick={() => flag(r.track.id, 'hidden', !r.track.hidden)} title="Ausblenden" on={<EyeOff size={14} />} off={<Eye size={14} />} />
+                <IconToggle active={r.track.hidden} onClick={() => flag(r.track.id, 'hidden', !r.track.hidden)} title={tr('Ausblenden')} on={<EyeOff size={14} />} off={<Eye size={14} />} />
               )}
               {(r.track.kind === 'video' || r.track.kind === 'audio') && (
-                <IconToggle active={r.track.muted} onClick={() => flag(r.track.id, 'muted', !r.track.muted)} title="Stumm" on={<VolumeX size={14} />} off={<Volume2 size={14} />} />
+                <IconToggle active={r.track.muted} onClick={() => flag(r.track.id, 'muted', !r.track.muted)} title={tr('Stumm')} on={<VolumeX size={14} />} off={<Volume2 size={14} />} />
               )}
-              <IconToggle active={r.track.locked} onClick={() => flag(r.track.id, 'locked', !r.track.locked)} title="Sperren" on={<Lock size={14} />} off={<LockOpen size={14} />} />
+              <IconToggle active={r.track.locked} onClick={() => flag(r.track.id, 'locked', !r.track.locked)} title={tr('Sperren')} on={<Lock size={14} />} off={<LockOpen size={14} />} />
             </div>
           ))}
           <div style={{ height: tracksHeight }} />

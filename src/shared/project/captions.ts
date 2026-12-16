@@ -6,6 +6,7 @@ import { newId } from './factory'
 import { createTextClip } from './text'
 import { addTrackWithId, clampEffects, clipEnd, clipsOnTrack, getClip, getTrack, trimClipEnd, trimClipStart } from './timeline'
 import type { Project, TextClip } from './types'
+import { tx } from '../i18n'
 
 /**
  * Untertitel = Text-Clips auf einer Untertitel-Spur, mit Wörtern + Zeiten (`TextClip.words`).
@@ -14,9 +15,9 @@ import type { Project, TextClip } from './types'
  */
 
 export const CAPTION_LENGTHS = {
-  short: { name: 'Kurz (1–3 Wörter)', maxChars: 16, maxDuration: 2.5 },
-  medium: { name: 'Mittel', maxChars: 32, maxDuration: 4.5 },
-  long: { name: 'Lang (ganze Sätze)', maxChars: 42, maxDuration: 6 }
+  short: { name: tx('Kurz (1–3 Wörter)'), maxChars: 16, maxDuration: 2.5 },
+  medium: { name: tx('Mittel'), maxChars: 32, maxDuration: 4.5 },
+  long: { name: tx('Lang (ganze Sätze)'), maxChars: 42, maxDuration: 6 }
 } as const
 export type CaptionLength = keyof typeof CAPTION_LENGTHS
 

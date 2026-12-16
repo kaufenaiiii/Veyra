@@ -14,6 +14,7 @@ import { showView } from '../app-view'
 import { warmUp } from '../preview/media-cache'
 import { setFormat, type FormatId } from '@shared/project/format'
 import { adoptFirstVideo, createNewProject, createProjectFromMedia, type NewProjectOptions } from '@shared/project/new-project'
+import { tr } from '../i18n'
 
 /**
  * Zentraler Zustand des Editors (Zustand-Store).
@@ -119,7 +120,7 @@ export const useEditor = create<EditorState>((set, get) => {
   async function confirmDiscard(): Promise<boolean> {
     if (!history.isDirty) return true
     // eslint-disable-next-line no-alert
-    return window.confirm('Das aktuelle Projekt hat ungespeicherte Änderungen. Trotzdem fortfahren?')
+    return window.confirm(tr('Das aktuelle Projekt hat ungespeicherte Änderungen. Trotzdem fortfahren?'))
   }
 
   return {
@@ -155,7 +156,7 @@ export const useEditor = create<EditorState>((set, get) => {
       if (history.undo()) {
         sync()
         playback?.projectChanged()
-        toast(`Rückgängig: ${label}`)
+        toast(tr('Rückgängig: {action}', { action: label ?? '' }))
       }
     },
     redo() {
@@ -232,11 +233,11 @@ export const useEditor = create<EditorState>((set, get) => {
       try {
         const { project, missing } = await window.veyra.projectOpen(path)
         get().loadProject(project, path)
-        if (missing.length) toast(`${missing.length} Mediendatei(en) nicht gefunden: ${missing.map((m) => m.name).join(', ')}`, 'error')
-        else toast(`Projekt geöffnet: ${project.name}`)
+        if (missing.length) toast(tr('{n} Mediendatei(en) nicht gefunden: {names}', { n: missing.length, names: missing.map((m) => m.name).join(', ') }), 'error')
+        else toast(tr('Projekt geöffnet: {name}', { name: project.name }))
         return true
       } catch (err) {
-        toast(`Projekt konnte nicht geöffnet werden: ${errorText(err)}`, 'error')
+        toast(tr('Projekt konnte nicht geöffnet werden: {error}', { error: errorText(err) }), 'error')
         return false
       }
     },
@@ -248,10 +249,10 @@ export const useEditor = create<EditorState>((set, get) => {
         await window.veyra.projectSave(filePath, history.state)
         history.markSaved()
         sync()
-        toast('Gespeichert')
+        toast(tr('Gespeichert'))
         return true
       } catch (err) {
-        toast(`Speichern fehlgeschlagen: ${errorText(err)}`, 'error')
+        toast(tr('Speichern fehlgeschlagen: {error}', { error: errorText(err) }), 'error')
         return false
       }
     },
@@ -260,7 +261,7 @@ export const useEditor = create<EditorState>((set, get) => {
       const path = await window.veyra.projectPickSave(history.state.name)
       if (!path) return false
       const name = path.split('\\').pop()!.replace(/\.veyra$/i, '')
-      history.execute({ label: 'Projekt umbenennen', run: (p) => (p.name === name ? p : { ...p, name }) })
+      history.execute({ label: tr('Projekt umbenennen'), run: (p) => (p.name === name ? p : { ...p, name }) })
       set({ filePath: path })
       return get().save()
     },
@@ -270,7 +271,7 @@ export const useEditor = create<EditorState>((set, get) => {
       set({ rate: 0 })
       history.reset(p)
       set({ filePath, selection: [], transitionSel: null, keyframeSel: null, playhead: 0, scrollTime: 0, dirty: false })
-      if (markDirty) history.execute({ label: 'Wiederhergestellt', run: (x) => ({ ...x }) })
+      if (markDirty) history.execute({ label: tr('Wiederhergestellt'), run: (x) => ({ ...x }) })
       sync()
       window.veyra.setDirty(history.isDirty)
       // Zwischenspeicher-Infos laden und fehlende Vorschaubilder/Proxys erzeugen
@@ -289,10 +290,10 @@ export const useEditor = create<EditorState>((set, get) => {
       const known = new Map(history.state.media.map((m) => [mediaKey(m), m]))
       const fresh = items.filter((m) => !known.has(mediaKey(m)))
       if (fresh.length) {
-        get().exec({ label: 'Medien importieren', run: (p) => addMedia(p, fresh) })
+        get().exec({ label: tr('Medien importieren'), run: (p) => addMedia(p, fresh) })
         void window.veyra.mediaPrepare(fresh)
         for (const m of fresh) void get().refreshCache(m.path)
-        toast(`${fresh.length} Datei(en) importiert`)
+        toast(tr('{n} Datei(en) importiert', { n: fresh.length }))
       }
       if (target) {
         let time = target.time
@@ -315,9 +316,9 @@ export const useEditor = create<EditorState>((set, get) => {
         const candidates = p.tracks.filter((t) => trackAccepts(t.kind, media) && !t.locked)
         track = media.kind === 'audio' ? candidates[0] : candidates[candidates.length - 1]
       }
-      if (!track) return toast('Keine passende Spur frei (gesperrt?)', 'error')
+      if (!track) return toast(tr('Keine passende Spur frei (gesperrt?)'), 'error')
       const start = time ?? clipsOnTrack(p, track.id).reduce((end, c) => Math.max(end, clipEnd(c)), 0)
-      get().exec({ label: 'Clip einfügen', run: (x) => addClip(x, createClip(media, track.id, start)) })
+      get().exec({ label: tr('Clip einfügen'), run: (x) => addClip(x, createClip(media, track.id, start)) })
       warmMedia(media)
       if (history.state.clips.length === 1) fitView()
     },
@@ -413,15 +414,15 @@ window.veyra.onSaveAndClose(async () => {
 window.veyra.onCloseAsk(async (kind) => {
   if (askOpen()) return
   if (kind === 'export') {
-    const i = await ask('Export läuft noch', 'Wenn du Veyra jetzt schließt, wird der Export abgebrochen.', [{ label: 'Abbrechen und schließen', variant: 'danger', left: true }, { label: 'Weiter exportieren', variant: 'primary' }], createElement(Clapperboard, { size: 22 }), 1)
+    const i = await ask(tr('Export läuft noch'), tr('Wenn du Veyra jetzt schließt, wird der Export abgebrochen.'), [{ label: tr('Abbrechen und schließen'), variant: 'danger', left: true }, { label: tr('Weiter exportieren'), variant: 'primary' }], createElement(Clapperboard, { size: 22 }), 1)
     if (i === 0) await window.veyra.closeConfirmExport()
     return
   }
   const name = useEditor.getState().project.name
   const i = await ask(
-    `Änderungen an „${name}“ speichern?`,
-    'Wenn du nicht speicherst, gehen deine letzten Änderungen verloren.',
-    [{ label: 'Nicht speichern', variant: 'danger', left: true }, { label: 'Abbrechen' }, { label: 'Speichern', variant: 'primary' }],
+    tr('Änderungen an „{name}“ speichern?', { name }),
+    tr('Wenn du nicht speicherst, gehen deine letzten Änderungen verloren.'),
+    [{ label: tr('Nicht speichern'), variant: 'danger', left: true }, { label: tr('Abbrechen') }, { label: tr('Speichern'), variant: 'primary' }],
     createElement(Save, { size: 22 }),
     1
   )

@@ -8,6 +8,7 @@ import { useRef } from 'react'
 import { clampPanel, LAYOUT_PRESETS, MIN_PREVIEW, PANEL_LIMITS, type PanelSizes } from '@shared/layout'
 import { closeTip, endDrag, setPanel, useLayout } from './layout-store'
 import { Button } from '../ui/Button'
+import { t } from '../i18n'
 
 /** Der Editor: Medien | Vorschau | Eigenschaften, darunter die Timeline – alle Grenzen verschiebbar. */
 // Tastenkürzel, Menü-Befehle, Wiederherstellen und Meldungen hängen am ganzen Fenster (App.tsx),
@@ -34,19 +35,19 @@ export function Editor(): React.JSX.Element {
         transition: dragging ? 'none' : `grid-template-columns .6s ${ease}, grid-template-rows .6s ${ease}`
       }}
     >
-      <section aria-label="Bibliothek" className={side(left)} inert={left < 60}>
+      <section aria-label={t('Bibliothek')} className={side(left)} inert={left < 60}>
         <Library />
       </section>
-      <Splitter which="left" grid={grid} label="Breite der Bibliothek ändern" />
-      <section data-preview-panel aria-label="Vorschau" className="min-h-0 min-w-0">
+      <Splitter which="left" grid={grid} label={t('Breite der Bibliothek ändern')} />
+      <section data-preview-panel aria-label={t('Vorschau')} className="min-h-0 min-w-0">
         <Preview />
       </section>
-      <Splitter which="right" grid={grid} label="Breite der Eigenschaften ändern" />
-      <section aria-label="Eigenschaften" className={side(right)} inert={right < 60}>
+      <Splitter which="right" grid={grid} label={t('Breite der Eigenschaften ändern')} />
+      <section aria-label={t('Eigenschaften')} className={side(right)} inert={right < 60}>
         <Inspector />
       </section>
-      <Splitter which="tl" grid={grid} label="Höhe der Timeline ändern" />
-      <section aria-label="Timeline" className="col-span-5 min-h-0 min-w-0">
+      <Splitter which="tl" grid={grid} label={t('Höhe der Timeline ändern')} />
+      <section aria-label={t('Timeline')} className="col-span-5 min-h-0 min-w-0">
         <Timeline />
       </section>
       {tip && <LayoutTip left={left} />}
@@ -117,12 +118,12 @@ function Splitter({ which, grid, label }: { which: keyof PanelSizes; grid: React
 function LayoutTip({ left }: { left: number }): React.JSX.Element {
   return (
     <div role="status" data-layout-tip className="glass animate-pop absolute top-[30%] z-20 flex w-[250px] flex-col gap-2.5 rounded-panel px-4 py-3.5" style={{ left: left + 26, animationDelay: '1.2s' }}>
-      <span className="text-[13px] font-semibold">Alles lässt sich verschieben</span>
+      <span className="text-[13px] font-semibold">{t('Alles lässt sich verschieben')}</span>
       <span className="text-xs leading-normal text-[#b4bbcb]">
-        Fahr mit der Maus in die Lücke zwischen zwei Bereichen. Dort erscheint ein kleiner Griff: einfach ziehen. Fertige Aufteilungen findest du oben unter „Layout“.
+        {t('Fahr mit der Maus in die Lücke zwischen zwei Bereichen. Dort erscheint ein kleiner Griff: einfach ziehen. Fertige Aufteilungen findest du oben unter „Layout“.')}
       </span>
       <Button variant="primary" size="sm" className="self-end" onClick={closeTip}>
-        Verstanden
+        {t('Verstanden')}
       </Button>
     </div>
   )

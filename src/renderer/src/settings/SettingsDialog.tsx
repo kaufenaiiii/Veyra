@@ -251,7 +251,7 @@ function SettingsBody({ inline = false }: { inline?: boolean }): React.JSX.Eleme
               return (
                 <div key={m.id} data-model-row={m.id} className="flex items-center gap-3 px-3 py-2">
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm">{m.name}</div>
+                    <div className="truncate text-sm">{t(m.name)}</div>
                     {busy && <div className="truncate text-xs text-muted">{t('Wird gerade benutzt: {job}', { job: busy.label })}</div>}
                   </div>
                   <span className="w-20 text-right font-mono text-xs text-muted">{formatSize(m.size)}</span>

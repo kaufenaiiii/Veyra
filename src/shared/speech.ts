@@ -51,7 +51,7 @@ export const WHISPER_MODELS: readonly WhisperModel[] = [
   {
     id: 'base',
     name: tx('Schnell'),
-    detail: 'Flott, aber mehr Fehler bei Deutsch.',
+    detail: tx('Flott, aber mehr Fehler bei Deutsch.'),
     file: 'ggml-base-q5_1.bin',
     url: `${HF}/ggml-base-q5_1.bin`,
     sha256: '422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898',
@@ -61,7 +61,7 @@ export const WHISPER_MODELS: readonly WhisperModel[] = [
   {
     id: 'small',
     name: tx('Ausgewogen'),
-    detail: 'Mittlere Größe und Genauigkeit.',
+    detail: tx('Mittlere Größe und Genauigkeit.'),
     file: 'ggml-small-q5_1.bin',
     url: `${HF}/ggml-small-q5_1.bin`,
     sha256: 'ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb',
@@ -71,7 +71,7 @@ export const WHISPER_MODELS: readonly WhisperModel[] = [
   {
     id: 'large-v3-turbo',
     name: tx('Genau'),
-    detail: 'Beste Erkennung für Deutsch. Empfohlen.',
+    detail: tx('Beste Erkennung für Deutsch. Empfohlen.'),
     file: 'ggml-large-v3-turbo-q5_0.bin',
     url: `${HF}/ggml-large-v3-turbo-q5_0.bin`,
     sha256: '394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2',

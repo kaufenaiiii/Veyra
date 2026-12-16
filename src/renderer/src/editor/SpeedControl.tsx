@@ -12,6 +12,7 @@ import { clipEnd } from '@shared/project/timeline'
 import type { MediaClip, SpeedPoint } from '@shared/project/types'
 import { useEditor } from './store'
 import { toast } from './toast'
+import { t } from '../i18n'
 
 const PRESETS = [0.25, 0.5, 1, 1.5, 2, 4]
 
@@ -20,17 +21,17 @@ export function changeSpeed(clipId: string, speed: number): void {
   const s = useEditor.getState()
   const clip = s.project.clips.find((c) => c.id === clipId)
   if (!clip) return
-  if (!canChangeSpeed(s.project, clip)) return toast('Die Spur ist gesperrt – erst entsperren.')
+  if (!canChangeSpeed(s.project, clip)) return toast(t('Die Spur ist gesperrt – erst entsperren.'))
   const v = sanitizeSpeed(speed)
   s.exec({ label: `Geschwindigkeit ${formatSpeed(v)}`, run: (p) => setClipSpeed(p, clipId, v) })
 }
 
 /** Kurve setzen (oder mit null entfernen) – ein Rückgängig-Schritt. */
-export function changeRamp(clipId: string, points: SpeedPoint[] | null, label = 'Geschwindigkeits-Kurve ändern'): void {
+export function changeRamp(clipId: string, points: SpeedPoint[] | null, label = t('Geschwindigkeits-Kurve ändern')): void {
   const s = useEditor.getState()
   const clip = s.project.clips.find((c) => c.id === clipId)
   if (!clip) return
-  if (!canChangeSpeed(s.project, clip)) return toast('Die Spur ist gesperrt – erst entsperren.')
+  if (!canChangeSpeed(s.project, clip)) return toast(t('Die Spur ist gesperrt – erst entsperren.'))
   s.exec({ label, run: (p) => setClipRamp(p, clipId, points) })
 }
 
@@ -39,8 +40,8 @@ export function applyRamp(clipId: string, preset: RampPreset): void {
   const s = useEditor.getState()
   const clip = s.project.clips.find((c) => c.id === clipId)
   if (!clip) return
-  if (!canChangeSpeed(s.project, clip)) return toast('Die Spur ist gesperrt – erst entsperren.')
-  s.exec({ label: `Speed-Ramp „${preset.name}“`, run: (p) => applyRampPreset(p, clipId, preset.id) })
+  if (!canChangeSpeed(s.project, clip)) return toast(t('Die Spur ist gesperrt – erst entsperren.'))
+  s.exec({ label: t('Tempo-Kurve „{name}“', { name: t(preset.name) }), run: (p) => applyRampPreset(p, clipId, preset.id) })
 }
 
 // Regler logarithmisch: 1× in der Mitte, 0,1× ganz links, 10× ganz rechts
@@ -51,15 +52,15 @@ const fromSlider = (u: number): number => niceSpeed(10 ** u)
 export function SpeedControl({ clip }: { clip: MediaClip }): React.JSX.Element {
   const [mode, setMode] = useState<'gleich' | 'kurve'>(rampOf(clip) ? 'kurve' : 'gleich')
   return (
-    <Section id="speed" title="Geschwindigkeit" icon={<Gauge size={15} />} info="Gleichmäßig: der ganze Clip schneller oder langsamer, der Ton bleibt in der Tonhöhe. Kurve: Tempo ändert sich im Clip (z. B. langsam, dann schnell).">
+    <Section id="speed" title={t('Geschwindigkeit')} icon={<Gauge size={15} />} info={t('Gleichmäßig: der ganze Clip schneller oder langsamer, der Ton bleibt in der Tonhöhe. Kurve: Tempo ändert sich im Clip (z. B. langsam, dann schnell).')}>
       <Segmented
         size="sm"
-        aria-label="Art der Geschwindigkeit"
+        aria-label={t('Art der Geschwindigkeit')}
         value={mode}
         onChange={setMode}
         options={[
-          { value: 'gleich', label: 'Gleichmäßig', data: { 'data-speed-mode': 'gleich' } },
-          { value: 'kurve', label: 'Kurve', data: { 'data-speed-mode': 'kurve' } }
+          { value: 'gleich', label: t('Gleichmäßig'), data: { 'data-speed-mode': 'gleich' } },
+          { value: 'kurve', label: t('Kurve'), data: { 'data-speed-mode': 'kurve' } }
         ]}
       />
       {mode === 'gleich' ? <SteadySpeed clip={clip} /> : <RampPanel clip={clip} />}
@@ -92,12 +93,12 @@ function SteadySpeed({ clip }: { clip: MediaClip }): React.JSX.Element {
   return (
     <div className="space-y-2" data-speed={shown}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs text-muted">{ramped ? 'Kurve aktiv – Wert wählen ersetzt sie' : 'Ganzer Clip gleich schnell'}</span>
+        <span className="text-xs text-muted">{ramped ? t('Kurve aktiv – Wert wählen ersetzt sie') : t('Ganzer Clip gleich schnell')}</span>
         <input
           type="text"
           data-speed-input
           disabled={!usable}
-          aria-label="Geschwindigkeit eingeben"
+          aria-label={t('Geschwindigkeit eingeben')}
           title={`${formatSpeed(MIN_SPEED)} bis ${formatSpeed(MAX_SPEED)} – eintippen und Enter`}
           value={typed ?? formatSpeed(shown)}
           onFocus={(e) => {
@@ -118,11 +119,11 @@ function SteadySpeed({ clip }: { clip: MediaClip }): React.JSX.Element {
         />
       </div>
       <Range
-        onContextMenu={(e) => rangeMenu(e, 'Geschwindigkeit (×)', shown, MIN_SPEED, MAX_SPEED, 0.01, 1, (v) => changeSpeed(clip.id, v))}
+        onContextMenu={(e) => rangeMenu(e, t('Geschwindigkeit (×)'), shown, MIN_SPEED, MAX_SPEED, 0.01, 1, (v) => changeSpeed(clip.id, v))}
         data-speed-slider
         disabled={!usable}
-        aria-label="Geschwindigkeit"
-        title="Doppelklick: zurück auf 1×"
+        aria-label={t('Geschwindigkeit')}
+        title={t('Doppelklick: zurück auf 1×')}
         className="w-full"
         min={toSlider(MIN_SPEED)}
         max={toSlider(MAX_SPEED)}
@@ -161,8 +162,8 @@ function SteadySpeed({ clip }: { clip: MediaClip }): React.JSX.Element {
         })}
       </div>
       <p className="text-xs text-muted" data-speed-length>
-        Länge: {formatTimecode(draft !== null ? durationAtSpeed(project, clip, draft) : clip.duration, fps)}
-        {shown !== 1 && ' · Bild, Ton und Untertitel laufen mit'}
+        {t('Länge: {time}', { time: formatTimecode(draft !== null ? durationAtSpeed(project, clip, draft) : clip.duration, fps) })}
+        {shown !== 1 && ` · ${t('Bild, Ton und Untertitel laufen mit')}`}
       </p>
     </div>
   )
@@ -200,7 +201,7 @@ function RampPanel({ clip }: { clip: MediaClip }): React.JSX.Element {
         { src: clip.sourceIn + len / 2, speed: v },
         { src: clip.sourceIn + len, speed: v }
       ],
-      'Eigene Geschwindigkeits-Kurve'
+      t('Eigene Geschwindigkeits-Kurve')
     )
   }
   return (
@@ -214,7 +215,7 @@ function RampPanel({ clip }: { clip: MediaClip }): React.JSX.Element {
               type="button"
               data-ramp-preset={r.id}
               disabled={!usable}
-              title={r.description}
+              title={t(r.description)}
               onClick={() => applyRamp(clip.id, r)}
               className="flex flex-col items-center gap-0.5 rounded-control border border-border px-1 py-1 text-[10px] text-muted hover:bg-border hover:text-text disabled:opacity-40"
             >
@@ -222,7 +223,7 @@ function RampPanel({ clip }: { clip: MediaClip }): React.JSX.Element {
                 <line x1="2" x2="58" y1={speedY(1, 24, 2)} y2={speedY(1, 24, 2)} stroke="currentColor" strokeOpacity="0.25" strokeDasharray="2 2" />
                 <path d={curvePath(pts, 0, 1, 60, 24, 2)} fill="none" stroke="var(--color-accent)" strokeWidth="1.5" />
               </svg>
-              <span className="leading-tight">{r.name}</span>
+              <span className="leading-tight">{t(r.name)}</span>
             </button>
           )
         })}
@@ -237,12 +238,12 @@ function RampPanel({ clip }: { clip: MediaClip }): React.JSX.Element {
           onClick={custom}
           className="flex w-full items-center justify-center gap-1.5 rounded-control border border-border py-1 text-xs text-muted hover:bg-border hover:text-text disabled:opacity-40"
         >
-          <Spline size={12} /> Eigene Kurve zeichnen
+          <Spline size={12} /> {t('Eigene Kurve zeichnen')}
         </button>
       )}
       <p className="text-xs text-muted" data-ramp-length>
-        Länge: {formatTimecode(clip.duration, fps)}
-        {ramp ? ' · Bild, Ton und Untertitel folgen der Kurve' : ' · Vorlage wählen oder eigene Kurve zeichnen'}
+        {t('Länge: {time}', { time: formatTimecode(clip.duration, fps) })}
+        {` · ${ramp ? t('Bild, Ton und Untertitel folgen der Kurve') : t('Vorlage wählen oder eigene Kurve zeichnen')}`}
       </p>
     </div>
   )
@@ -288,7 +289,7 @@ function RampEditor({ clip, points, usable }: { clip: MediaClip; points: readonl
         onDoubleClick={(e) => {
           if (!usable || (e.target as Element).hasAttribute('data-ramp-point')) return
           const { x } = toView(e)
-          commit(addRampPoint(pts, Math.min(x1, Math.max(x0, sOf(x)))), 'Kurvenpunkt einfügen')
+          commit(addRampPoint(pts, Math.min(x1, Math.max(x0, sOf(x)))), t('Kurvenpunkt einfügen'))
         }}
         onPointerMove={(e) => {
           if (active === null || !draft) return
@@ -335,23 +336,23 @@ function RampEditor({ clip, points, usable }: { clip: MediaClip; points: readonl
               }}
               onDoubleClick={(e) => {
                 e.stopPropagation()
-                if (usable && pts.length > 2) commit(removeRampPoint(pts, i), 'Kurvenpunkt löschen')
+                if (usable && pts.length > 2) commit(removeRampPoint(pts, i), t('Kurvenpunkt löschen'))
               }}
             />
           )
         )}
       </svg>
       <div className="flex items-center justify-between gap-2 text-[11px] text-muted">
-        <span data-ramp-info>{sel !== null && pts[sel] ? `Punkt: ${formatSpeed(pts[sel].speed)}` : 'Punkte ziehen · Doppelklick: Punkt hinzufügen/löschen'}</span>
+        <span data-ramp-info>{sel !== null && pts[sel] ? t('Punkt: {speed}', { speed: formatSpeed(pts[sel].speed) }) : t('Punkte ziehen · Doppelklick: Punkt hinzufügen/löschen')}</span>
         <button
           type="button"
           data-action="ramp-remove"
           disabled={!usable}
-          onClick={() => changeRamp(clip.id, null, 'Geschwindigkeits-Kurve entfernen')}
-          title="Kurve entfernen (zurück auf 1×)"
+          onClick={() => changeRamp(clip.id, null, t('Geschwindigkeits-Kurve entfernen'))}
+          title={t('Kurve entfernen (zurück auf 1×)')}
           className="flex items-center gap-1 rounded px-1 py-0.5 hover:bg-border hover:text-text disabled:opacity-40"
         >
-          <Trash2 size={11} /> Entfernen
+          <Trash2 size={11} /> {t('Entfernen')}
         </button>
       </div>
     </div>

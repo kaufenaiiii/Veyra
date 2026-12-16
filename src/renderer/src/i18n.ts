@@ -1,5 +1,5 @@
-import { useEffect, useSyncExternalStore } from 'react'
-import { getLanguage, onLanguageChange, type Language } from '@shared/i18n'
+import { Fragment, createElement, useEffect, useSyncExternalStore, type ReactNode } from 'react'
+import { getLanguage, onLanguageChange, t, type Language } from '@shared/i18n'
 
 export { t, tr, tx, getLanguage, getLocale } from '@shared/i18n'
 
@@ -14,4 +14,17 @@ export function useLanguage(): Language {
     document.documentElement.lang = lang
   }, [lang])
   return lang
+}
+
+/**
+ * Übersetzt einen Satz, in dem Teile hervorgehoben sind (fett, Schreibmaschinenschrift …):
+ * tn('{n} werden verschoben', { n: <b>{zahl}</b> }). Die Platzhalter werden durch die Elemente ersetzt.
+ */
+export function tn(de: string, parts: Record<string, ReactNode>): ReactNode[] {
+  return t(de)
+    .split(/(\{\w+\})/)
+    .map((s, i) => {
+      const k = /^\{(\w+)\}$/.exec(s)?.[1]
+      return k !== undefined && k in parts ? createElement(Fragment, { key: i }, parts[k]) : s
+    })
 }

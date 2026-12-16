@@ -9,6 +9,7 @@ import { useEditor } from './store'
 import { toast } from './toast'
 import { loadWaveform, getWaveform } from './waveforms'
 import { CheckTile } from '../ui/CheckTile'
+import { t, tn } from '../i18n'
 
 const PPS = 100
 
@@ -62,43 +63,43 @@ export function SilencePanel(): React.JSX.Element {
     useEditor.getState().select([])
     const after = projectDuration(useEditor.getState().project)
     closeSilenceTool()
-    toast(`${cuts.length} Pausen entfernt – ${formatTimecode(before - after, fps)} kürzer. Rückgängig mit Strg+Z.`)
+    toast(`${t('{n} Pausen entfernt – {time} kürzer.', { n: cuts.length, time: formatTimecode(before - after, fps) })} ${t('Rückgängig mit Strg+Z.')}`)
   }
 
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 font-medium">
-        <AudioLines size={16} className="text-accent" /> Stille entfernen
-        <button className="ml-auto rounded-control p-1 text-muted hover:bg-border" onClick={closeSilenceTool} title="Schließen">
+        <AudioLines size={16} className="text-accent" /> {t('Stille entfernen')}
+        <button className="ml-auto rounded-control p-1 text-muted hover:bg-border" onClick={closeSilenceTool} title={t('Schließen')}>
           <X size={16} />
         </button>
       </div>
-      <p className="text-xs text-muted">Rot markiert = wird herausgeschnitten, auf allen Spuren gleichzeitig (bleibt synchron). Gesperrte Spuren bleiben unverändert.</p>
+      <p className="text-xs text-muted">{t('Rot markiert = wird herausgeschnitten, auf allen Spuren gleichzeitig (bleibt synchron). Gesperrte Spuren bleiben unverändert.')}</p>
 
       <Slider
-        label="Schwellwert"
+        label={t('Schwellwert')}
         value={settings.thresholdDb}
         min={-70}
         max={-10}
         step={1}
         unit="dB"
         resetTo={DEFAULT_SILENCE.thresholdDb}
-        hint="Alles, was leiser ist, gilt als Stille. Höher = mehr wird entfernt."
+        hint={t('Alles, was leiser ist, gilt als Stille. Höher = mehr wird entfernt.')}
         onChange={(v) => set({ thresholdDb: v })}
       />
       <Slider
-        label="Mindestlänge"
+        label={t('Mindestlänge')}
         value={settings.minDuration}
         min={0.2}
         max={5}
         step={0.1}
         unit="s"
         resetTo={DEFAULT_SILENCE.minDuration}
-        hint="Nur Pausen, die mindestens so lang sind."
+        hint={t('Nur Pausen, die mindestens so lang sind.')}
         onChange={(v) => set({ minDuration: v })}
       />
       <Slider
-        label="Puffer"
+        label={t('Puffer')}
         value={settings.padding}
         min={0}
         max={1}
@@ -106,7 +107,7 @@ export function SilencePanel(): React.JSX.Element {
         digits={2}
         unit="s"
         resetTo={DEFAULT_SILENCE.padding}
-        hint="So viel Pause bleibt vor und nach dem Gesprochenen stehen, damit nichts abgehackt klingt."
+        hint={t('So viel Pause bleibt vor und nach dem Gesprochenen stehen, damit nichts abgehackt klingt.')}
         onChange={(v) => set({ padding: v })}
       />
 
@@ -115,17 +116,17 @@ export function SilencePanel(): React.JSX.Element {
         disabled={!hasRange}
         on={onlyRange && hasRange}
         onChange={(on) => useSilenceTool.setState({ onlyRange: on })}
-        label="Nur im In/Out-Bereich"
-        hint={hasRange ? undefined : 'Erst einen In- und Out-Punkt setzen'}
+        label={t('Nur im In/Out-Bereich')}
+        hint={hasRange ? undefined : t('Erst einen In- und Out-Punkt setzen')}
       />
 
       <div className="rounded-control bg-surface-2 p-2 text-xs">
         {total <= 0 ? (
-          <span className="text-muted">Die Timeline ist leer.</span>
+          <span className="text-muted">{t('Die Timeline ist leer.')}</span>
         ) : (
           <>
             <div>
-              <b>{ranges.length}</b> Pausen gefunden, zusammen <b className="font-mono">{formatTimecode(removed, fps)}</b>
+              {tn('{n} Pausen gefunden, zusammen {time}', { n: <b>{ranges.length}</b>, time: <b className="font-mono">{formatTimecode(removed, fps)}</b> })}
             </div>
             <div className="text-muted">
               Neue Länge: <span className="font-mono">{formatTimecode(Math.max(0, total - removed), fps)}</span>
@@ -138,14 +139,14 @@ export function SilencePanel(): React.JSX.Element {
       {/* bleibt unten sichtbar, auch wenn das Panel scrollt */}
       <div className="sticky -bottom-3 -mx-3 flex gap-2 border-t border-border bg-surface px-3 pt-2 pb-3">
         <button onClick={closeSilenceTool} className="flex-1 rounded-control px-3 py-1.5 text-sm text-muted hover:bg-border">
-          Abbrechen
+          {t('Abbrechen')}
         </button>
         <button
           onClick={apply}
           disabled={!ranges.length}
           className="flex-1 rounded-control bg-accent px-3 py-1.5 text-sm text-white hover:bg-accent-hover disabled:opacity-40"
         >
-          Anwenden
+          {t('Anwenden')}
         </button>
       </div>
     </div>

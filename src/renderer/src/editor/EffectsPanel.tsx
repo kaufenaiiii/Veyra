@@ -13,6 +13,7 @@ import { addEffectToClip, moveEffect, removeEffect, resetEffectParams, setEffect
 import { ColorField, Slider } from './Slider'
 import { useEditor } from './store'
 import { CheckTile } from '../ui/CheckTile'
+import { t } from '../i18n'
 
 /** Auswahlliste aller Effekte, nach Kategorie gruppiert (klappt unter dem Knopf auf). */
 export function EffectPicker(props: { onPick: (id: string) => void; onClose: () => void; className?: string }): React.JSX.Element {
@@ -47,14 +48,14 @@ export function EffectPicker(props: { onPick: (id: string) => void; onClose: () 
               <button
                 key={m.id}
                 data-effect-pick={m.id}
-                title={m.description}
+                title={t(m.description)}
                 onClick={() => {
                   props.onPick(m.id)
                   props.onClose()
                 }}
                 className="block w-full rounded px-2 py-1 text-left hover:bg-accent/25"
               >
-                {m.name}
+                {t(m.name)}
               </button>
             ))}
           </div>
@@ -71,9 +72,9 @@ export function ClipEffects({ clip }: { clip: MediaClip }): React.JSX.Element {
   return (
     <Section
       id="effects"
-      title="Effekte"
+      title={t('Effekte')}
       icon={<Sparkles size={15} />}
-      info="Effekte wirken nur auf diesen Clip. Für alle Videos gleichzeitig: „+ Effekt“ oben in der Timeline."
+      info={t('Effekte wirken nur auf diesen Clip. Für alle Videos gleichzeitig: „+ Effekt“ oben in der Timeline.')}
       data={{ 'data-clip-effects': '' }}
       action={
         <span className="relative">
@@ -81,16 +82,16 @@ export function ClipEffects({ clip }: { clip: MediaClip }): React.JSX.Element {
             data-action="add-effect"
             disabled={full}
             onClick={() => setPicking(!picking)}
-            title={full ? `Höchstens ${MAX_CLIP_EFFECTS} Effekte pro Clip` : 'Effekt nur auf diesen Clip legen'}
+            title={full ? t('Höchstens {n} Effekte pro Clip', { n: MAX_CLIP_EFFECTS }) : t('Effekt nur auf diesen Clip legen')}
           >
-            <Plus size={13} /> Effekt
+            <Plus size={13} /> {t('Effekt')}
           </SectionButton>
           {picking && <EffectPicker className="absolute right-0 top-8" onPick={(id) => addEffectToClip(clip.id, id)} onClose={() => setPicking(false)} />}
         </span>
       }
     >
       {clip.effects.length === 0 ? (
-        <p className="text-xs text-muted">Noch keine Effekte auf diesem Clip.</p>
+        <p className="text-xs text-muted">{t('Noch keine Effekte auf diesem Clip.')}</p>
       ) : (
         clip.effects.map((e, i) => <EffectCard key={e.id} clipId={clip.id} effect={e} index={i} count={clip.effects.length} />)
       )}
@@ -107,26 +108,26 @@ function EffectCard(props: { clipId: string; effect: EffectRef; index: number; c
   return (
     <div className={`rounded-control border border-border ${effect.enabled ? '' : 'opacity-60'}`} data-effect={effect.pluginId}
       onContextMenu={(event) => contextMenu(event, [
-        { label: 'Effekt bearbeiten', icon: Sparkles, run: () => setOpen(true) },
-        { label: effect.enabled ? 'Deaktivieren' : 'Aktivieren', icon: effect.enabled ? EyeOff : Eye, run: () => setEffectEnabled(clipId, effect.id, effect.pluginId, !effect.enabled) },
-        { label: 'Zurücksetzen', icon: RotateCcw, disabled: !m, run: () => resetEffectParams(clipId, effect.id, effect.pluginId) },
-        { label: 'Effekt entfernen', icon: Trash2, divider: true, danger: true, run: () => removeEffect(clipId, effect.id, effect.pluginId) }
+        { label: t('Effekt bearbeiten'), icon: Sparkles, run: () => setOpen(true) },
+        { label: effect.enabled ? t('Deaktivieren') : t('Aktivieren'), icon: effect.enabled ? EyeOff : Eye, run: () => setEffectEnabled(clipId, effect.id, effect.pluginId, !effect.enabled) },
+        { label: t('Zurücksetzen'), icon: RotateCcw, disabled: !m, run: () => resetEffectParams(clipId, effect.id, effect.pluginId) },
+        { label: t('Effekt entfernen'), icon: Trash2, divider: true, danger: true, run: () => removeEffect(clipId, effect.id, effect.pluginId) }
       ])}>
       <div className="flex items-center gap-0.5 px-1.5 py-1">
         <button className="flex flex-1 items-center gap-1 truncate text-left text-xs font-medium" onClick={() => setOpen(!open)}>
           {open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-          {m ? m.name : `⚠ ${effect.pluginId}`}
+          {m ? t(m.name) : `⚠ ${effect.pluginId}`}
         </button>
-        <button data-effect-toggle className={icon} title={effect.enabled ? 'Ausschalten (zum Vergleichen)' : 'Einschalten'} onClick={() => setEffectEnabled(clipId, effect.id, effect.pluginId, !effect.enabled)}>
+        <button data-effect-toggle className={icon} title={effect.enabled ? t('Ausschalten (zum Vergleichen)') : t('Einschalten')} onClick={() => setEffectEnabled(clipId, effect.id, effect.pluginId, !effect.enabled)}>
           {effect.enabled ? <Eye size={13} /> : <EyeOff size={13} />}
         </button>
-        <button className={icon} disabled={props.index === 0} title="Früher anwenden" onClick={() => moveEffect(clipId, effect.id, -1)}>
+        <button className={icon} disabled={props.index === 0} title={t('Früher anwenden')} onClick={() => moveEffect(clipId, effect.id, -1)}>
           <ArrowUp size={13} />
         </button>
-        <button className={icon} disabled={props.index === props.count - 1} title="Später anwenden" onClick={() => moveEffect(clipId, effect.id, 1)}>
+        <button className={icon} disabled={props.index === props.count - 1} title={t('Später anwenden')} onClick={() => moveEffect(clipId, effect.id, 1)}>
           <ArrowDown size={13} />
         </button>
-        <button data-effect-remove className={icon} title="Effekt entfernen" onClick={() => removeEffect(clipId, effect.id, effect.pluginId)}>
+        <button data-effect-remove className={icon} title={t('Effekt entfernen')} onClick={() => removeEffect(clipId, effect.id, effect.pluginId)}>
           <Trash2 size={13} />
         </button>
       </div>
@@ -149,7 +150,7 @@ function EffectParams(props: { clipId: string; effect: EffectRef; manifest: Effe
   return (
     <div className="space-y-3" data-effect-params={m.id}>
       <ParamFields
-        description={m.description}
+        description={t(m.description)}
         params={m.params}
         values={resolveParams(m, effect.params)}
         onSet={(id, v) => setEffectParam(clipId, effect.id, m.id, id, v)}
@@ -178,14 +179,14 @@ export function ParamFields(props: {
   const field = (p: EffectParam): React.JSX.Element => {
     const v = values[p.id]
     if (p.type === 'number') {
-      return <Slider key={p.id} label={p.name} value={Number(v)} min={p.min} max={p.max} step={p.step} unit={p.unit} resetTo={p.default} hint="Doppelklick: Standard" onChange={(x) => set(p.id, x)} />
+      return <Slider key={p.id} label={t(p.name)} value={Number(v)} min={p.min} max={p.max} step={p.step} unit={p.unit} resetTo={p.default} hint={t('Doppelklick: Standard')} onChange={(x) => set(p.id, x)} />
     }
-    if (p.type === 'color') return <ColorField key={p.id} label={p.name} value={String(v)} onChange={(x) => set(p.id, x)} />
-    if (p.type === 'lut') return <LutField key={p.id} label={p.name} value={String(v)} onChange={(x) => set(p.id, x)} />
+    if (p.type === 'color') return <ColorField key={p.id} label={t(p.name)} value={String(v)} onChange={(x) => set(p.id, x)} />
+    if (p.type === 'lut') return <LutField key={p.id} label={t(p.name)} value={String(v)} onChange={(x) => set(p.id, x)} />
     if (p.type === 'choice') {
       return (
         <label key={p.id} className="block text-xs">
-          <span className="mb-1 block">{p.name}</span>
+          <span className="mb-1 block">{t(p.name)}</span>
           <select
             data-param-choice={p.id}
             value={String(v)}
@@ -194,7 +195,7 @@ export function ParamFields(props: {
           >
             {p.options.map((o) => (
               <option key={o.value} value={o.value}>
-                {o.label}
+                {t(o.label)}
               </option>
             ))}
           </select>
@@ -202,7 +203,7 @@ export function ParamFields(props: {
       )
     }
     return (
-      <CheckTile key={p.id} size="sm" on={!!v} onChange={(on) => set(p.id, on)} label={p.name} />
+      <CheckTile key={p.id} size="sm" on={!!v} onChange={(on) => set(p.id, on)} label={t(p.name)} />
     )
   }
   return (
@@ -217,7 +218,7 @@ export function ParamFields(props: {
       {more && advanced.map(field)}
       {params.length > 0 && (
         <button className="flex items-center gap-1.5 rounded-control px-2 py-1 text-xs text-muted hover:bg-border hover:text-text" onClick={props.onReset}>
-          <RotateCcw size={13} /> Standardwerte
+          <RotateCcw size={13} /> {t('Standardwerte')}
         </button>
       )}
     </>
@@ -242,20 +243,20 @@ function LutField(props: { label: string; value: string; onChange: (v: string) =
         <button
           data-action="pick-lut"
           onClick={() => void pick()}
-          title={props.value || 'LUT-Datei (.cube) auswählen'}
+          title={props.value || t('LUT-Datei (.cube) auswählen')}
           className="flex min-w-0 flex-1 items-center gap-1.5 rounded-control border border-border bg-surface-2 px-2 py-1 text-left hover:border-accent"
         >
           <FileUp size={13} className="shrink-0 text-muted" />
-          <span className="truncate">{name || 'Datei wählen …'}</span>
+          <span className="truncate">{name || t('Datei wählen …')}</span>
         </button>
         {props.value && (
-          <button data-action="clear-lut" title="Datei entfernen" onClick={() => props.onChange('')} className="rounded p-1 text-muted hover:bg-border hover:text-text">
+          <button data-action="clear-lut" title={t('Datei entfernen')} onClick={() => props.onChange('')} className="rounded p-1 text-muted hover:bg-border hover:text-text">
             <X size={13} />
           </button>
         )}
       </div>
-      {!props.value && <p className="text-muted">Ohne Datei bleibt das Bild unverändert. Viele kostenlose LUTs gibt es als .cube-Datei.</p>}
-      {status === 'loading' && <p className="text-muted">Wird geladen …</p>}
+      {!props.value && <p className="text-muted">{t('Ohne Datei bleibt das Bild unverändert. Viele kostenlose LUTs gibt es als .cube-Datei.')}</p>}
+      {status === 'loading' && <p className="text-muted">{t('Wird geladen …')}</p>}
       {status && status !== 'ok' && status !== 'loading' && <p className="text-danger" data-lut-error>⚠ {status}</p>}
     </div>
   )
@@ -269,27 +270,27 @@ export function EffectClipInspector({ clip }: { clip: EffectClip }): React.JSX.E
   return (
     <div className="space-y-4" data-effect-clip
       onContextMenu={(event) => contextMenu(event, [
-        { label: 'Effekt bearbeiten', icon: Sparkles, run: () => document.querySelector<HTMLElement>('[data-effect-clip] input')?.focus() },
-        { label: e.enabled ? 'Deaktivieren' : 'Aktivieren', icon: e.enabled ? EyeOff : Eye, run: () => setEffectEnabled(clip.id, e.id, e.pluginId, !e.enabled) },
-        { label: 'Zurücksetzen', icon: RotateCcw, disabled: !m, run: () => resetEffectParams(clip.id, e.id, e.pluginId) },
-        { label: 'Effekt entfernen', icon: Trash2, divider: true, danger: true, run: () => deleteWithUndoHint([clip.id]) }
+        { label: t('Effekt bearbeiten'), icon: Sparkles, run: () => document.querySelector<HTMLElement>('[data-effect-clip] input')?.focus() },
+        { label: e.enabled ? t('Deaktivieren') : t('Aktivieren'), icon: e.enabled ? EyeOff : Eye, run: () => setEffectEnabled(clip.id, e.id, e.pluginId, !e.enabled) },
+        { label: t('Zurücksetzen'), icon: RotateCcw, disabled: !m, run: () => resetEffectParams(clip.id, e.id, e.pluginId) },
+        { label: t('Effekt entfernen'), icon: Trash2, divider: true, danger: true, run: () => deleteWithUndoHint([clip.id]) }
       ])}>
       <div>
         <div className="flex items-center gap-1.5 font-medium">
-          <Sparkles size={14} className="text-accent" /> {m ? m.name : `⚠ ${e.pluginId}`}
+          <Sparkles size={14} className="text-accent" /> {m ? t(m.name) : `⚠ ${e.pluginId}`}
           {m && <span className="text-xs font-normal text-muted">· {EFFECT_CATEGORIES[m.category]}</span>}
         </div>
         <div className="mt-1 grid grid-cols-2 gap-x-2 font-mono text-xs text-muted">
-          <span>Start</span>
+          <span>{t('Start')}</span>
           <span>{formatTimecode(clip.start, fps)}</span>
-          <span>Länge</span>
+          <span>{t('Länge')}</span>
           <span>{formatTimecode(clip.duration, fps)}</span>
         </div>
-        <p className="mt-2 text-xs text-muted">Wirkt für diese Dauer auf alle Videos darunter. Texte und Untertitel bleiben unberührt. Länge an den Kanten in der Timeline ziehen.</p>
+        <p className="mt-2 text-xs text-muted">{t('Wirkt für diese Dauer auf alle Videos darunter. Texte und Untertitel bleiben unberührt. Länge an den Kanten in der Timeline ziehen.')}</p>
       </div>
-      <CheckTile size="sm" data-effect-toggle on={e.enabled} onChange={(on) => setEffectEnabled(clip.id, e.id, e.pluginId, on)} label="Effekt an" hint="Aus: wird übersprungen, zum Vergleichen" />
+      <CheckTile size="sm" data-effect-toggle on={e.enabled} onChange={(on) => setEffectEnabled(clip.id, e.id, e.pluginId, on)} label={t('Effekt an')} hint={t('Aus: wird übersprungen, zum Vergleichen')} />
       <label className="block text-xs">
-        <span className="mb-1 block">Effekt</span>
+        <span className="mb-1 block">{t('Effekt')}</span>
         <select
           data-effect-switch
           value={e.pluginId}
@@ -300,10 +301,10 @@ export function EffectClipInspector({ clip }: { clip: EffectClip }): React.JSX.E
           {CATEGORY_ORDER.map((cat) => {
             const list = EFFECT_LIST.filter((x) => x.category === cat)
             return list.length ? (
-              <optgroup key={cat} label={EFFECT_CATEGORIES[cat]}>
+              <optgroup key={cat} label={t(EFFECT_CATEGORIES[cat])}>
                 {list.map((x) => (
                   <option key={x.id} value={x.id}>
-                    {x.name}
+                    {t(x.name)}
                   </option>
                 ))}
               </optgroup>

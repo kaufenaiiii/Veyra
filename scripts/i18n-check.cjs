@@ -33,7 +33,7 @@ function collect() {
     keys.get(text).add(where)
   }
   const files = walk(path.join(root, 'src')).filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\.ts$/.test(f) && !f.startsWith(I18N))
-  const call = /(?<![\w.$])(t|tr|tx|tIn)\(\s*(?:[\w.]+\s*,\s*)?/g
+  const call = /(?<![\w.$])(t|tr|tn|tx|tIn)\(\s*(?:[\w.]+\s*,\s*)?/g
   for (const f of files) {
     const src = fs.readFileSync(f, 'utf8')
     const rel = path.relative(root, f).replace(/\\/g, '/')

@@ -52,8 +52,8 @@ export const MATTE_MODELS: readonly MatteModel[] = [
   {
     id: 'person',
     name: tx('Personen'),
-    detail: 'Für Menschen (Facecam, Vlog). Schnell, ruhige Kanten.',
-    speed: '1 Minute Video ≈ 15 s',
+    detail: tx('Für Menschen (Facecam, Vlog). Schnell, ruhige Kanten.'),
+    speed: tx('1 Minute Video ≈ 15 s'),
     license: 'Longpipe matting „large“ (MIT)',
     landscape: {
       file: 'longpipe-l-landscape-521aefe.onnx',
@@ -85,8 +85,8 @@ export const MATTE_MODELS: readonly MatteModel[] = [
   {
     id: 'all',
     name: tx('Alles'),
-    detail: 'Für alles Auffällige: auch Tiere, Gegenstände, Spielfiguren. Genauer, aber langsam.',
-    speed: '1 Minute Video ≈ 6 min',
+    detail: tx('Für alles Auffällige: auch Tiere, Gegenstände, Spielfiguren. Genauer, aber langsam.'),
+    speed: tx('1 Minute Video ≈ 6 min'),
     license: 'BiRefNet lite (MIT)',
     landscape: {
       file: 'birefnet-lite-fp16-de15b22.onnx',

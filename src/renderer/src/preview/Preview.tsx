@@ -22,6 +22,7 @@ import { framesAt, visualLayers } from './frame-source'
 import { masksVersion, subscribeMasks } from './mask-source'
 import { PlaybackEngine } from './playback'
 import { FormatChip } from './FormatChip'
+import { tr } from '../i18n'
 
 const proxyFor = (path: string): string | null => {
   const s = useEditor.getState()
@@ -257,12 +258,12 @@ export function Preview(): React.JSX.Element {
     const id = d.id
     if (d.mode === 'scale') {
       const sc = scaleFromDrag(d.scale0, d.bounds, { x: d.px, y: d.py }, pt)
-      useEditor.getState().exec({ label: d.isText ? 'Text skalieren' : 'Clip skalieren', mergeKey: d.mergeKey, run: (p) => applyTransformAt(p, id, useEditor.getState().playhead, { scale: sc }) })
+      useEditor.getState().exec({ label: d.isText ? tr('Text skalieren') : tr('Clip skalieren'), mergeKey: d.mergeKey, run: (p) => applyTransformAt(p, id, useEditor.getState().playhead, { scale: sc }) })
       return
     }
     const snapped = e.altKey ? { x: d.x0 + dx / width, y: d.y0 + dy / height, snapX: false, snapY: false } : snapTextPosition(d.x0 + dx / width, d.y0 + dy / height)
     setGuides({ x: snapped.snapX, y: snapped.snapY })
-    useEditor.getState().exec({ label: d.isText ? 'Text verschieben' : 'Clip verschieben', mergeKey: d.mergeKey, run: (p) => applyTransformAt(p, id, useEditor.getState().playhead, { x: snapped.x, y: snapped.y }) })
+    useEditor.getState().exec({ label: d.isText ? tr('Text verschieben') : tr('Clip verschieben'), mergeKey: d.mergeKey, run: (p) => applyTransformAt(p, id, useEditor.getState().playhead, { x: snapped.x, y: snapped.y }) })
   }
 
   function onPointerUp(): void {
@@ -345,10 +346,10 @@ export function Preview(): React.JSX.Element {
           {formatTimecode(playhead, fps)} <span className="text-dim">/ {formatTimecode(projectDuration(project), fps)}</span>
         </span>
         <div className="flex items-center gap-1.5">
-          <button type="button" className={btn} onClick={() => runCommand('home')} title="Zum Anfang (Pos1)" aria-label="Zum Anfang">
+          <button type="button" className={btn} onClick={() => runCommand('home')} title={tr('Zum Anfang (Pos1)')} aria-label={tr('Zum Anfang')}>
             <SkipBack size={17} fill="currentColor" />
           </button>
-          <button type="button" className={btn} onClick={() => runCommand('frameBack')} title="Ein Bild zurück (←)" aria-label="Ein Bild zurück">
+          <button type="button" className={btn} onClick={() => runCommand('frameBack')} title={tr('Ein Bild zurück (←)')} aria-label={tr('Ein Bild zurück')}>
             <ChevronLeft size={19} />
           </button>
           <button
@@ -356,15 +357,15 @@ export function Preview(): React.JSX.Element {
             data-action="play"
             className="mx-1 flex h-12 w-12 items-center justify-center rounded-full bg-[#f5f7fb] text-[#06080e] shadow-[0_6px_20px_rgba(255,255,255,0.12)] transition-transform duration-200 ease-veyra hover:scale-105 active:scale-95"
             onClick={() => setRate(rate === 0 ? 1 : 0)}
-            title="Abspielen / Pause (Leertaste)"
-            aria-label={rate === 0 ? 'Abspielen' : 'Pause'}
+            title={tr('Abspielen / Pause (Leertaste)')}
+            aria-label={rate === 0 ? tr('Abspielen') : tr('Pause')}
           >
             {rate === 0 ? <Play size={18} fill="currentColor" className="translate-x-px" /> : <Pause size={18} fill="currentColor" />}
           </button>
-          <button type="button" className={btn} onClick={() => runCommand('frameFwd')} title="Ein Bild vor (→)" aria-label="Ein Bild vor">
+          <button type="button" className={btn} onClick={() => runCommand('frameFwd')} title={tr('Ein Bild vor (→)')} aria-label={tr('Ein Bild vor')}>
             <ChevronRight size={19} />
           </button>
-          <button type="button" className={btn} onClick={() => runCommand('end')} title="Zum Ende (Ende)" aria-label="Zum Ende">
+          <button type="button" className={btn} onClick={() => runCommand('end')} title={tr('Zum Ende (Ende)')} aria-label={tr('Zum Ende')}>
             <SkipForward size={17} fill="currentColor" />
           </button>
         </div>
