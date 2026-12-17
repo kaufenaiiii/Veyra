@@ -109,7 +109,7 @@ export function TranscriptPanel(): React.JSX.Element {
         </p>
       ) : (
         <div className="space-y-1.5 text-xs">
-          {failed && <p className="text-danger">Erkennung fehlgeschlagen: {failed.error}</p>}
+          {failed && <p className="text-danger">{t('Erkennung fehlgeschlagen: {error}', { error: failed.error ?? '' })}</p>}
           {has ? (
             <button
               data-transcribe="start"

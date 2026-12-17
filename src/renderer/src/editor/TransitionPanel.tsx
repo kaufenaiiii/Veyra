@@ -51,14 +51,14 @@ export function TransitionPicker(props: { onPick: (id: string) => void; onClose:
               <button
                 key={m.id}
                 data-transition-pick={m.id}
-                title={m.description}
+                title={t(m.description)}
                 onClick={() => {
                   props.onPick(m.id)
                   onClose()
                 }}
                 className="block w-full rounded px-2 py-1 text-left hover:bg-accent/25"
               >
-                {m.name}
+                {t(m.name)}
               </button>
             ))}
           </div>
@@ -113,7 +113,7 @@ export function TransitionInspector({ clipId }: { clipId: string }): React.JSX.E
               <optgroup key={cat} label={t(TRANSITION_CATEGORIES[cat])}>
                 {list.map((x) => (
                   <option key={x.id} value={x.id}>
-                    {x.name}
+                    {t(x.name)}
                   </option>
                 ))}
               </optgroup>
@@ -147,7 +147,7 @@ export function TransitionInspector({ clipId }: { clipId: string }): React.JSX.E
         <div className="space-y-3" data-transition-params={m.id}>
           <ParamFields
             key={m.id}
-            description={m.description}
+            description={t(m.description)}
             params={m.params}
             values={resolveParams(m, tr.ref.params)}
             onSet={(id, v) => setTransitionParam(clipId, m.id, id, v)}

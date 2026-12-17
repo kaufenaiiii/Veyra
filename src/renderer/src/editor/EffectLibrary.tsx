@@ -86,11 +86,11 @@ function EffectTile({ manifest: m, thumb }: { manifest: EffectManifest; thumb: I
       onClick={() => applyEffectFromLibrary(m.id)}
       onMouseEnter={() => useLibrary.setState({ hoverEffect: m.id })}
       onMouseLeave={() => useLibrary.setState({ hoverEffect: null })}
-      title={`${m.name}: ${m.description}`}
+      title={`${tr(m.name)}: ${tr(m.description)}`}
       className="cursor-grab overflow-hidden rounded-control border border-border bg-surface-2 text-left hover:border-accent"
     >
       <canvas ref={ref} className="block aspect-video w-full bg-bg" />
-      <div className="truncate px-1.5 py-1 text-xs">{m.name}</div>
+      <div className="truncate px-1.5 py-1 text-xs">{tr(m.name)}</div>
     </button>
   )
 }

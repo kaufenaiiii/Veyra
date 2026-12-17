@@ -212,7 +212,7 @@ export function ParamFields(props: {
       {basic.map(field)}
       {advanced.length > 0 && (
         <button data-params-more className="flex items-center gap-1 text-xs text-muted hover:text-text" onClick={() => setMore(!more)}>
-          {more ? <ChevronDown size={13} /> : <ChevronRight size={13} />} Mehr
+          {more ? <ChevronDown size={13} /> : <ChevronRight size={13} />} {t('Mehr')}
         </button>
       )}
       {more && advanced.map(field)}

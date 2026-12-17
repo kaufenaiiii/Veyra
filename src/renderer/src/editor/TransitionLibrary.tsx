@@ -6,7 +6,7 @@ import { LOOP_FRAMES, transitionLoop, transitionThumbs } from '../render/transit
 import { TRANSITION_LIST } from '../render/transitions'
 import { useEditor } from './store'
 import { applyTransitionFromLibrary, setDraggedTransition, TRANSITION_DRAG_TYPE, transitionTargetHint } from './transition-actions'
-import { tr } from '../i18n'
+import { tr, useLanguage } from '../i18n'
 
 /** Reiter „Übergänge“: alle Übergänge als Kacheln mit Vorschaubild, nach Kategorie. */
 export function TransitionLibrary(): React.JSX.Element {
@@ -51,6 +51,7 @@ export function TransitionLibrary(): React.JSX.Element {
 const LOOP_ORDER = [...Array<number>(5).fill(0), ...Array.from({ length: LOOP_FRAMES }, (_, i) => i), ...Array<number>(8).fill(LOOP_FRAMES - 1)]
 
 const TransitionTile = memo(function TransitionTile({ manifest: m, thumb }: { manifest: TransitionManifest; thumb: ImageBitmap | null }): React.JSX.Element {
+  useLanguage()
   const ref = useRef<HTMLCanvasElement>(null)
   const [hover, setHover] = useState(false)
   useEffect(() => {
@@ -101,11 +102,11 @@ const TransitionTile = memo(function TransitionTile({ manifest: m, thumb }: { ma
       onClick={() => applyTransitionFromLibrary(m.id)}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      title={`${m.name}: ${m.description}`}
+      title={`${tr(m.name)}: ${tr(m.description)}`}
       className="cursor-grab overflow-hidden rounded-control border border-border bg-surface-2 text-left hover:border-accent"
     >
       <canvas ref={ref} className="block aspect-video w-full bg-bg" />
-      <div className="truncate px-1.5 py-1 text-xs">{m.name}</div>
+      <div className="truncate px-1.5 py-1 text-xs">{tr(m.name)}</div>
     </button>
   )
 })

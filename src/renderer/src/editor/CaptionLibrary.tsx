@@ -35,7 +35,7 @@ export function CaptionLibrary(): React.JSX.Element {
           <div className="flex items-center gap-2 text-xs" data-model-summary>
             <span className="font-medium">{t('Modell')}</span>
             <span className="flex-1 truncate text-muted">
-              {current?.name} · {formatBytes(current?.size ?? 0)}
+              {t(current?.name ?? '')} · {formatBytes(current?.size ?? 0)}
             </span>
             <button onClick={() => setPickModel(true)} className="rounded-control px-1.5 py-0.5 text-muted hover:bg-surface-2 hover:text-text">
               {t('Ändern')}
@@ -128,7 +128,7 @@ export function CaptionLibrary(): React.JSX.Element {
           </div>
         ) : (
           <div className="space-y-2 text-xs" data-speech="setup">
-            {job?.state === 'error' && <p className="text-danger">Download fehlgeschlagen: {job.error}</p>}
+            {job?.state === 'error' && <p className="text-danger">{t('Download fehlgeschlagen: {error}', { error: job.error ?? '' })}</p>}
             <button
               onClick={() => void installModel()}
               className="flex w-full items-center justify-center gap-1.5 rounded-control bg-accent px-3 py-1.5 text-sm text-white hover:bg-accent-hover"
