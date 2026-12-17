@@ -1,0 +1,16 @@
+<!-- Vorlage für build/uninstallerIcon.ico (256/128/64/48/32/24/16 px): App-Symbol mit rotem Minus -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16223d"/>
+      <stop offset="1" stop-color="#0a1020"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="210" fill="url(#bg)"/>
+  <rect x="64" y="64" width="896" height="896" rx="210" fill="none" stroke="#0a84ff" stroke-opacity="0.35" stroke-width="12"/>
+  <rect x="196" y="300" width="420" height="120" rx="36" fill="#0a84ff"/>
+  <rect x="400" y="452" width="428" height="120" rx="36" fill="#6ac4ff"/>
+  <rect x="246" y="604" width="360" height="120" rx="36" fill="#4b5cf0"/>
+  <path d="M644 236 V800" stroke="#ff4d6d" stroke-width="30" stroke-linecap="round"/>
+  <path d="M592 214 H696 V262 L644 314 L592 262 Z" fill="#ff4d6d" stroke="#ff4d6d" stroke-width="16" stroke-linejoin="round"/>
+<circle cx="780" cy="780" r="196" fill="#ff5c6c" stroke="#0a1020" stroke-width="36"/><rect x="672" y="752" width="216" height="56" rx="28" fill="#ffffff"/></svg>

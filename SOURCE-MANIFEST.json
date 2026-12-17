@@ -77,6 +77,51 @@
       "sha256": "456a956bb12748200607d935a597e9b4330a3c0001e1702ae262b89232d63118"
     },
     {
+      "file": "build/installer.nsh",
+      "bytes": 11022,
+      "sha256": "213a35396cd639c2148623d44b84ffd3ae43c92f875b7d8aaacaeae1781cee79"
+    },
+    {
+      "file": "build/installerHeader.bmp",
+      "bytes": 25818,
+      "sha256": "1e560a1d7860c9374372fff959f7e722ec6d1999327bcbfa45dbeb6259eb1de6"
+    },
+    {
+      "file": "build/installerSidebar.bmp",
+      "bytes": 154542,
+      "sha256": "857fa7a99cd56c17b963e25a635d98e44e644d49012372706e6a1744baac6db5"
+    },
+    {
+      "file": "build/setup-art/header.html",
+      "bytes": 1312,
+      "sha256": "670fd65bd902504377525dcb11ed998360b457d2435262ca85fb6753dfb5052b"
+    },
+    {
+      "file": "build/setup-art/sidebar.html",
+      "bytes": 6524,
+      "sha256": "b483892b5a87ab94ef9e99fc130e9776f2d27a7d72891cd0b6e1b9ddeca48d19"
+    },
+    {
+      "file": "build/setup-art/uninstall-icon.svg",
+      "bytes": 1157,
+      "sha256": "29f9436b75a7e0c46519e61c82c2bf757460de79e2fea355ed3717354cd0176e"
+    },
+    {
+      "file": "build/setup-art/unsidebar.html",
+      "bytes": 6529,
+      "sha256": "bea62b7ff8608b13c1821201b34342f8c39abbcce937be12ce0e63ff21ca962f"
+    },
+    {
+      "file": "build/uninstallerIcon.ico",
+      "bytes": 33435,
+      "sha256": "4a64a268f49c432449e6f4ab019c4c9cccf9c5423e99b20310350e125fb56854"
+    },
+    {
+      "file": "build/uninstallerSidebar.bmp",
+      "bytes": 154542,
+      "sha256": "523e489da8040c9ff23733df5afb792a020727b83ef3cb2f482917daa97461de"
+    },
+    {
       "file": "docs/LIZENZEN.md",
       "bytes": 5053,
       "sha256": "b9743737566fd81e379f663af3928a264d4723129b10b1ae34a4ce0fb0b3d1d3"
