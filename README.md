@@ -1,75 +1,82 @@
-![Veyra – Einfach schneiden. Videoschnitt für Windows.](docs/assets/veyra-banner.png)
+![Veyra – Simply edit. Video editing for Windows.](docs/assets/veyra-banner-en.png)
 
 <p align="center">
-  <a href="#herunterladen"><strong>Herunterladen</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#was-veyra-kann">Funktionen</a>
-  &nbsp;·&nbsp;
-  <a href="#so-sieht-veyra-aus">Screenshots</a>
-  &nbsp;·&nbsp;
-  <a href="#aus-dem-quellcode-starten">Loslegen</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/kaufenaiiii/Veyra/issues/new/choose">Fehler melden</a>
-  &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.md">Mitmachen</a>
+  <strong>English</strong> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a>
 </p>
 
-## Herunterladen
+<p align="center">
+  <a href="#download"><strong>Download</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#what-veyra-can-do">Features</a>
+  &nbsp;·&nbsp;
+  <a href="#what-veyra-looks-like">Screenshots</a>
+  &nbsp;·&nbsp;
+  <a href="#run-from-source">Get started</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/kaufenaiiii/Veyra/issues/new/choose">Report a bug</a>
+  &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-### **[⬇ Veyra herunterladen](https://github.com/kaufenaiiii/Veyra/releases/download/v1.2.5/Veyra-Setup-1.2.5.exe)**
+## Download
 
-Version 1.2.5 für Windows 10/11 (64 Bit), 166 MB. Datei öffnen und den
-Schritten folgen – Veyra erscheint danach im Startmenü.
+### **[⬇ Download Veyra](https://github.com/kaufenaiiii/Veyra/releases/download/v1.3.0/Veyra-Setup-1.3.0.exe)**
 
-Windows warnt beim ersten Start, weil Veyra nicht digital signiert ist:
-**„Weitere Informationen“ → „Trotzdem ausführen“**. Das ist eine frühe
-Testversion – rechne mit Fehlern und sichere wichtige Projekte.
-[Alle Dateien, Prüfsummen und Quellen](https://github.com/kaufenaiiii/Veyra/releases/tag/v1.2.5)
+Version 1.3.0 for Windows 10/11 (64-bit), 166 MB. Open the file and follow
+the steps – Veyra then appears in the Start menu.
 
-Veyra ist ein Videoschnittprogramm für Windows mit deutscher Oberfläche.
-Schneide lange Aufnahmen, baue Gaming-Highlights zusammen und gestalte deine
-Clips mit Effekten, Übergängen und Texten.
+Windows shows a warning on first launch because Veyra is not digitally signed:
+**“More info” → “Run anyway”**. This is an early test version – expect bugs
+and back up important projects.
+[All files, checksums and sources](https://github.com/kaufenaiiii/Veyra/releases/tag/v1.3.0)
 
-## So sieht Veyra aus
+Veyra is a video editor for Windows. Cut long recordings, put together gaming
+highlights and style your clips with effects, transitions and text.
 
-![Veyras Editor mit Medienbibliothek, Videovorschau, Projekteinstellungen und Timeline.](docs/assets/screenshots/veyra-editor.png)
+The interface is available in **English, German and Spanish**. Veyra follows
+the Windows language automatically; you can change it any time under
+**Settings → Language**.
 
-*Der Editor mit einem leeren Testprojekt – bereit für deine Videos, Musik und Bilder.*
+## What Veyra looks like
+
+![Veyra's editor with media library, video preview, project settings and timeline.](docs/assets/screenshots/veyra-editor-en.png)
+
+*The editor with an empty test project – ready for your videos, music and pictures.*
 
 <table>
   <tr>
-    <th>Startbildschirm</th>
-    <th>Neues Projekt</th>
+    <th>Start screen</th>
+    <th>New project</th>
   </tr>
   <tr>
     <td width="56%" valign="top">
-      <img src="docs/assets/screenshots/veyra-start.png" alt="Veyras Startbildschirm mit Formatauswahl und zuletzt geöffneten Projekten." width="100%">
+      <img src="docs/assets/screenshots/veyra-start-en.png" alt="Veyra's start screen with format choice and recently opened projects." width="100%">
     </td>
     <td width="44%" valign="top">
-      <img src="docs/assets/screenshots/veyra-neues-projekt.png" alt="Neues Projekt mit Name, Speicherort, Bildformat, Auflösung und Bildrate anlegen." width="100%">
+      <img src="docs/assets/screenshots/veyra-new-project-en.png" alt="Creating a new project with name, location, aspect ratio, resolution and frame rate." width="100%">
     </td>
   </tr>
 </table>
 
-Echte Aufnahmen aus Veyra **1.2.3**.
-[Hinweise zu den Screenshots](docs/assets/screenshots/README.md)
+Real captures from Veyra **1.3.0**.
+[Notes on the screenshots](docs/assets/screenshots/README.md)
 
-## Was Veyra kann
+## What Veyra can do
 
-| Bereich | Möglichkeiten |
+| Area | Features |
 | --- | --- |
-| **Schneiden** | Mehrere Video- und Audiospuren, Teilen, Trimmen, Verschieben, Einrasten und Rückgängig |
-| **Bild gestalten** | 28 Effekte, Bildausschnitt, Position, Deckkraft und animierte Keyframes |
-| **Übergänge** | 28 Übergänge mit Vorschau direkt in der Bibliothek |
-| **Text & Untertitel** | Textvorlagen, 10 Textanimationen und automatisch erzeugte Untertitel |
-| **Ton bearbeiten** | Wellenformen, Stereo-Pegel, Lautstärke sowie Ein- und Ausblenden |
-| **Tempo & Ausgabe** | Geschwindigkeit und Speed-Ramps, Hochkant- und Querformat, Videoexport |
+| **Editing** | Multiple video and audio tracks, split, trim, move, snapping and undo |
+| **Picture** | 28 effects, crop, position, opacity and animated keyframes |
+| **Transitions** | 28 transitions with a preview right in the library |
+| **Text & subtitles** | Text presets, 10 text animations and automatically generated subtitles |
+| **Audio** | Waveforms, stereo meter, volume, fade in and fade out |
+| **Speed & output** | Speed changes and speed ramps, portrait and landscape, video export |
 
-Die Angaben beziehen sich auf Veyra **1.2.5**.
+These details refer to Veyra **1.3.0**.
 
-## Aus dem Quellcode starten
+## Run from source
 
-Du brauchst **Windows x64**, **Git** und **Node.js mit npm**.
+You need **Windows x64**, **Git** and **Node.js with npm**.
 
 ```powershell
 git clone https://github.com/kaufenaiiii/Veyra.git
@@ -80,16 +87,16 @@ powershell -ExecutionPolicy Bypass -File scripts/get-whisper.ps1
 npm.cmd run dev
 ```
 
-Die beiden Skripte laden FFmpeg und die Spracherkennungs-Engine und prüfen
-dabei feste Prüfsummen. FFmpeg ist ein eigener schlanker Build, der aus
-[`scripts/ffmpeg-build`](scripts/ffmpeg-build) auf GitHub Actions entsteht.
-Zusätzliche Modelle für Untertitel und Freistellen werden bei Bedarf
-in Veyra heruntergeladen.
+The two scripts download FFmpeg and the speech recognition engine and verify
+fixed checksums. FFmpeg is a separate slim build produced from
+[`scripts/ffmpeg-build`](scripts/ffmpeg-build) on GitHub Actions.
+Additional models for subtitles and background removal are downloaded inside
+Veyra when needed.
 
 <details>
-<summary><strong>Build, Tests und technische Hinweise</strong></summary>
+<summary><strong>Build, tests and technical notes</strong></summary>
 
-### Prüfen und bauen
+### Check and build
 
 ```powershell
 npm.cmd run typecheck
@@ -98,75 +105,80 @@ npm.cmd run build
 npm.cmd run licenses
 ```
 
-Für 1.2.4 wurden eine frische Installation der Abhängigkeiten, die
-TypeScript-Prüfung und alle 391 Tests in einem getrennten Ordner auf dem
-Entwicklungs-PC geprüft. Ein Test auf einem zweiten PC steht noch aus.
+For 1.3.0 the TypeScript check and all 399 tests were run on the development
+PC. For 1.2.4 a fresh install of the dependencies was also checked in a
+separate folder. A test on a second PC is still pending.
 
-Die bisherigen Praxistests fanden mit einer AMD-Grafikkarte statt
-(Radeon RX 9060 XT). Hardware-Encoding hängt von Grafikkarte und Treiber ab.
-Mit NVIDIA- oder Intel-Grafik ist Veyra noch nicht getestet.
+Practical tests so far used an AMD graphics card (Radeon RX 9060 XT).
+Hardware encoding depends on the graphics card and driver. Veyra has not yet
+been tested with NVIDIA or Intel graphics.
 
-### Setup und Version ohne Installation
+### Translations
 
-`npm.cmd run dist:public` erstellt Setup und ZIP-Datei ohne Installation im Ordner
-`release`, so wie sie auf GitHub veröffentlicht werden. Der Bau bricht ab,
-wenn ein lokaler Projektpfad im Programm landen würde oder FFmpeg nicht dem
-dokumentierten Build entspricht.
+German text is the key for every translation. The English and Spanish texts
+are in [`src/shared/i18n`](src/shared/i18n). `node scripts/i18n-check.cjs`
+lists missing or unused texts, and the tests fail if a translation is missing.
 
-Die vollständigen Quellen des mitgelieferten FFmpeg und der `ffmpeg.dll`
-von Electron liegen im jeweiligen Release. Details stehen in
-[Quellen und Nachweise](docs/QUELLEN-UND-NACHWEISE.md).
+### Setup and version without installation
 
-Setup und Programm sind nicht digital signiert. Windows SmartScreen zeigt
-deshalb beim ersten Start eine Warnung („Weitere Informationen“ →
-„Trotzdem ausführen“). Die SHA256-Prüfsummen stehen im Release.
+`npm.cmd run dist:public` creates the setup and the ZIP file without
+installation in the `release` folder, exactly as they are published on GitHub.
+The build stops if a local project path would end up in the program or if
+FFmpeg does not match the documented build.
+
+The complete sources of the bundled FFmpeg and Electron's `ffmpeg.dll` are
+attached to each release. Details are in
+[Sources and evidence](docs/QUELLEN-UND-NACHWEISE.md) (German).
+
+Setup and program are not digitally signed. Windows SmartScreen therefore
+shows a warning on first launch (“More info” → “Run anyway”). The SHA-256
+checksums are listed in the release.
 
 ### Updates
 
-Ab 1.2.5 fragt Veyra kurz nach dem Start bei GitHub, ob es ein neueres
-Release gibt. Dabei sieht GitHub die IP-Adresse, sonst wird nichts
-übertragen. Ist eine neue Version da, erscheint oben rechts der Knopf
-„Update“. Ein Klick lädt das Setup, prüft es gegen die SHA-256-Prüfsumme,
-die GitHub für die Datei angibt, und installiert es nach dem Schließen.
-In der Version ohne Installation öffnet der Knopf stattdessen die
-Download-Seite. Die automatische Suche lässt sich unter Einstellungen → Mehr
-ausschalten; „Nach Updates suchen“ im Menü fragt dann nur auf Wunsch.
-`npm.cmd run dist` baut weiterhin eine Version mit lokalem Update-Ordner
-für die eigene Entwicklung.
+Since 1.2.5, Veyra asks GitHub shortly after starting whether there is a
+newer release. GitHub sees the IP address; nothing else is sent. If a new
+version is available, an “Update” button appears at the top right. One click
+downloads the setup, checks it against the SHA-256 checksum that GitHub lists
+for the file, and installs it after closing. In the version without
+installation the button opens the download page instead. The automatic check
+can be turned off under Settings → More; “Check for updates” in the menu then
+only asks when you want it to. `npm.cmd run dist` still builds a version with
+a local update folder for your own development.
 
 </details>
 
-## Schnell zurechtfinden
+## Find your way quickly
 
-| Aktion | Bedienung |
+| Action | How |
 | --- | --- |
-| Clip teilen | **S** |
-| Rückgängig | **Strg + Z** |
-| Durch die Timeline-Spuren scrollen | **Mausrad** |
-| Am Mauszeiger zoomen | **Strg + Mausrad** |
-| Anderen Zeitbereich zeigen | Den Ausschnitt in der Übersichtsleiste verschieben |
+| Split clip | **S** |
+| Undo | **Ctrl + Z** |
+| Scroll through the timeline tracks | **Mouse wheel** |
+| Zoom at the mouse pointer | **Ctrl + mouse wheel** |
+| Show a different time range | Drag the visible area in the overview bar |
 
-## Gemeinsam besser machen
+## Making it better together
 
-**Ein Fehler ist dir aufgefallen?** Nutze die
-[Fehlermeldevorlage](https://github.com/kaufenaiiii/Veyra/issues/new/choose).
-Hilfreich sind die Veyra-Version, deine Windows-Version und die Schritte,
-mit denen sich das Problem wiederholen lässt.
+**Found a bug?** Use the
+[bug report template](https://github.com/kaufenaiiii/Veyra/issues/new/choose).
+The Veyra version, your Windows version and the steps that reproduce the
+problem are helpful. Reports in English, German or Spanish are welcome.
 
-**Du möchtest etwas beitragen?** In [CONTRIBUTING.md](CONTRIBUTING.md)
-findest du Hinweise zum Entwickeln, Testen und Einreichen von Änderungen.
+**Want to contribute?** [CONTRIBUTING.md](CONTRIBUTING.md) has notes on
+developing, testing and submitting changes.
 
-Teile nur Material, das du veröffentlichen darfst. Entferne persönliche
-Angaben aus Screenshots und Protokollen.
+Only share material you are allowed to publish. Remove personal details from
+screenshots and logs.
 
-## Lizenz
+## License
 
-Veyras eigener Code steht unter **GNU GPL Version 3** mit einer gezielten
-**zusätzlichen Erlaubnis für DirectML**.
+Veyra's own code is licensed under the **GNU GPL version 3** with a specific
+**additional permission for DirectML**.
 
-[GPLv3](LICENSE) · [DirectML-Zusatzerlaubnis](LICENSE-DIRECTML-EXCEPTION.txt) ·
-[Drittanbieter und Schriften](docs/LIZENZEN.md)
+[GPLv3](LICENSE) · [DirectML additional permission](LICENSE-DIRECTML-EXCEPTION.txt) ·
+[Third parties and fonts](docs/LIZENZEN.md) (German)
 
-Fremde Komponenten behalten ihre eigenen Lizenzen.
+Third-party components keep their own licenses.
 
-Copyright © 2026 kaufenaiiii und weitere Veyra-Beitragende.
+Copyright © 2026 kaufenaiiii and other Veyra contributors.

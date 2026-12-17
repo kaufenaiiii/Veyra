@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="title description">
+  <title id="title">Veyra – Simply edit. Video editing for Windows.</title>
+  <desc id="description">Veyras blaues Timeline-Logo auf dunklem Hintergrund. Rechts zeigen farbige Clips und eine Tonwelle den Videoschnitt.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#111a2b"/>
+      <stop offset="1" stop-color="#090c12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".8" cy=".35" r=".7">
+      <stop stop-color="#0a84ff" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#0a84ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blue">
+      <stop stop-color="#1369ce"/>
+      <stop offset="1" stop-color="#339dff"/>
+    </linearGradient>
+    <linearGradient id="purple">
+      <stop stop-color="#6158d6"/>
+      <stop offset="1" stop-color="#9983f5"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1280" height="400" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="400" fill="url(#background)"/>
+    <rect width="1280" height="400" fill="url(#glow)"/>
+    <g transform="translate(66 58) scale(.09)">
+      <rect x="64" y="64" width="896" height="896" rx="210" fill="#121e34" stroke="#244770" stroke-width="12"/>
+      <rect x="196" y="300" width="420" height="120" rx="36" fill="#0a84ff"/>
+      <rect x="400" y="452" width="428" height="120" rx="36" fill="#6ac4ff"/>
+      <rect x="246" y="604" width="360" height="120" rx="36" fill="#4b5cf0"/>
+      <path d="M644 236V800" stroke="#ff4d6d" stroke-width="30" stroke-linecap="round"/>
+      <path d="M592 214H696V262L644 314L592 262Z" fill="#ff4d6d"/>
+    </g>
+    <g font-family="Inter, Segoe UI, Arial, sans-serif">
+      <text x="177" y="140" font-size="86" font-weight="700" letter-spacing="-4" fill="#f3f6fc">Veyra</text>
+      <text x="77" y="223" font-size="35" font-weight="500" letter-spacing="-.6" fill="#e0e8f5">Simply edit.</text>
+      <text x="79" y="265" font-size="19" fill="#9ba9bf">For long recordings and great highlights.</text>
+      <circle cx="84" cy="329" r="4" fill="#58b2ff"/>
+      <text x="100" y="335" font-size="13" font-weight="600" letter-spacing="2.1" fill="#a9bbd4">WINDOWS · ENGLISH · DEUTSCH · ESPAÑOL · OPEN SOURCE</text>
+    </g>
+    <g transform="translate(674 94)">
+      <path d="M0 25H526" stroke="#26364e"/>
+      <g stroke="#41516b">
+        <path d="M4 19V25M58 14V25M112 19V25M166 14V25M220 19V25M274 14V25M328 19V25M382 14V25M436 19V25M490 14V25"/>
+      </g>
+      <rect x="4" y="47" width="274" height="48" rx="10" fill="url(#blue)"/>
+      <rect x="286" y="47" width="215" height="48" rx="10" fill="#194e88"/>
+      <path d="M17 53H262" stroke="#80c7ff" stroke-opacity=".35" stroke-linecap="round"/>
+      <rect x="87" y="105" width="244" height="41" rx="9" fill="url(#purple)"/>
+      <rect x="339" y="105" width="180" height="41" rx="9" fill="#433874"/>
+      <path d="M100 111H317" stroke="#d3c5ff" stroke-opacity=".3" stroke-linecap="round"/>
+      <rect x="4" y="156" width="497" height="51" rx="10" fill="#113b3a"/>
+      <path d="M17 181H31L36 175L41 190L46 168L51 194L56 178H67L72 171L77 188L82 162L87 200L92 174L97 186L102 179H116L121 169L126 192L131 165L136 197L141 176L146 185H164L169 178L174 188L179 172L184 191L189 179H205L210 175L215 187L220 168L225 195L230 174L235 185L240 179H258L263 173L268 191L273 163L278 199L283 175L288 187L293 179H310L315 174L320 189L325 168L330 194L335 177H352L357 172L362 191L367 165L372 198L377 174L382 185L387 179H404L409 176L414 187L419 169L424 193L429 178H445L450 174L455 188L460 170L465 191L470 179H487" fill="none" stroke="#52b7a3" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M369 10V222" stroke="#ff5979" stroke-width="2"/>
+      <path d="M362 3H376V12L369 19L362 12Z" fill="#ff5979"/>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="1279" height="399" rx="25.5" fill="none" stroke="#27334a"/>
+</svg>

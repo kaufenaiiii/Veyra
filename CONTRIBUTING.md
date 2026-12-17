@@ -1,37 +1,41 @@
-# An Veyra mitarbeiten
+# Contributing to Veyra
 
-Fehlermeldungen, kleine Verbesserungen und verständliche Vorschläge helfen
-dem Projekt. Beschreibe bei einem Fehler die verwendete Version und die
-Schritte, mit denen er erneut auftritt.
+**English** · [Deutsch](CONTRIBUTING.de.md)
 
-Für größere Änderungen eröffne zuerst eine Diskussion im zugehörigen Issue.
-So können Ziel und Umfang vor der Umsetzung abgestimmt werden.
+Bug reports, small improvements and clear suggestions help the project.
+When reporting a bug, describe the version you used and the steps that make
+it happen again. English, German and Spanish are all fine.
 
-## Änderungen prüfen
+For larger changes, start a discussion in the related issue first. That way
+the goal and scope can be agreed on before the work starts.
 
-Installiere die Abhängigkeiten mit npm.cmd ci. Für Änderungen am Code sind
-npm.cmd run typecheck, npm.cmd test und npm.cmd run build die vorhandenen
-Prüfbefehle. Mit npm.cmd run licenses lassen sich die vorbereiteten
-Lizenznachweise prüfen.
+## Checking changes
 
-Vorschau und Export verwenden dieselbe Render-Pipeline. Änderungen daran
-sollten beide Wege berücksichtigen. Schnittaktionen müssen Rückgängig
-und Wiederholen unterstützen.
+Install the dependencies with npm.cmd ci. For code changes, the available
+checks are npm.cmd run typecheck, npm.cmd test and npm.cmd run build.
+npm.cmd run licenses checks the prepared license records.
 
-Neue Abhängigkeiten benötigen einen Herkunfts- und Lizenznachweis.
-Die konkreten Paketversionen werden in package-lock.json festgehalten.
-Die offenen Punkte für öffentliche Binärpakete stehen in
-[Quellen und Nachweise](docs/QUELLEN-UND-NACHWEISE.md).
+Preview and export use the same render pipeline. Changes to it should take
+both paths into account. Editing actions must support undo and redo.
 
-## Rechte an Beiträgen
+New or changed interface texts need an English and a Spanish translation in
+src/shared/i18n. The German text is the key. node scripts/i18n-check.cjs
+shows what is missing.
 
-Reiche nur Beiträge ein, zu deren Weitergabe du berechtigt bist.
-Beiträge zu Veyras eigenem Code sollen unter der GNU GPL Version 3 mit
-der zusätzlichen DirectML-Erlaubnis aus diesem Repository stehen.
-Fremde Komponenten behalten ihre eigenen Lizenzen und Urheberhinweise.
+New dependencies need a record of their origin and license. The exact package
+versions are kept in package-lock.json. Open points for public binary
+packages are listed in [Sources and evidence](docs/QUELLEN-UND-NACHWEISE.md)
+(German).
 
-## Material für Fehlermeldungen
+## Rights to contributions
 
-Kurze selbst erzeugte Testdateien eignen sich gut, um Fehler nachzustellen.
-Entferne persönliche Angaben aus Screenshots und Protokollen. Teile keine
-Passwörter oder Zugriffsschlüssel.
+Only submit contributions you are entitled to share. Contributions to Veyra's
+own code should be licensed under the GNU GPL version 3 with the additional
+DirectML permission from this repository. Third-party components keep their
+own licenses and copyright notices.
+
+## Material for bug reports
+
+Short test files you made yourself are well suited to reproduce bugs.
+Remove personal details from screenshots and logs. Do not share passwords or
+access keys.
