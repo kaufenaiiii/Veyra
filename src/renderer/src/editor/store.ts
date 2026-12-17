@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import type { JobInfo, MediaCacheInfo } from '@shared/ipc'
-import { createClip, createEmptyProject } from '@shared/project/factory'
+import { createClip, createEmptyProject, projectDisplayName } from '@shared/project/factory'
 import { History, type Command } from '@shared/project/history'
 import { addClip, addMedia, mediaKey, clipsOnTrack, clipEnd, getMedia, projectDuration, trackAccepts } from '@shared/project/timeline'
 import { keyframeAt } from '@shared/project/keyframes'
@@ -258,7 +258,7 @@ export const useEditor = create<EditorState>((set, get) => {
     },
 
     async saveAs() {
-      const path = await window.veyra.projectPickSave(history.state.name)
+      const path = await window.veyra.projectPickSave(projectDisplayName(history.state.name))
       if (!path) return false
       const name = path.split('\\').pop()!.replace(/\.veyra$/i, '')
       history.execute({ label: tr('Projekt umbenennen'), run: (p) => (p.name === name ? p : { ...p, name }) })

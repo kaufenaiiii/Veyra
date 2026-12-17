@@ -24,7 +24,7 @@ export function FormatShape({ id, size = 18 }: { id: FormatId; size?: number }):
 function niceFolder(dir: string): string {
   const parts = dir.split(/[\\/]/).filter(Boolean)
   const docs = parts.findIndex((p) => /^(documents|dokumente)$/i.test(p))
-  if (docs >= 0 && docs > 0 && /^users$/i.test(parts[docs - 2] ?? '')) return ['Dokumente', ...parts.slice(docs + 1)].join(' › ')
+  if (docs >= 0 && docs > 0 && /^users$/i.test(parts[docs - 2] ?? '')) return [t('Dokumente'), ...parts.slice(docs + 1)].join(' › ')
   return parts.length > 3 ? `${parts[0]} › … › ${parts.slice(-2).join(' › ')}` : parts.join(' › ')
 }
 

@@ -5,6 +5,14 @@ export function newId(): string {
   return globalThis.crypto.randomUUID()
 }
 
+const UNTITLED = 'Unbenanntes Projekt'
+
+/**
+ * Name zum Anzeigen: Der Standardname „Unbenanntes Projekt“ erscheint in der eingestellten Sprache
+ * (das leere Start-Projekt entsteht, bevor die Sprache feststeht). Eigene Namen bleiben, wie sie sind.
+ */
+export const projectDisplayName = (name: string): string => (name === UNTITLED ? t(UNTITLED) : name)
+
 /** Leeres Projekt: 16:9, 60 fps, je zwei Video- und Tonspuren. */
 export function createEmptyProject(name = t('Unbenanntes Projekt')): Project {
   return {

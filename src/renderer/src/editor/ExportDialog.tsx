@@ -46,6 +46,7 @@ import { safeFileName } from './srt-save'
 import { useEditor } from './store'
 import { toast } from './toast'
 import { getLocale, tr } from '../i18n'
+import { projectDisplayName } from '@shared/project/factory'
 
 /**
  * Fenster „Video exportieren“ (7.8): Vorlagen, Einstellungen in drei Reitern (Video / Ton / Mehr),
@@ -221,7 +222,7 @@ function Setup(): React.JSX.Element {
   const [s, setS] = useState<ExportSettings>(() => loadSettings(fps))
   const [tab, setTab] = useState<Tab>('video')
   const [onlyRange, setOnlyRange] = useState(hasRange && !!exportRange(project, true))
-  const [name, setName] = useState(() => safeFileName(project.name))
+  const [name, setName] = useState(() => safeFileName(projectDisplayName(project.name)))
   const [dir, setDir] = useState(() => localStorage.getItem(DIR_KEY) ?? '')
   const [note, setNote] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)

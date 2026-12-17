@@ -24,6 +24,7 @@ import { CheckTile } from '../ui/CheckTile'
 import { InfoTip, Section } from '../ui/Section'
 import { Move, Volume2 } from 'lucide-react'
 import { tr, tx } from '../i18n'
+import { projectDisplayName } from '@shared/project/factory'
 
 /** Kopf der Eigenschaften: Vorschaubild + Name + Art – oder ein Titel */
 function Head(props: { title: string; sub?: string; thumb?: string | null; tip?: string }): React.JSX.Element {
@@ -176,7 +177,7 @@ export function Inspector(): React.JSX.Element {
       <>
         <div className="space-y-2 rounded-tile border border-white/6 bg-white/[0.03] p-3">
           <div className="flex items-center gap-1">
-            <div className="min-w-0 flex-1 truncate font-semibold">{project.name}</div>
+            <div className="min-w-0 flex-1 truncate font-semibold">{projectDisplayName(project.name)}</div>
             <InfoTip text={tr('Das Bildformat (Quer, Hochkant, Quadrat) stellst du oben über dem Video ein. Wähle einen Clip in der Timeline, um Lage, Effekte, Ton und Tempo einzustellen – oder einen Text, um ihn zu gestalten. Übergänge: mit der Maus auf einen Schnitt zwischen zwei Videos fahren und auf „+“ klicken.')} />
           </div>
           <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-xs text-muted">

@@ -601,7 +601,7 @@ export function Timeline(): React.JSX.Element {
           popoverTarget="timeline-more"
           data-action="timeline-more"
         >
-          Mehr <ChevronDown size={14} />
+          {tr('Mehr')} <ChevronDown size={14} />
         </button>
         <div
           id="timeline-more"

@@ -23,6 +23,7 @@ import { EditorNewProjectDialog, runLauncherAction, useNewProjectDialog } from '
 import { AskDialog, askOpen } from './ui/AskDialog'
 import { TechTest } from './techtest/TechTest'
 import { t, useLanguage } from './i18n'
+import { projectDisplayName } from '@shared/project/factory'
 
 // Dateien, die NEBEN eine Ablagefläche fallen, sollen nicht das Fenster "öffnen".
 window.addEventListener('dragover', (e) => e.preventDefault())
@@ -145,7 +146,7 @@ export function App(): React.JSX.Element {
 }
 
 function EmbeddedLauncher(): React.JSX.Element {
-  const name = useEditor((s) => s.project.name)
+  const name = projectDisplayName(useEditor((s) => s.project.name))
   const dirty = useEditor((s) => s.dirty)
   const hasWork = useEditor((s) => !!s.filePath || s.project.clips.length > 0 || s.project.media.length > 0)
   const activeFile = useEditor((s) => s.filePath)

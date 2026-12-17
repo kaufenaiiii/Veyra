@@ -17,6 +17,7 @@ import { applyPreset, useLayout } from './layout-store'
 import { runCommand } from './shortcuts'
 import { useEditor } from './store'
 import { t, tx } from '../i18n'
+import { projectDisplayName } from '@shared/project/factory'
 
 /** Befehle, die auch außerhalb der Editor-Ansicht gelten (alle anderen wechseln erst in den Editor) */
 const FILE_COMMANDS = new Set(['new', 'open', 'save', 'saveAs', 'settings', 'shortcuts'])
@@ -57,7 +58,7 @@ function useDismiss(open: boolean, close: () => void): React.RefObject<HTMLDivEl
  */
 export function EditorHeader(): React.JSX.Element {
   const view = useView((s) => s.view)
-  const name = useEditor((s) => s.project.name)
+  const name = projectDisplayName(useEditor((s) => s.project.name))
   const dirty = useEditor((s) => s.dirty)
   const saved = useEditor((s) => !!s.filePath)
   const format = useEditor((s) => formatOf(s.project))
@@ -161,7 +162,7 @@ function LayoutMenu(): React.JSX.Element {
         onClick={() => setOpen(!open)}
         className={`flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium text-[#d4d9e4] transition-colors duration-200 hover:bg-white/10 ${open ? 'bg-white/10' : 'bg-white/5'}`}
       >
-        <LayoutPanelTop size={15} /> Layout
+        <LayoutPanelTop size={15} /> {t('Layout')}
       </button>
       {open && (
         <div data-layout-menu className="glass animate-pop absolute top-11 right-0 z-40 flex w-[290px] origin-top-right flex-col gap-0.5 rounded-[16px] p-2">

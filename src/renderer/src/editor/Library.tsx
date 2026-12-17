@@ -29,7 +29,7 @@ export function Library(): React.JSX.Element {
             aria-selected={tab === id}
             data-tab={id}
             onClick={() => useLibrary.setState({ tab: id })}
-            className={`flex h-[54px] min-w-0 flex-1 flex-col items-center justify-center gap-[5px] rounded-[12px] text-[11px] font-medium transition-colors duration-200 ${
+            className={`flex h-[54px] min-w-0 flex-auto flex-col px-1 items-center justify-center gap-[5px] rounded-[12px] text-[11px] font-medium transition-colors duration-200 ${
               tab === id ? 'bg-accent/14 text-accent-hover' : 'text-muted hover:bg-white/6 hover:text-white'
             }`}
           >
