@@ -2,6 +2,7 @@ import { CubeLutError, parseCube, type CubeLut } from '@shared/effects/cube-lut'
 import { mediaUrl } from '@shared/media-url'
 import type { EffectRef, Project } from '@shared/project/types'
 import { EFFECTS } from './effects'
+import { t } from '../i18n'
 
 /**
  * LUT-Dateien (.cube) für Effekte: einmal laden, dann behalten.
@@ -27,12 +28,12 @@ export function loadLut(path: string): Promise<CubeLut | null> {
   const promise = (async (): Promise<CubeLut | null> => {
     try {
       const res = await fetch(mediaUrl(path))
-      if (!res.ok) throw new CubeLutError('Datei nicht gefunden')
+      if (!res.ok) throw new CubeLutError(t('Datei nicht gefunden'))
       const lut = parseCube(await res.text())
       cache.set(path, { state: 'ok', lut })
       return lut
     } catch (err) {
-      const message = err instanceof CubeLutError ? err.message : `Datei nicht lesbar (${String(err)})`
+      const message = err instanceof CubeLutError ? err.message : t('Datei nicht lesbar ({error})', { error: String(err) })
       cache.set(path, { state: 'error', message })
       try {
         window.veyra.log('warn', `LUT „${path}“: ${message}`)

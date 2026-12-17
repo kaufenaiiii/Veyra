@@ -59,7 +59,7 @@ export function SilencePanel(): React.JSX.Element {
     if (!ranges.length) return
     const cuts = ranges
     const before = projectDuration(useEditor.getState().project)
-    useEditor.getState().exec({ label: `Stille entfernen (${cuts.length} Pausen)`, run: (p) => removeTimeRanges(p, cuts) })
+    useEditor.getState().exec({ label: t('Stille entfernen ({n} Pausen)', { n: cuts.length }), run: (p) => removeTimeRanges(p, cuts) })
     useEditor.getState().select([])
     const after = projectDuration(useEditor.getState().project)
     closeSilenceTool()
@@ -133,7 +133,7 @@ export function SilencePanel(): React.JSX.Element {
             </div>
           </>
         )}
-        {missing.length > 0 && <div className="mt-1 text-danger">Tonwelle wird noch berechnet: {missing.join(', ')} – diese Stellen werden noch nicht geprüft.</div>}
+        {missing.length > 0 && <div className="mt-1 text-danger">{t('Tonwelle wird noch berechnet: {list} – diese Stellen werden noch nicht geprüft.', { list: missing.join(', ') })}</div>}
       </div>
 
       {/* bleibt unten sichtbar, auch wenn das Panel scrollt */}

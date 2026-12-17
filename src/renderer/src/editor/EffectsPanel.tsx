@@ -141,7 +141,7 @@ function EffectCard(props: { clipId: string; effect: EffectRef; index: number; c
 }
 
 function MissingEffect({ id }: { id: string }): React.JSX.Element {
-  return <p className="text-xs text-muted">Effekt „{id}“ ist in dieser Veyra-Version nicht vorhanden (Plugin-Ordner fehlt). Er wird übersprungen.</p>
+  return <p className="text-xs text-muted">{t('Effekt „{id}“ ist in dieser Veyra-Version nicht vorhanden (Plugin-Ordner fehlt). Er wird übersprungen.', { id })}</p>
 }
 
 /** Regler/Farben/Schalter eines Effekts; Profi-Einstellungen hinter „Mehr“. */

@@ -35,7 +35,7 @@ export function addTransition(clipId: string, pluginId: string): boolean {
   if (!m || !canHaveTransition(s.project, clip)) return false
   const old = clip.transition
   const ref = createTransitionRef(pluginId, defaultParams(m), old?.duration ?? m.duration)
-  s.exec({ label: old ? `Übergang: ${m.name}` : `Übergang hinzufügen (${m.name})`, run: (p) => setTransition(p, clipId, ref) })
+  s.exec({ label: old ? tr('Übergang: {name}', { name: tr(m.name) }) : tr('Übergang hinzufügen ({name})', { name: tr(m.name) }), run: (p) => setTransition(p, clipId, ref) })
   const ok = !!transitionOf(useEditor.getState().project, clipId)
   if (ok) useEditor.getState().selectTransition(clipId)
   return ok
@@ -45,7 +45,7 @@ export function addTransition(clipId: string, pluginId: string): boolean {
 export function switchTransition(clipId: string, pluginId: string): void {
   const m = TRANSITIONS.get(pluginId)
   if (!m) return
-  useEditor.getState().exec({ label: `Übergang: ${m.name}`, run: (p) => updateTransition(p, clipId, { pluginId, params: defaultParams(m) }) })
+  useEditor.getState().exec({ label: tr('Übergang: {name}', { name: tr(m.name) }), run: (p) => updateTransition(p, clipId, { pluginId, params: defaultParams(m) }) })
 }
 
 export function setTransitionDuration(clipId: string, seconds: number): void {
@@ -57,7 +57,7 @@ export function setTransitionParam(clipId: string, pluginId: string, paramId: st
   if (!param) return
   const v = sanitizeParam(param, value)
   useEditor.getState().exec({
-    label: `${nameOf(pluginId)}: ${param.name}`,
+    label: `${tr(nameOf(pluginId))}: ${tr(param.name)}`,
     mergeKey: `tr:${clipId}:${paramId}`,
     run: (p) => updateTransition(p, clipId, { params: { [paramId]: v } })
   })
@@ -66,13 +66,13 @@ export function setTransitionParam(clipId: string, pluginId: string, paramId: st
 export function resetTransitionParams(clipId: string, pluginId: string): void {
   const m = TRANSITIONS.get(pluginId)
   if (!m) return
-  useEditor.getState().exec({ label: `${m.name}: Standardwerte`, run: (p) => updateTransition(p, clipId, { params: defaultParams(m) }) })
+  useEditor.getState().exec({ label: tr('{name}: Standardwerte', { name: tr(m.name) }), run: (p) => updateTransition(p, clipId, { params: defaultParams(m) }) })
 }
 
 export function deleteTransition(clipId: string): void {
   const clip = getClip(useEditor.getState().project, clipId)
   const name = clip?.type === 'media' && clip.transition ? nameOf(clip.transition.pluginId) : ''
-  useEditor.getState().exec({ label: `Übergang entfernen${name ? ` (${name})` : ''}`, run: (p) => removeTransition(p, clipId) })
+  useEditor.getState().exec({ label: name ? tr('Übergang entfernen ({name})', { name: tr(name) }) : tr('Übergang entfernen'), run: (p) => removeTransition(p, clipId) })
 }
 
 /** So nah (Sekunden) muss der Abspielkopf an einem Schnitt sein, damit ein Klick im Reiter ihn trifft */

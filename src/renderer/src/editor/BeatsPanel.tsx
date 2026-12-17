@@ -24,7 +24,7 @@ export function BeatsPanel({ clip }: { clip: MediaClip }): React.JSX.Element | n
   if (running) {
     body = (
       <p className="text-xs text-muted" data-beats-status="running">
-        Beats werden gesucht … {job ? `${Math.round(job.progress * 100)} %` : ''}
+        {t('Beats werden gesucht …')} {job ? `${Math.round(job.progress * 100)} %` : ''}
       </p>
     )
   } else if (clip.beats && r) {
@@ -33,13 +33,13 @@ export function BeatsPanel({ clip }: { clip: MediaClip }): React.JSX.Element | n
         <p className="text-xs" data-beats-info>
           {here.length ? (
             <>
-              <span className="font-medium">{r.tempo ? `${Math.round(r.tempo)} BPM` : ''}</span> · {here.length} Beats auf diesem Clip
+              <span className="font-medium">{r.tempo ? `${Math.round(r.tempo)} BPM` : ''}</span> · {t('{n} Beats auf diesem Clip', { n: here.length })}
             </>
           ) : (
             t('Keine Beats gefunden – kein gleichmäßiger Takt erkannt.')
           )}
         </p>
-        {here.length > 0 && <p className="text-xs text-muted">Striche auf dem Clip, lange Striche = Taktanfang. Clips rasten an den Beats ein (Magnet), ↑/↓ springt von Beat zu Beat.</p>}
+        {here.length > 0 && <p className="text-xs text-muted">{t('Striche auf dem Clip, lange Striche = Taktanfang. Clips rasten an den Beats ein (Magnet), ↑/↓ springt von Beat zu Beat.')}</p>}
         <button type="button" data-action="beats-hide" className={btn} onClick={() => hideBeats(clip.id)}>
           <EyeOff size={12} /> {t('Ausblenden')}
         </button>

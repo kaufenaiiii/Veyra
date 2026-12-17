@@ -125,7 +125,7 @@ export function chooseCaptionPreset(id: string): void {
   useSpeech.setState({ captionPreset: id })
   const s = useEditor.getState()
   if (!allCaptions(s.project).length) return
-  s.exec({ label: `Untertitel-Stil: ${preset.name}`, run: (p) => applyCaptionLook(p, presetLook(id)) })
+  s.exec({ label: t('Untertitel-Stil: {name}', { name: t(preset.name) }), run: (p) => applyCaptionLook(p, presetLook(id)) })
 }
 
 /** Aussehen eines Untertitels auf alle übertragen (ein Rückgängig-Schritt). */

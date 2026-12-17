@@ -8,7 +8,7 @@ import { effectThumbs } from '../render/effect-thumbs'
 import { addEffectClip, applyEffectFromLibrary, EFFECT_DRAG_TYPE, effectTargetClip, setDraggedEffect } from './effect-actions'
 import { useEditor } from './store'
 import { useLibrary } from './text-library'
-import { tr } from '../i18n'
+import { tn, tr } from '../i18n'
 
 /** Reiter „Effekte“: alle Effekte als Kacheln mit Vorschaubild, nach Kategorie. */
 export function EffectLibrary(): React.JSX.Element {
@@ -33,7 +33,7 @@ export function EffectLibrary(): React.JSX.Element {
         <p className="mb-2 rounded-control bg-surface-2 px-2 py-1.5 text-xs text-muted" data-effect-target={target ?? ''}>
           {targetName ? (
             <>
-              Klick legt den Effekt nur auf <span className="text-text">{targetName.length > 32 ? `${targetName.slice(0, 30)}…` : targetName}</span>.
+              {tn('Klick legt den Effekt nur auf {name}.', { name: <span className="text-text">{targetName.length > 32 ? `${targetName.slice(0, 30)}…` : targetName}</span> })}
             </>
           ) : (
             <>{tr('Klick setzt einen Effekt-Clip an den Abspielkopf – er wirkt auf alle Videos darunter.')}</>

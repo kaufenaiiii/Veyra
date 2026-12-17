@@ -24,6 +24,7 @@ import {
   type TrackKind,
   type Transform
 } from './types'
+import { t } from '../i18n'
 
 /**
  * Projektdatei (.veyra) = JSON:
@@ -83,15 +84,15 @@ export function deserializeProject(json: string, paths: PathMapper): LoadResult 
   try {
     raw = JSON.parse(json)
   } catch {
-    throw new ProjectFileError('Die Projektdatei ist beschädigt (kein gültiges JSON).')
+    throw new ProjectFileError(t('Die Projektdatei ist beschädigt (kein gültiges JSON).'))
   }
   if (!isObject(raw) || raw['format'] !== FILE_FORMAT || !isObject(raw['project'])) {
-    throw new ProjectFileError('Das ist keine Veyra-Projektdatei.')
+    throw new ProjectFileError(t('Das ist keine Veyra-Projektdatei.'))
   }
   const version = Number(raw['version'])
-  if (!Number.isFinite(version)) throw new ProjectFileError('Die Projektdatei hat keine Versionsnummer.')
+  if (!Number.isFinite(version)) throw new ProjectFileError(t('Die Projektdatei hat keine Versionsnummer.'))
   if (version > PROJECT_VERSION) {
-    throw new ProjectFileError('Diese Projektdatei stammt aus einer neueren Veyra-Version. Bitte Veyra aktualisieren.')
+    throw new ProjectFileError(t('Diese Projektdatei stammt aus einer neueren Veyra-Version. Bitte Veyra aktualisieren.'))
   }
   const data = migrate(raw['project'] as Record<string, unknown>, version)
 

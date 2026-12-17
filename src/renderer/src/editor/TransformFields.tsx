@@ -85,13 +85,13 @@ export function TransformFields({ clip, hints = true }: { clip: PlacedClip; hint
 
 /** Raute neben einem Regler: leer = keine Keyframes, Umriss in Akzentfarbe = Keyframes woanders, gefüllt = Keyframe hier. */
 function KeyframeToggle(props: { group: KeyframeGroup; state: GroupKeyframeState; dim: boolean; onClick: () => void }): React.JSX.Element {
-  const name = KEYFRAME_GROUP_NAMES[props.group]
+  const name = t(KEYFRAME_GROUP_NAMES[props.group])
   const title =
     props.state === 'on'
-      ? `Keyframe hier entfernen (${name})`
+      ? t('Keyframe hier entfernen ({name})', { name })
       : props.state === 'off'
-        ? `Keyframe hier setzen (${name})`
-        : `Keyframe setzen (${name}) – danach ändert sich der Wert über die Zeit`
+        ? t('Keyframe hier setzen ({name})', { name })
+        : t('Keyframe setzen ({name}) – danach ändert sich der Wert über die Zeit', { name })
   return (
     <button
       type="button"
@@ -115,7 +115,7 @@ function KeyframeBar(props: { clip: PlacedClip; playhead: number; inside: boolea
     return (
       <p className="text-xs text-muted" data-kf-bar="empty">
         <Diamond size={11} className="mr-1 inline" />
-        neben einem Regler setzt einen Keyframe am Abspielkopf. Zwei Keyframes mit verschiedenen Werten = Bewegung (z. B. langsamer Zoom).
+        {t('neben einem Regler setzt einen Keyframe am Abspielkopf. Zwei Keyframes mit verschiedenen Werten = Bewegung (z. B. langsamer Zoom).')}
       </p>
     )
   }

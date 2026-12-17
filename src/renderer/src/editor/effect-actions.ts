@@ -74,7 +74,7 @@ export function setEffectParam(clipId: string, effectId: string, pluginId: strin
   if (!param) return
   const v = sanitizeParam(param, value)
   useEditor.getState().exec({
-    label: `${nameOf(pluginId)}: ${param.name}`,
+    label: `${t(nameOf(pluginId))}: ${t(param.name)}`,
     mergeKey: `fx:${clipId}:${effectId}:${paramId}`,
     run: (p) => updateEffect(p, clipId, effectId, { params: { [paramId]: v } })
   })
@@ -84,11 +84,11 @@ export function setEffectParam(clipId: string, effectId: string, pluginId: strin
 export function resetEffectParams(clipId: string, effectId: string, pluginId: string): void {
   const m = EFFECTS.get(pluginId)
   if (!m) return
-  useEditor.getState().exec({ label: `${m.name}: Standardwerte`, run: (p) => updateEffect(p, clipId, effectId, { params: defaultParams(m) }) })
+  useEditor.getState().exec({ label: t('{name}: Standardwerte', { name: t(m.name) }), run: (p) => updateEffect(p, clipId, effectId, { params: defaultParams(m) }) })
 }
 
 export function setEffectEnabled(clipId: string, effectId: string, pluginId: string, enabled: boolean): void {
-  useEditor.getState().exec({ label: `${nameOf(pluginId)} ${enabled ? 'an' : 'aus'}`, run: (p) => updateEffect(p, clipId, effectId, { enabled }) })
+  useEditor.getState().exec({ label: enabled ? t('{name} an', { name: t(nameOf(pluginId)) }) : t('{name} aus', { name: t(nameOf(pluginId)) }), run: (p) => updateEffect(p, clipId, effectId, { enabled }) })
 }
 
 export function removeEffect(clipId: string, effectId: string, pluginId: string): void {

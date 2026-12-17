@@ -148,7 +148,7 @@ export const useEditor = create<EditorState>((set, get) => {
         sync()
         playback?.projectChanged()
         const ps = history.state.settings
-        if (waiting && !ps.matchFirstVideo) toast(`Wie dein erstes Video: ${ps.width}×${ps.height}, ${ps.fps} Bilder pro Sekunde`)
+        if (waiting && !ps.matchFirstVideo) toast(tr('Wie dein erstes Video: {w}×{h}, {fps} Bilder pro Sekunde', { w: ps.width, h: ps.height, fps: ps.fps }))
       }
     },
     undo() {
@@ -164,7 +164,7 @@ export const useEditor = create<EditorState>((set, get) => {
       if (history.redo()) {
         sync()
         playback?.projectChanged()
-        toast(`Wiederholt: ${label}`)
+        toast(tr('Wiederholt: {action}', { action: label ?? '' }))
       }
     },
     setPlayhead(t) {

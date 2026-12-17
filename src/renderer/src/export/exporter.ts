@@ -32,6 +32,7 @@ import { videoSpan } from '@shared/project/transitions'
 import { preloadLuts } from '../render/lut-cache'
 import { cutoutLayerOf, ExportMaskLane, matteFilesFor, preloadCutoutImages } from '../preview/mask-source'
 import { frameOfSample, loadImage, newAudioSink, newVideoSink, openHandle } from '../preview/media-cache'
+import { t } from '../i18n'
 
 /**
  * Export: rendert Bild für Bild über DIESELBE Render-Pipeline wie die Vorschau (GlRenderer),
@@ -241,7 +242,7 @@ export async function runExport(req: ExportRequest, io: ExportIo, hardware: bool
   const audioCodec: AudioCodec = containerInfo(req.container).audio
   const audioQuality = new Quality({ bitrate: req.audioBitrate })
   if (!(await canEncodeAudio(audioCodec, { numberOfChannels: req.channels, sampleRate: req.sampleRate, quality: audioQuality })))
-    throw new Error(`Ton ${audioCodec.toUpperCase()} mit ${req.audioBitrate / 1000} kbit/s, ${req.sampleRate} Hz kann dieser PC nicht erzeugen`)
+    throw new Error(t('Ton {codec} mit {kbps} kbit/s, {hz} Hz kann dieser PC nicht erzeugen', { codec: audioCodec.toUpperCase(), kbps: req.audioBitrate / 1000, hz: req.sampleRate }))
 
   // Lautstärke angleichen: erst messen (≈ 10 % des Balkens), dann mit dieser Verstärkung exportieren
   const share = req.normalize ? 0.1 : 0

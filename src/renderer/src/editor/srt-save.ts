@@ -22,7 +22,7 @@ export async function saveSrt(path?: string): Promise<string | null> {
   try {
     await window.veyra.srtWrite(target, toSrt(cues))
   } catch (e) {
-    toast(`Untertitel-Datei konnte nicht gespeichert werden (Details: Hilfe → Logs öffnen)`, 'error')
+    toast(t('Untertitel-Datei konnte nicht gespeichert werden (Details: Hilfe → Logs öffnen)'), 'error')
     window.veyra.log('error', `SRT speichern fehlgeschlagen: ${String(e)}`)
     return null
   }

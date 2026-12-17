@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 /**
  * LUT-Dateien im .cube-Format (Adobe/Resolve) lesen – reine Funktion, gut testbar.
  *
@@ -42,13 +43,13 @@ export function parseCube(text: string): CubeLut {
           break
         }
         case 'LUT_1D_SIZE':
-          throw new CubeLutError('1D-LUTs werden nicht unterstützt – bitte eine 3D-LUT (LUT_3D_SIZE) verwenden')
+          throw new CubeLutError(t('1D-LUTs werden nicht unterstützt – bitte eine 3D-LUT (LUT_3D_SIZE) verwenden'))
         case 'DOMAIN_MIN':
         case 'DOMAIN_MAX': {
           const want = word.toUpperCase() === 'DOMAIN_MIN' ? 0 : 1
           const nums = rest.split(/\s+/).map(Number)
           if (nums.length !== 3 || nums.some((x) => Math.abs(x - want) > 1e-6)) {
-            throw new CubeLutError(`Nur LUTs mit Bereich 0…1 werden unterstützt (${word} ${rest})`)
+            throw new CubeLutError(t('Nur LUTs mit Bereich 0…1 werden unterstützt ({detail})', { detail: `${word} ${rest}` }))
           }
           break
         }
@@ -58,16 +59,16 @@ export function parseCube(text: string): CubeLut {
       }
       continue
     }
-    if (!values) throw new CubeLutError(`Werte vor LUT_3D_SIZE (Zeile ${i + 1})`)
+    if (!values) throw new CubeLutError(t('Werte vor LUT_3D_SIZE (Zeile {line})', { line: i + 1 }))
     const nums = line.split(/\s+/).map(Number)
-    if (nums.length < 3 || nums.slice(0, 3).some((x) => !Number.isFinite(x))) throw new CubeLutError(`Zeile ${i + 1} ist kein „r g b“: ${line.slice(0, 40)}`)
-    if (n >= values.length) throw new CubeLutError(`Zu viele Werte – erwartet ${size}³ = ${size ** 3} Zeilen`)
+    if (nums.length < 3 || nums.slice(0, 3).some((x) => !Number.isFinite(x))) throw new CubeLutError(t('Zeile {line} ist kein „r g b“: {text}', { line: i + 1, text: line.slice(0, 40) }))
+    if (n >= values.length) throw new CubeLutError(t('Zu viele Werte – erwartet {size}³ = {rows} Zeilen', { size, rows: size ** 3 }))
     values[n++] = nums[0]
     values[n++] = nums[1]
     values[n++] = nums[2]
   }
-  if (!values) throw new CubeLutError('Keine 3D-LUT gefunden (LUT_3D_SIZE fehlt)')
-  if (n !== values.length) throw new CubeLutError(`Zu wenige Werte – erwartet ${size}³ = ${size ** 3} Zeilen, gefunden ${n / 3}`)
+  if (!values) throw new CubeLutError(t('Keine 3D-LUT gefunden (LUT_3D_SIZE fehlt)'))
+  if (n !== values.length) throw new CubeLutError(t('Zu wenige Werte – erwartet {size}³ = {rows} Zeilen, gefunden {found}', { size, rows: size ** 3, found: n / 3 }))
   return { title, size, data: values }
 }
 

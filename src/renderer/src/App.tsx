@@ -22,7 +22,7 @@ import { Launcher } from './launcher/Launcher'
 import { EditorNewProjectDialog, runLauncherAction, useNewProjectDialog } from './launcher/editor-side'
 import { AskDialog, askOpen } from './ui/AskDialog'
 import { TechTest } from './techtest/TechTest'
-import { useLanguage } from './i18n'
+import { t, useLanguage } from './i18n'
 
 // Dateien, die NEBEN eine Ablagefläche fallen, sollen nicht das Fenster "öffnen".
 window.addEventListener('dragover', (e) => e.preventDefault())
@@ -149,5 +149,5 @@ function EmbeddedLauncher(): React.JSX.Element {
   const dirty = useEditor((s) => s.dirty)
   const hasWork = useEditor((s) => !!s.filePath || s.project.clips.length > 0 || s.project.media.length > 0)
   const activeFile = useEditor((s) => s.filePath)
-  return <Launcher activeFile={activeFile} windowed={false} run={runLauncherAction} back={hasWork ? { label: `${name}${dirty ? ' (ungespeichert)' : ''}`, onClick: () => showView('editor') } : undefined} />
+  return <Launcher activeFile={activeFile} windowed={false} run={runLauncherAction} back={hasWork ? { label: dirty ? t('{name} (ungespeichert)', { name }) : name, onClick: () => showView('editor') } : undefined} />
 }

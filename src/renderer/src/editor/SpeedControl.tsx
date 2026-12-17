@@ -23,7 +23,7 @@ export function changeSpeed(clipId: string, speed: number): void {
   if (!clip) return
   if (!canChangeSpeed(s.project, clip)) return toast(t('Die Spur ist gesperrt – erst entsperren.'))
   const v = sanitizeSpeed(speed)
-  s.exec({ label: `Geschwindigkeit ${formatSpeed(v)}`, run: (p) => setClipSpeed(p, clipId, v) })
+  s.exec({ label: t('Geschwindigkeit {speed}', { speed: formatSpeed(v) }), run: (p) => setClipSpeed(p, clipId, v) })
 }
 
 /** Kurve setzen (oder mit null entfernen) – ein Rückgängig-Schritt. */
@@ -99,7 +99,7 @@ function SteadySpeed({ clip }: { clip: MediaClip }): React.JSX.Element {
           data-speed-input
           disabled={!usable}
           aria-label={t('Geschwindigkeit eingeben')}
-          title={`${formatSpeed(MIN_SPEED)} bis ${formatSpeed(MAX_SPEED)} – eintippen und Enter`}
+          title={t('{min} bis {max} – eintippen und Enter', { min: formatSpeed(MIN_SPEED), max: formatSpeed(MAX_SPEED) })}
           value={typed ?? formatSpeed(shown)}
           onFocus={(e) => {
             setTyped(String(shown).replace('.', ','))
