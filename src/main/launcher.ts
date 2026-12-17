@@ -4,6 +4,7 @@ import { IPC, type LauncherAction, type LauncherResult, type WindowControl } fro
 import { log } from './logger'
 import { loadRenderer, preloadPath } from './window-load'
 import { splashFallback, type Splash } from './splash'
+import { t } from '@shared/i18n'
 
 /**
  * Launcher wie bei CapCut: eigenes, randloses Fenster (Neues Projekt, Öffnen, Zuletzt geöffnet).
@@ -54,8 +55,8 @@ export function createLauncher(splash: Splash | null = null): BrowserWindow {
   }
   win.once('ready-to-show', () => (splash ? splash.handOver(show) : show()))
   if (splash) {
-    splash.status('Oberfläche wird geladen …')
-    win.webContents.once('dom-ready', () => splash.status('Projekte werden gesucht …'))
+    splash.status(t('Oberfläche wird geladen …'))
+    win.webContents.once('dom-ready', () => splash.status(t('Projekte werden gesucht …')))
     win.on('closed', () => splash.close())
     splashFallback(() => {
       if (shown) return
@@ -102,7 +103,7 @@ function fadeOutAndHide(win: BrowserWindow): Promise<void> {
 /** Auftrag im Editor ausführen; bei Erfolg Editor zeigen und Launcher ausblenden */
 export async function runInEditor(action: LauncherAction): Promise<LauncherResult> {
   const ed = editor?.()
-  if (!ed || ed.isDestroyed()) return { ok: false, message: 'Der Editor ist nicht bereit.' }
+  if (!ed || ed.isDestroyed()) return { ok: false, message: t('Der Editor ist nicht bereit.') }
   await whenEditorReady()
   const id = nextId++
   const result = await new Promise<LauncherResult>((resolve) => {

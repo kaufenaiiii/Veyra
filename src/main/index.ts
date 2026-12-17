@@ -24,6 +24,7 @@ import { automaticTestRun } from './test-mode'
 import { Splash, splashFallback } from './splash'
 import { createLauncher, editorReloading, launcherWindow, registerLauncherIpc, runInEditor } from './launcher'
 import appIcon from '../../build/icon.png?asset'
+import { t } from '@shared/i18n'
 
 /** Hauptfenster (Export-Fenster sind unsichtbare Nebenfenster) */
 let mainWindow: BrowserWindow | null = null
@@ -226,8 +227,8 @@ function createWindow(splash: Splash | null = null, showNow = true): void {
       splash.close()
       show()
     })
-    splash.status('Oberfläche wird geladen …')
-    win.webContents.once('dom-ready', () => splash.status('Projekt wird vorbereitet …'))
+    splash.status(t('Oberfläche wird geladen …'))
+    win.webContents.once('dom-ready', () => splash.status(t('Projekt wird vorbereitet …')))
     win.on('closed', () => splash.close())
   }
   win.webContents.once('did-finish-load', () => (startup.pageLoaded = sinceStart()))
@@ -270,20 +271,20 @@ ipcMain.on(IPC.log, (_e, level: LogLevel, message: string) => log(level, `[UI] $
 
 ipcMain.handle(IPC.pickMedia, async () => {
   const r = await dialog.showOpenDialog({
-    title: 'Medien importieren',
+    title: t('Medien importieren'),
     properties: ['openFile', 'multiSelections'],
     filters: [
-      { name: 'Alle Medien', extensions: [...VIDEO_EXT, ...AUDIO_EXT, ...IMAGE_EXT] },
-      { name: 'Videos', extensions: VIDEO_EXT },
-      { name: 'Ton', extensions: AUDIO_EXT },
-      { name: 'Bilder', extensions: IMAGE_EXT }
+      { name: t('Alle Medien'), extensions: [...VIDEO_EXT, ...AUDIO_EXT, ...IMAGE_EXT] },
+      { name: t('Videos'), extensions: VIDEO_EXT },
+      { name: t('Ton'), extensions: AUDIO_EXT },
+      { name: t('Bilder'), extensions: IMAGE_EXT }
     ]
   })
   return r.canceled ? [] : r.filePaths
 })
 ipcMain.handle(IPC.lutPickPath, async (e) => {
   const win = BrowserWindow.fromWebContents(e.sender)
-  const opts = { title: 'LUT-Datei wählen', properties: ['openFile' as const], filters: [{ name: 'LUT (3D, .cube)', extensions: ['cube'] }] }
+  const opts = { title: t('LUT-Datei wählen'), properties: ['openFile' as const], filters: [{ name: t('LUT (3D, .cube)'), extensions: ['cube'] }] }
   const r = win ? await dialog.showOpenDialog(win, opts) : await dialog.showOpenDialog(opts)
   return r.canceled || !r.filePaths[0] ? null : r.filePaths[0]
 })
@@ -315,6 +316,7 @@ app.whenReady().then(() => {
   handleMediaProtocol()
   // Startfenster wie bei DaVinci – nicht bei automatischen Tests (dort zählt die Startzeit).
   // Danach der Launcher; gleich in den Editor bei Projekt-Datei, Wiederherstellen oder Tests.
+  getSettings() // legt auch die Sprache fest – vor dem Startfenster
   const test = automaticTestRun()
   const direct = test || !!startupFile || recoveryPending()
   const splash = test ? null : new Splash(app.getVersion(), appIcon)

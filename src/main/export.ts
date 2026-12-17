@@ -8,6 +8,7 @@ import { srtPathFor } from '@shared/srt'
 import { enqueueJob, type JobHandle } from './jobs'
 import { log } from './logger'
 import { loadRenderer, preloadPath } from './window-load'
+import { t, tx } from '@shared/i18n'
 
 /**
  * Export: läuft in einem eigenen, unsichtbaren Fenster (eigener Prozess) – so bleibt die
@@ -36,7 +37,7 @@ function taskbarProgress(p: number): void {
 }
 
 const VIDEO_EXT = /\.(mp4|mov|mkv|webm)$/i
-const EXT_NAMES: Record<string, string> = { mp4: 'MP4-Video', mov: 'MOV-Video (Apple)', mkv: 'MKV-Video', webm: 'WebM-Video' }
+const EXT_NAMES: Record<string, string> = { mp4: tx('MP4-Video'), mov: tx('MOV-Video (Apple)'), mkv: tx('MKV-Video'), webm: tx('WebM-Video') }
 
 function startExport(req: ExportRequest, onProgress: (p: number) => void): JobHandle {
   const tmp = `${req.outPath}.veyra-teil`
@@ -112,7 +113,7 @@ function startExport(req: ExportRequest, onProgress: (p: number) => void): JobHa
     }
     running.set(wcId, entry)
     win.webContents.on('render-process-gone', (_e, d) => entry.finish(new Error(`Export-Prozess beendet: ${d.reason}`)))
-    file.catch((err: unknown) => entry.finish(new Error(`Datei kann nicht geschrieben werden: ${String(err)}`)))
+    file.catch((err: unknown) => entry.finish(new Error(t('Datei kann nicht geschrieben werden: {error}', { error: String(err) }))))
     loadRenderer(win, 'export').catch((err: unknown) => entry.finish(new Error(`Export-Fenster: ${String(err)}`)))
   })
 
@@ -142,7 +143,7 @@ export function registerExportIpc(): void {
   ipcMain.handle(IPC.exportPickPath, async (e, defaultPath: string, ext: string) => {
     const win = BrowserWindow.fromWebContents(e.sender)
     const x = EXT_NAMES[ext] ? ext : 'mp4'
-    const opts = { title: 'Video exportieren', defaultPath, filters: [{ name: EXT_NAMES[x], extensions: [x] }] }
+    const opts = { title: t('Video exportieren'), defaultPath, filters: [{ name: t(EXT_NAMES[x]!), extensions: [x] }] }
     const r = win ? await dialog.showSaveDialog(win, opts) : await dialog.showSaveDialog(opts)
     return r.canceled || !r.filePath ? null : r.filePath
   })
@@ -151,7 +152,7 @@ export function registerExportIpc(): void {
     enqueueJob({
       kind: 'export',
       key: `export:${req.outPath}`,
-      label: `Export: ${basename(req.outPath)}`,
+      label: t('Export: {file}', { file: basename(req.outPath) }),
       lane: 'export',
       start: (p) =>
         startExport(req, (x) => {
@@ -162,7 +163,7 @@ export function registerExportIpc(): void {
   })
   ipcMain.handle(IPC.srtPickPath, async (e, defaultPath: string) => {
     const win = BrowserWindow.fromWebContents(e.sender)
-    const opts = { title: 'Untertitel speichern', defaultPath, filters: [{ name: 'Untertitel (SRT)', extensions: ['srt'] }] }
+    const opts = { title: t('Untertitel speichern'), defaultPath, filters: [{ name: t('Untertitel (SRT)'), extensions: ['srt'] }] }
     const r = win ? await dialog.showSaveDialog(win, opts) : await dialog.showSaveDialog(opts)
     return r.canceled || !r.filePath ? null : r.filePath
   })

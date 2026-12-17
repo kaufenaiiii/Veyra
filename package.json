@@ -142,9 +142,13 @@
       "createStartMenuShortcut": true,
       "deleteAppDataOnUninstall": false,
       "installerLanguages": [
-        "de_DE"
+        "en_US",
+        "de_DE",
+        "es_ES"
       ],
-      "language": "1031",
+      "multiLanguageInstaller": true,
+      "displayLanguageSelector": false,
+      "language": "1033",
       "artifactName": "${productName}-Setup-${version}.exe",
       "uninstallDisplayName": "${productName}"
     }

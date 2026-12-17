@@ -25,6 +25,7 @@ import { downloadFile } from './download'
 import { cacheDir, ffmpegPath, mediaKey } from './ffmpeg'
 import { currentJobs, enqueueJob, type JobHandle } from './jobs'
 import { log } from './logger'
+import { t } from '@shared/i18n'
 
 /**
  * Hintergrund entfernen als Hintergrund-Job:
@@ -315,7 +316,7 @@ function computeJob(req: MatteRequest, net: MatteNet, chunks: SourceRange[], onP
 function enqueueCompute(req: MatteRequest, net: MatteNet, chunks: SourceRange[]): void {
   const key = `matte:${req.model}:${req.path}`
   enqueueJob({
-    label: `Hintergrund entfernen (${matteModel(req.model).name}): ${basename(req.path)}`,
+    label: t('Hintergrund entfernen ({model}): {file}', { model: t(matteModel(req.model).name), file: basename(req.path) }),
     kind: 'matte',
     key,
     lane: 'ai',
@@ -341,7 +342,7 @@ const waiting = new Map<string, MatteRequest[]>()
 
 function downloadNet(net: MatteNet, model: CutoutModel): void {
   enqueueJob({
-    label: `KI-Modell laden: ${matteModel(model).name} (${formatMB(net.size)})`,
+    label: t('KI-Modell laden: {model} ({size})', { model: t(matteModel(model).name), size: formatMB(net.size) }),
     kind: 'matte-download',
     key: `matte-net:${net.file}`,
     lane: 'net',
@@ -372,7 +373,7 @@ function downloadNet(net: MatteNet, model: CutoutModel): void {
 
 /** Fehlende Masken berechnen lassen (sofort fertig, wenn alles schon da ist). */
 export function startMatte(req: MatteRequest): void {
-  if (!CUTOUT_MODELS.includes(req.model) || !existsSync(req.path)) return notifyReady(req.path, req.model, 'Datei nicht gefunden')
+  if (!CUTOUT_MODELS.includes(req.model) || !existsSync(req.path)) return notifyReady(req.path, req.model, t('Datei nicht gefunden'))
   const net = netFor(req.model, req.width, req.height)
   let index = readIndex(req.path, req.model)
   if (index && index.net !== net.file) index = null
@@ -391,7 +392,7 @@ function removeNet(file: string): string | null {
   const net = MATTE_MODELS.flatMap((m) => [m.landscape, m.portrait]).find((n) => n?.file === file)
   if (!net) return 'Unbekanntes Modell'
   const busy = currentJobs().find((j) => (j.kind === 'matte' || j.kind === 'matte-download') && (j.state === 'running' || j.state === 'queued'))
-  if (busy) return `Gerade läuft „${busy.label}“ – bitte warten oder die Aufgabe abbrechen.`
+  if (busy) return t('Gerade läuft „{job}“ – bitte warten oder die Aufgabe abbrechen.', { job: busy.label })
   rmSync(netPath(net), { force: true })
   rmSync(`${netPath(net)}.part`, { force: true })
   log('info', `Freistellen: KI-Netz ${file} gelöscht`)

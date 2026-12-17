@@ -8,6 +8,7 @@ import { deserializeProject, serializeProject } from '@shared/project/serialize'
 import type { Project } from '@shared/project/types'
 import { cancelAllJobs, currentJobs } from './jobs'
 import { log } from './logger'
+import { t } from '@shared/i18n'
 
 /**
  * Automatisches Speichern + Wiederherstellung nach Absturz:
@@ -114,11 +115,11 @@ export function guardWindowClose(win: BrowserWindow): void {
       }
       const choice = dialog.showMessageBoxSync(win, {
         type: 'warning',
-        buttons: ['Export abbrechen und schließen', 'Weiter exportieren'],
+        buttons: [t('Export abbrechen und schließen'), t('Weiter exportieren')],
         defaultId: 1,
         cancelId: 1,
-        title: 'Export läuft',
-        message: 'Ein Export läuft noch. Wenn du das Programm jetzt schließt, wird er abgebrochen.'
+        title: t('Export läuft'),
+        message: t('Ein Export läuft noch. Wenn du das Programm jetzt schließt, wird er abgebrochen.')
       })
       if (choice !== 0) {
         e.preventDefault()
@@ -134,11 +135,11 @@ export function guardWindowClose(win: BrowserWindow): void {
     }
     const choice = dialog.showMessageBoxSync(win, {
       type: 'question',
-      buttons: ['Speichern', 'Nicht speichern', 'Abbrechen'],
+      buttons: [t('Speichern'), t('Nicht speichern'), t('Abbrechen')],
       defaultId: 0,
       cancelId: 2,
-      title: 'Ungespeicherte Änderungen',
-      message: 'Möchtest du die Änderungen am Projekt speichern?'
+      title: t('Ungespeicherte Änderungen'),
+      message: t('Möchtest du die Änderungen am Projekt speichern?')
     })
     if (choice === 0) win.webContents.send(IPC.saveAndClose)
     else if (choice === 1) {

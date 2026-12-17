@@ -5,6 +5,7 @@ import { basename, dirname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { splashHtml } from './splash-page'
 import interFont from '../renderer/src/assets/fonts/inter/Inter-VF.ttf?asset'
+import { t } from '@shared/i18n'
 
 /** So lange steht das Startfenster mindestens (die Animation braucht etwa so lange) */
 const MIN_SHOW_MS = 2600
@@ -67,7 +68,7 @@ export class Splash {
     const since = this.shownAt ? Date.now() - this.shownAt : 0
     const wait = this.shownAt ? Math.max(0, MIN_SHOW_MS - since) : 400
     setTimeout(() => {
-      this.status('Bereit', true)
+      this.status(t('Bereit'), true)
       setTimeout(() => {
         show()
         this.close()

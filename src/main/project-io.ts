@@ -12,8 +12,9 @@ import { noteRecent } from './recent'
 import { fixRotatedSizes } from './media'
 import { automaticTestRun } from './test-mode'
 import { freeProjectPath } from '@shared/project-file-name'
+import { t } from '@shared/i18n'
 
-const filters = [{ name: `${APP_NAME}-Projekt`, extensions: [PROJECT_FILE_EXTENSION] }]
+const filters = (): Electron.FileFilter[] => [{ name: t('{app}-Projekt', { app: APP_NAME }), extensions: [PROJECT_FILE_EXTENSION] }]
 
 /**
  * Sicheres Speichern: erst in "<datei>.tmp" schreiben, dann umbenennen.
@@ -54,14 +55,14 @@ export function registerProjectIpc(): void {
   })
   ipcMain.handle(IPC.projectPickSave, async (_e, suggestedName: string) => {
     const r = await dialog.showSaveDialog({
-      title: 'Projekt speichern',
+      title: t('Projekt speichern'),
       defaultPath: `${suggestedName}.${PROJECT_FILE_EXTENSION}`,
-      filters
+      filters: filters()
     })
     return r.canceled || !r.filePath ? null : r.filePath
   })
   ipcMain.handle(IPC.projectPickOpen, async () => {
-    const r = await dialog.showOpenDialog({ title: 'Projekt öffnen', properties: ['openFile'], filters })
+    const r = await dialog.showOpenDialog({ title: t('Projekt öffnen'), properties: ['openFile'], filters: filters() })
     return r.canceled ? null : r.filePaths[0]
   })
 }

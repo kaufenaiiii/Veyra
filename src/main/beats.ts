@@ -8,6 +8,7 @@ import createBeatsWorker from './beats-worker?nodeWorker'
 import { cacheDir, ffmpegPath, mediaKey } from './ffmpeg'
 import { enqueueJob, type JobHandle } from './jobs'
 import { log } from './logger'
+import { t } from '@shared/i18n'
 
 /**
  * Beat-Erkennung als Hintergrund-Job: FFmpeg liefert den Ton als Mono-Rohdaten (11 025 Hz) über eine
@@ -115,7 +116,7 @@ function analyze(path: string, duration: number, onProgress: (p: number) => void
 export function detectBeats(req: BeatsRequest): void {
   if (cachedBeats(req.path)) return notifyReady(req.path, null)
   enqueueJob({
-    label: `Beats finden: ${basename(req.path)}`,
+    label: t('Beats finden: {file}', { file: basename(req.path) }),
     kind: 'beats',
     key: `beats:${req.path}`,
     lane: 'light',

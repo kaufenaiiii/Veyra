@@ -22,6 +22,7 @@ import { log } from './logger'
 import { getSettings, onSettingsChange } from './settings'
 import { automaticTestRun } from './test-mode'
 import interFont from '../renderer/src/assets/fonts/inter/Inter-VF.ttf?asset'
+import { t } from '@shared/i18n'
 
 /**
  * Updates (siehe src/shared/update.ts) aus einer von zwei Quellen:
@@ -208,15 +209,15 @@ async function download(u: GithubUpdate, target: string): Promise<void> {
 
 async function installLocal(): Promise<{ ok: boolean; error?: string }> {
   checkLocal()
-  if (!found) return { ok: false, error: 'Kein Update gefunden.' }
+  if (!found) return { ok: false, error: t('Kein Update gefunden.') }
   const setup = join(updateDir(), found.file)
   try {
     if (statSync(setup).size !== found.size || (await hashFile(setup, 'sha512')) !== found.sha512) {
       log('warn', `Update: ${setup} passt nicht zur Prüfsumme – wird nicht gestartet`)
-      return { ok: false, error: 'Die Update-Datei ist unvollständig oder verändert. Bitte das Setup neu bauen lassen.' }
+      return { ok: false, error: t('Die Update-Datei ist unvollständig oder verändert. Bitte das Setup neu bauen lassen.') }
     }
   } catch (err) {
-    return { ok: false, error: `Update-Datei nicht lesbar: ${String(err)}` }
+    return { ok: false, error: t('Update-Datei nicht lesbar: {error}', { error: String(err) }) }
   }
   setupPath = setup
   return startInstall(found.version)
@@ -227,12 +228,12 @@ const sameFile = async (file: string, u: GithubUpdate): Promise<boolean> =>
 
 async function installGithub(): Promise<{ ok: boolean; error?: string; opened?: boolean }> {
   const u = gh
-  if (!u) return { ok: false, error: 'Kein Update gefunden.' }
+  if (!u) return { ok: false, error: t('Kein Update gefunden.') }
   if (!installedWithSetup()) {
     await shell.openExternal(u.page)
     return { ok: true, opened: true }
   }
-  if (downloading !== null) return { ok: false, error: 'Das Update wird schon heruntergeladen.' }
+  if (downloading !== null) return { ok: false, error: t('Das Update wird schon heruntergeladen.') }
   const dir = join(app.getPath('temp'), 'veyra-update')
   const file = join(dir, u.file)
   try {
@@ -247,7 +248,7 @@ async function installGithub(): Promise<{ ok: boolean; error?: string; opened?: 
         rmSync(file, { force: true })
         log('warn', `Update: ${u.file} passt nicht zur Prüfsumme von GitHub – gelöscht`)
         broadcast()
-        return { ok: false, error: 'Die heruntergeladene Datei passt nicht zur Prüfsumme. Bitte später noch einmal versuchen.' }
+        return { ok: false, error: t('Die heruntergeladene Datei passt nicht zur Prüfsumme. Bitte später noch einmal versuchen.') }
       }
       log('info', `Update: ${u.file} geladen und geprüft (SHA-256 ${u.sha256})`)
     }
@@ -256,7 +257,7 @@ async function installGithub(): Promise<{ ok: boolean; error?: string; opened?: 
     rmSync(`${file}.part`, { force: true })
     log('warn', `Update: Download fehlgeschlagen: ${String(err)}`)
     broadcast()
-    return { ok: false, error: 'Das Update konnte nicht heruntergeladen werden. Ist das Internet da? Bitte später noch einmal versuchen.' }
+    return { ok: false, error: t('Das Update konnte nicht heruntergeladen werden. Ist das Internet da? Bitte später noch einmal versuchen.') }
   }
   setupPath = file
   return startInstall(u.version)
@@ -276,7 +277,7 @@ function startInstall(version: string): { ok: boolean } {
 async function install(): Promise<{ ok: boolean; error?: string; opened?: boolean }> {
   if (source() === 'local') return installLocal()
   if (source() === 'github') return installGithub()
-  return { ok: false, error: 'Updates gibt es nur im installierten Veyra.' }
+  return { ok: false, error: t('Updates gibt es nur im installierten Veyra.') }
 }
 
 /** Windows PowerShell (in jedem Windows eingebaut) – zeigt das Fortschrittsfenster */
@@ -302,7 +303,16 @@ function startProgressWindow(setup: string, version: string, dryRun: boolean): b
       /* ohne Schrift geht es auch */
     }
     const config = join(tmp, 'update.json')
-    const info = { setup, setupArgs: SILENT_INSTALL_ARGS.join(' '), waitPid: process.pid, installDir: dirname(process.execPath), from: app.getVersion(), to: version, font, dryRun }
+    const texts = {
+      title: t('Veyra wird aktualisiert'),
+      waiting: t('Warte, bis Veyra geschlossen ist …'),
+      removing: t('Alte Version wird entfernt …'),
+      installing: t('Neue Version wird installiert …'),
+      failedTitle: t('Update hat nicht geklappt'),
+      failed: t('Das Setup meldet Fehler {code}. Starte das Setup notfalls von Hand.'),
+      done: t('Fertig – Veyra startet gleich neu …')
+    }
+    const info = { setup, setupArgs: SILENT_INSTALL_ARGS.join(' '), waitPid: process.pid, installDir: dirname(process.execPath), from: app.getVersion(), to: version, font, dryRun, texts }
     writeFileSync(config, JSON.stringify(info), 'utf8')
     // Über „cmd start“: PowerShell braucht ein eigenes (verstecktes) Konsolenfenster und muss Veyras Ende überleben –
     // direkt losgelöst gestartet läuft es nicht, normal gestartet wird es mit Veyra beendet (ausprobiert).

@@ -5,7 +5,7 @@ import { readdir, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { APP_NAME } from '@shared/app-info'
 import { IPC } from '@shared/ipc'
-import { resolveLanguage, setLanguage } from '@shared/i18n'
+import { resolveLanguage, setLanguage, t } from '@shared/i18n'
 import { busyJob, cacheArea, CACHE_AREAS, formatSize, sanitizeSettings, type AppSettings, type CacheClearResult, type CacheUsage } from '@shared/settings'
 import { cacheDir } from './ffmpeg'
 import { currentJobs } from './jobs'
@@ -100,9 +100,9 @@ async function cacheUsage(): Promise<CacheUsage[]> {
 /** Einen Bereich leeren. Dateien, die gerade benutzt werden (Windows sperrt sie), bleiben einfach liegen. */
 async function clearCache(id: string): Promise<CacheClearResult> {
   const area = cacheArea(id)
-  if (!area) return { ok: false, freed: 0, kept: 0, reason: 'Unbekannter Bereich' }
+  if (!area) return { ok: false, freed: 0, kept: 0, reason: t('Unbekannter Bereich') }
   const busy = busyJob(area, currentJobs())
-  if (busy) return { ok: false, freed: 0, kept: 0, reason: `Gerade läuft „${busy.label}“ – bitte warten oder die Aufgabe abbrechen.` }
+  if (busy) return { ok: false, freed: 0, kept: 0, reason: t('Gerade läuft „{job}“ – bitte warten oder die Aufgabe abbrechen.', { job: busy.label }) }
   let freed = 0
   let kept = 0
   for (const d of area.dirs) {

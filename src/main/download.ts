@@ -2,6 +2,7 @@ import { createHash, type Hash } from 'node:crypto'
 import { createReadStream, createWriteStream, type WriteStream } from 'node:fs'
 import { rename, rm, stat } from 'node:fs/promises'
 import { once } from 'node:events'
+import { t } from '@shared/i18n'
 
 /**
  * Lädt eine Datei herunter – stückweise direkt auf die Platte (nie die ganze Datei im Speicher).
@@ -75,7 +76,7 @@ export async function downloadFile(o: DownloadOptions): Promise<void> {
       }
       if (!res.ok || !res.body) {
         await res.body?.cancel()
-        throw new DownloadError(`Server antwortet mit Fehler ${res.status}`)
+        throw new DownloadError(t('Server antwortet mit Fehler {status}', { status: res.status }))
       }
       if (received > 0 && res.status !== 206) {
         // Server kann nicht weitermachen → ganze Datei neu
@@ -112,7 +113,7 @@ export async function downloadFile(o: DownloadOptions): Promise<void> {
   const digest = hash!.digest('hex')
   if (digest !== o.sha256.toLowerCase()) {
     await rm(part, { force: true })
-    throw new DownloadError('Prüfsumme stimmt nicht – die Datei ist beschädigt. Bitte noch einmal versuchen.')
+    throw new DownloadError(t('Prüfsumme stimmt nicht – die Datei ist beschädigt. Bitte noch einmal versuchen.'))
   }
   await rename(part, o.dest)
 }

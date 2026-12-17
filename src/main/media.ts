@@ -13,6 +13,7 @@ import { enqueueJob } from './jobs'
 import { log } from './logger'
 import { getSettings } from './settings'
 import { streamRotation } from '@shared/rotation'
+import { t } from '@shared/i18n'
 
 const run = promisify(execFile)
 
@@ -48,7 +49,7 @@ export async function probeMedia(path: string): Promise<MediaItem> {
   const a = streams.find((s) => s.codec_type === 'audio')
   const isImage = IMAGE_EXT.includes(ext(path))
   const kind: MediaItem['kind'] = isImage ? 'image' : v ? 'video' : 'audio'
-  if (!v && !a) throw new Error('Keine Video- oder Tonspur gefunden')
+  if (!v && !a) throw new Error(t('Keine Video- oder Tonspur gefunden'))
   const [num, den] = (v?.avg_frame_rate ?? '0/1').split('/').map(Number)
   // Breite/Höhe so, wie das Video angezeigt wird (hochkant gefilmt → hochkant), nicht wie gespeichert
   const turned = v ? streamRotation(v) % 180 !== 0 : false
@@ -142,14 +143,14 @@ export function prepareMedia(item: MediaItem): void {
 
   if (!info.poster && item.kind !== 'audio') {
     const out = posterPath(path)
-    const t = item.kind === 'image' ? 0 : Math.min(item.duration * 0.1, 30)
+    const at = item.kind === 'image' ? 0 : Math.min(item.duration * 0.1, 30)
     enqueueJob({
       kind: 'poster',
       key: `poster:${path}`,
-      label: `Vorschaubild: ${name}`,
+      label: t('Vorschaubild: {name}', { name }),
       lane: 'light',
       start: (p) => {
-        const args = item.kind === 'image' ? ['-i', path] : ['-ss', String(t), '-i', path]
+        const args = item.kind === 'image' ? ['-i', path] : ['-ss', String(at), '-i', path]
         return runFfmpeg([...args, '-frames:v', '1', '-vf', 'scale=320:-2', '-q:v', '4', out], 1, p)
       },
       onDone: () => notifyCacheChanged(path)
@@ -160,7 +161,7 @@ export function prepareMedia(item: MediaItem): void {
     enqueueJob({
       kind: 'filmstrip',
       key: `filmstrip:${path}`,
-      label: `Filmstreifen: ${name}`,
+      label: t('Filmstreifen: {name}', { name }),
       lane: 'light',
       start: (p) => createFilmstrip(path, item.duration, p),
       onDone: () => notifyCacheChanged(path)
@@ -171,7 +172,7 @@ export function prepareMedia(item: MediaItem): void {
     enqueueJob({
       kind: 'waveform',
       key: `waveform:${path}`,
-      label: `Tonwelle: ${name}`,
+      label: t('Tonwelle: {name}', { name }),
       lane: 'light',
       start: (p) => createWaveform(path, item.duration, p),
       onDone: () => notifyCacheChanged(path)
@@ -187,7 +188,7 @@ export function prepareMedia(item: MediaItem): void {
     enqueueJob({
       kind: 'proxy',
       key: `proxy:${path}`,
-      label: `Proxy: ${name}`,
+      label: t('Proxy: {name}', { name }),
       lane: 'heavy',
       start: (p) => createProxy(path, item.duration, p),
       onDone: () => {
@@ -312,7 +313,7 @@ export function registerMediaIpc(): void {
     const errors: string[] = []
     for (const p of paths) {
       if (!isSupported(p)) {
-        errors.push(`${basename(p)}: Dateityp wird nicht unterstützt`)
+        errors.push(t('{file}: Dateityp wird nicht unterstützt', { file: basename(p) }))
         continue
       }
       try {
@@ -320,7 +321,7 @@ export function registerMediaIpc(): void {
         items.push(await probeMedia(p))
       } catch (err) {
         log('error', `Import fehlgeschlagen: ${p}: ${String(err)}`)
-        errors.push(`${basename(p)}: konnte nicht gelesen werden`)
+        errors.push(t('{file}: konnte nicht gelesen werden', { file: basename(p) }))
       }
     }
     return { items, errors }

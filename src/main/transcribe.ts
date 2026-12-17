@@ -10,6 +10,7 @@ import { cacheDir, mediaKey, runFfmpeg } from './ffmpeg'
 import { enqueueJob } from './jobs'
 import { log } from './logger'
 import { modelPath, speechStatus, whisperExe } from './speech'
+import { t } from '@shared/i18n'
 
 /**
  * Untertitel erkennen (whisper.cpp) als Hintergrund-Job.
@@ -131,7 +132,7 @@ export const transcribeJobKey = (req: Pick<TranscribeRequest, 'path' | 'modelId'
 export function transcribe(req: TranscribeRequest): void {
   if (!whisperModel(req.modelId)) throw new Error(`Unbekanntes Modell: ${req.modelId}`)
   enqueueJob({
-    label: `Untertitel erkennen: ${basename(req.path)}`,
+    label: t('Untertitel erkennen: {file}', { file: basename(req.path) }),
     kind: 'transcribe',
     key: transcribeJobKey(req),
     lane: 'ai',
@@ -139,7 +140,7 @@ export function transcribe(req: TranscribeRequest): void {
       const ctrl = new AbortController()
       const done = (async () => {
         const st = await speechStatus()
-        if (!st.engine || !st.vad || !st.models[req.modelId]) throw new Error('Spracherkennung ist nicht eingerichtet (Reiter „Untertitel“ → Herunterladen)')
+        if (!st.engine || !st.vad || !st.models[req.modelId]) throw new Error(t('Spracherkennung ist nicht eingerichtet (Reiter „Untertitel“ → Herunterladen)'))
         const dir = transcriptDir(req.path, req.modelId, req.language)
         await mkdir(dir, { recursive: true })
         const chunks = chunksFor(req.duration, req.ranges)

@@ -19,6 +19,7 @@ import { downloadFile } from './download'
 import { binDir } from './ffmpeg'
 import { enqueueJob } from './jobs'
 import { log } from './logger'
+import { t } from '@shared/i18n'
 
 /**
  * Spracherkennung einrichten: Pausen-Erkennung + Sprachmodell herunterladen (whisper.cpp selbst kommt
@@ -116,7 +117,7 @@ export function installSpeech(modelId: string): void {
   const model = whisperModel(modelId)
   if (!model) throw new Error(`Unbekanntes Modell: ${modelId}`)
   enqueueJob({
-    label: `Spracherkennung laden (${model.name})`,
+    label: t('Spracherkennung laden ({name})', { name: t(model.name) }),
     kind: 'speech-download',
     key: `speech:${modelId}`,
     lane: 'net',

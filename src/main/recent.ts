@@ -16,6 +16,7 @@ import type { Project } from '@shared/project/types'
 import { addRecent, fileTitle, parseRecent, removeRecent, shortPath, type RecentEntry, type RecentInfo } from '@shared/recent'
 import { log } from './logger'
 import { getCacheInfo, posterFor } from './media'
+import { t } from '@shared/i18n'
 
 /**
  * „Zuletzt geöffnet“: Liste in `%APPDATA%\Veyra\recent.json`, ergänzt beim Öffnen und Speichern.
@@ -137,10 +138,10 @@ export function recentMenu(open: (file: string) => void): MenuItemConstructorOpt
 async function manageRecent(file: string, action: 'rename' | 'duplicate', name: string): Promise<string> {
   const ext = '.' + PROJECT_FILE_EXTENSION
   if (!current().some((it) => it.file === file) || win32.extname(file).toLowerCase() !== ext ||
-      !win32.isAbsolute(file) || (action !== 'rename' && action !== 'duplicate')) throw new Error('Unbekanntes Projekt.')
-  if (!name || safeFileName(name) !== name || win32.basename(name) !== name) throw new Error('Ungültiger Projektname.')
+      !win32.isAbsolute(file) || (action !== 'rename' && action !== 'duplicate')) throw new Error(t('Unbekanntes Projekt.'))
+  if (!name || safeFileName(name) !== name || win32.basename(name) !== name) throw new Error(t('Ungültiger Projektname.'))
   const target = win32.join(win32.dirname(file), name + ext)
-  if (existsSync(target)) throw new Error('Ein Projekt mit diesem Namen existiert bereits.')
+  if (existsSync(target)) throw new Error(t('Ein Projekt mit diesem Namen existiert bereits.'))
   const json = await readFile(file, 'utf8')
   deserializeProject(json, createPathMapper(file, win32, existsSync))
   const data = JSON.parse(json) as ProjectFile
@@ -149,7 +150,7 @@ async function manageRecent(file: string, action: 'rename' | 'duplicate', name: 
   // Exklusiv anlegen, auch wenn zwischen Prüfung und Schreiben eine Datei hinzukommt.
   await writeFile(target, JSON.stringify(data, null, 2), { flag: 'wx', flush: true })
   if (action === 'rename') {
-    if (await readFile(file, 'utf8') !== json) throw new Error('Projekt wurde inzwischen geändert. Beide Dateien bleiben erhalten.')
+    if (await readFile(file, 'utf8') !== json) throw new Error(t('Projekt wurde inzwischen geändert. Beide Dateien bleiben erhalten.'))
     await unlink(file)
     infoCache.delete(file)
   }

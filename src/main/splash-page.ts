@@ -1,3 +1,4 @@
+import { getLanguage, t } from '@shared/i18n'
 /**
  * Inhalt des Startfensters (wie bei DaVinci Resolve, im Veyra-Look): links Name, Version und
  * Ladestand, rechts ein schräg gestelltes Vorschaubild mit kleiner Timeline. Reines HTML/CSS ohne
@@ -7,7 +8,7 @@
 export function splashHtml(name: string, version: string, font?: string): string {
   const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
   return `<!doctype html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="${getLanguage()}"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src file:">
 <title>${esc(name)}</title>
 <style>
@@ -79,9 +80,9 @@ h1{margin:0;font-family:'Inter','Segoe UI Variable Display','Segoe UI',system-ui
       <span class="ver">${esc(version)}</span>
     </div>
     <div class="bottom">
-      <span id="status">Wird gestartet …</span>
+      <span id="status">${esc(t('Wird gestartet …'))}</span>
       <div class="track"><div id="bar"></div></div>
-      <p class="fine">Kostenlos, für den eigenen Gebrauch. Enthält FFmpeg (GPL-3.0), ONNX Runtime und whisper.cpp (MIT) sowie DirectML (Microsoft). Die Lizenzen liegen im Programmordner unter resources\\licenses.</p>
+      <p class="fine">${esc(t('Kostenlos, für den eigenen Gebrauch. Enthält FFmpeg (GPL-3.0), ONNX Runtime und whisper.cpp (MIT) sowie DirectML (Microsoft). Die Lizenzen liegen im Programmordner unter {path}.', { path: 'resources\\licenses' }))}</p>
     </div>
   </div>
 </div>

@@ -24,6 +24,13 @@ if ($Config -and (Test-Path $Config)) {
   $Setup = $c.setup; $SetupArgs = $c.setupArgs; $WaitPid = [int]$c.waitPid; $InstallDir = $c.installDir
   $From = $c.from; $To = $c.to; $Font = $c.font; if ($c.dryRun) { $DryRun = [switch]$true }
 }
+# Texte in Veyras Sprache (kommen aus update.json; fehlt etwas, bleibt es deutsch)
+$T = @{
+  title = 'Veyra wird aktualisiert'; waiting = 'Warte, bis Veyra geschlossen ist …'; removing = 'Alte Version wird entfernt …'
+  installing = 'Neue Version wird installiert …'; failedTitle = 'Update hat nicht geklappt'
+  failed = 'Das Setup meldet Fehler {code}. Starte das Setup notfalls von Hand.'; done = 'Fertig – Veyra startet gleich neu …'
+}
+if ($Config -and $c -and $c.texts) { foreach ($p in $c.texts.PSObject.Properties) { if ($p.Value) { $T[$p.Name] = [string]$p.Value } } }
 $logFile = Join-Path $PSScriptRoot 'update-window.log'
 function Write-Log([string]$text) { try { Add-Content -Path $logFile -Value ("{0:s} {1}" -f (Get-Date), $text) -Encoding UTF8 } catch {} }
 Write-Log "Start: $Setup $SetupArgs (warte auf $WaitPid, Ordner $InstallDir, Probelauf $DryRun)"
@@ -101,6 +108,7 @@ $percent = & $find 'Percent'
 $fill = & $find 'Fill'
 $track = & $find 'Track'
 $closeBtn = & $find 'CloseBtn'
+$window.Title = $T.title; $titleText.Text = $T.title; $status.Text = $T.waiting
 
 # Veyra-Schrift Inter (Kopie im Temp-Ordner, damit der Programmordner frei bleibt)
 if ($Font -and (Test-Path $Font)) {
@@ -150,7 +158,7 @@ $timer.Add_Tick({
         if (-not $alive -or ($now - $state.WaitSince).TotalSeconds -gt 30) {
           $state.Started = $now
           $state.Phase = 'install'
-          $status.Text = 'Alte Version wird entfernt …'
+          $status.Text = $T.removing
           if ($DryRun) {
             Write-Log 'Probelauf: Setup wird nicht gestartet'
           } else {
@@ -165,7 +173,7 @@ $timer.Add_Tick({
         Set-Progress (0.05 + 0.85 * (1 - [Math]::Exp(-$t / 25)))
         if ($DryRun) {
           Set-Progress ([Math]::Min(1.0, $t / 6))
-          if ($t -gt 2) { $status.Text = 'Neue Version wird installiert …' }
+          if ($t -gt 2) { $status.Text = $T.installing }
           if ($t -ge 6) { $state.Phase = 'done'; $state.DoneAt = $now }
         } else {
           if (($now - $state.LastScan).TotalMilliseconds -ge 600) {
@@ -175,7 +183,7 @@ $timer.Add_Tick({
             if ($state.MinSeen -lt $state.Expected * 0.5) {
               # alte Version ist weg → neue wird entpackt
               $part = ($bytes - $state.MinSeen) / [double][Math]::Max(1, $state.Expected - $state.MinSeen)
-              if ($part -gt 0.02) { $status.Text = 'Neue Version wird installiert …' }
+              if ($part -gt 0.02) { $status.Text = $T.installing }
               Set-Progress (0.15 + 0.82 * [Math]::Min(1.0, $part))
             } else {
               Set-Progress (0.15 * (1 - $bytes / [double]$state.Expected) / 0.5)
@@ -187,8 +195,8 @@ $timer.Add_Tick({
             if ($code -eq 0) { $state.Phase = 'done'; $state.DoneAt = $now }
             else {
               $state.Phase = 'failed'
-              $titleText.Text = 'Update hat nicht geklappt'
-              $status.Text = "Das Setup meldet Fehler $code. Starte das Setup notfalls von Hand."
+              $titleText.Text = $T.failedTitle
+              $status.Text = $T.failed.Replace('{code}', [string]$code)
               $status.TextWrapping = 'Wrap'
               $percent.Text = ''
               $fill.Background = New-Object Windows.Media.SolidColorBrush ([Windows.Media.Color]::FromRgb(255, 77, 94))
@@ -199,7 +207,7 @@ $timer.Add_Tick({
       }
       'done' {
         Set-Progress 1.0
-        $status.Text = 'Fertig – Veyra startet gleich neu …'
+        $status.Text = $T.done
         if (($now - $state.DoneAt).TotalSeconds -gt 2.6) { $timer.Stop(); $window.Close() }
       }
     }
